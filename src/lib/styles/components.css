@@ -389,9 +389,8 @@ select.nu-input {
 	background: var(--nu-stone);
 }
 .nu-nav a[aria-current='page'] {
-	background: var(--nu-stone);
-	box-shadow: inset 2px 0 0 var(--nu-brand-500);
-	color: var(--nu-ink);
+	background: var(--nu-brand-50);
+	color: var(--nu-brand-800);
 	font-weight: 500;
 }
 
@@ -412,6 +411,22 @@ select.nu-input {
 .nu-empty .nu-actions {
 	justify-content: center;
 	margin-top: 16px;
+}
+
+/* Illustration: line figures that answer the pointer, colored through their own variables */
+.nu-illustration {
+	--hairline-plate: var(--nu-canvas);
+	--hairline-hi: var(--nu-primary);
+	--hairline-edge: var(--nu-ink-soft);
+	--hairline-mid: var(--nu-faint);
+	--hairline-lo: var(--nu-line);
+	width: 100%;
+	aspect-ratio: 5 / 4;
+}
+@media (max-width: 639px) {
+	.nu-illustration {
+		--hairline-stroke: 0.6;
+	}
 }
 
 /* Dialog, on a native <dialog> */

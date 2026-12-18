@@ -18,6 +18,18 @@ test('component page shows a working preview next to its code', async ({ page })
 	await expect(page.locator('pre').first()).toContainText('#lib/nu-ui/components/Dialog.svelte');
 });
 
+test('picking a framework switches the code and the install command', async ({ page }) => {
+	await page.goto('/docs/components/button');
+	const code = page.locator('pre');
+	await expect(code.first()).toContainText('Button.svelte');
+	await page.getByRole('button', { name: 'React', exact: true }).click();
+	await expect(code.first()).toContainText('className="nu-btn nu-btn-primary"');
+	await expect(code.nth(1)).toContainText('/r/styles.json');
+	await expect(page.getByRole('heading', { name: 'Props' })).toBeHidden();
+	await page.getByRole('link', { name: 'Card', exact: true }).click();
+	await expect(code.first()).toContainText('className="nu-card"');
+});
+
 test('every link in llms.txt answers, and unknown components do not', async ({ request }) => {
 	const llms = await (await request.get('/llms.txt')).text();
 	const links = [...llms.matchAll(/\]\((.+?)\)/g)].map((match) => new URL(match[1]).pathname);

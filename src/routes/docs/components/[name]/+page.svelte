@@ -1,12 +1,11 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
 	import { PageHeader } from '#lib';
 	import Code from '../../Code.svelte';
 	import CopyButton from '../../CopyButton.svelte';
 	import Toc from '../../Toc.svelte';
-	import { installCommand, markdown, tailwindNote } from '../../docs';
+	import { tailwindNote } from '../../docs';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -18,10 +17,14 @@
 
 	const doc = $derived(data.doc);
 	const Preview = $derived(previews[`../../examples/${doc.name}.svelte`]);
+	// kept while moving between components: the page itself stays mounted
+	let framework = $state('Svelte');
+	const current = $derived(data.examples.find((item) => item.framework === framework)!);
+	const propsCode = $derived(framework === 'Svelte' ? data.props : undefined);
 	const sections = $derived<[string, string][]>([
 		['contoh', 'Contoh'],
 		['pasang', 'Pasang'],
-		...(doc.props ? [['props', 'Props'] satisfies [string, string]] : []),
+		...(propsCode ? [['props', 'Props'] satisfies [string, string]] : []),
 		['class', 'Class CSS']
 	]);
 </script>
@@ -34,7 +37,7 @@
 	<main class="flex min-w-0 flex-col gap-10">
 		<PageHeader title={doc.title} description={doc.description}>
 			{#snippet actions()}
-				<CopyButton text={markdown(doc, page.url.origin)} label="Salin halaman" />
+				<CopyButton text={data.markdown} label="Salin halaman" />
 				<a
 					class="nu-btn nu-btn-outline"
 					href={resolve('/docs/components/[name].md', { name: doc.name })}
@@ -50,26 +53,38 @@
 				<!-- keyed so one example's state never carries over to the next page -->
 				{#key doc.name}<Preview />{/key}
 			</div>
-			<Code code={doc.code} />
+			<div class="flex flex-wrap gap-1" role="group" aria-label="Framework">
+				{#each data.examples as item (item.framework)}
+					<button
+						type="button"
+						class="nu-btn nu-btn-ghost aria-pressed:bg-(--nu-stone) aria-pressed:text-(--nu-ink)"
+						aria-pressed={item.framework === framework}
+						onclick={() => (framework = item.framework)}
+					>
+						{item.framework}
+					</button>
+				{/each}
+			</div>
+			<Code {...current.example} />
 			<p class="nu-page-description">{tailwindNote}</p>
 		</section>
 
 		<section class="flex flex-col gap-3" id="pasang">
 			<h2 class="nu-heading text-xl">Pasang</h2>
-			<Code code={installCommand(page.url.origin, ...doc.install)} />
+			<Code {...current.install} />
 		</section>
 
-		{#if doc.props}
+		{#if propsCode}
 			<section class="flex flex-col gap-3" id="props">
 				<h2 class="nu-heading text-xl">Props</h2>
-				<Code code={doc.props} />
+				<Code {...propsCode} />
 			</section>
 		{/if}
 
 		<section class="flex flex-col gap-3" id="class">
 			<h2 class="nu-heading text-xl">Class CSS</h2>
-			<p class="nu-page-description">Untuk React dan HTML biasa.</p>
-			<Code code={doc.classes} />
+			<p class="nu-page-description">Untuk React, Vue, dan HTML biasa.</p>
+			<p class="m-0 font-mono text-sm leading-relaxed">{doc.classes}</p>
 		</section>
 
 		<nav class="flex justify-between gap-3" aria-label="Komponen lain">

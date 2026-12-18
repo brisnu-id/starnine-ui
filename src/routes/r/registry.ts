@@ -3,6 +3,7 @@
 const sources = import.meta.glob<string>(
 	[
 		'/src/lib/components/*.svelte',
+		'/src/lib/components/illustrations.js',
 		'/src/lib/styles/*.css',
 		'/src/lib/assets/brand/*.svg',
 		'/registry/NU-UI-RULES.md'
@@ -63,10 +64,18 @@ export const components: Record<string, [string, string]> = {
 	dialog: ['Dialog', 'Dialog modal dari elemen dialog bawaan browser.'],
 	'empty-state': ['EmptyState', 'Keadaan kosong dengan ajakan bertindak.'],
 	field: ['Field', 'Label, petunjuk, dan pesan salah untuk input, select, atau textarea.'],
+	illustration: ['Illustration', 'Enam ilustrasi garis isometrik yang bergerak mengikuti pointer.'],
 	logo: ['Logo', 'Logo NU Identity dalam empat varian warna.'],
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
 const component = (name: string) => lib(`components/${name}.svelte`);
+/** What a component needs besides its own file and the styles. */
+const extras: Record<string, { files: RegistryFile[]; dependencies: string[] }> = {
+	illustration: {
+		files: [lib('components/illustrations.js')],
+		dependencies: ['@lucasmarkes/hairline']
+	}
+};
 
 const docs =
 	'Baca NU-UI-RULES.md. Import styles/tokens.css lalu styles/components.css sekali di layout.';
@@ -101,7 +110,13 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 	]),
 	item('brand', 'Logo', 'Empat varian logo dalam SVG.', brand),
 	...Object.entries(components).map(([name, [svelte, description]]) =>
-		item(name, svelte, description, [component(svelte), ...styles])
+		item(
+			name,
+			svelte,
+			description,
+			[component(svelte), ...(extras[name]?.files ?? []), ...styles],
+			extras[name]?.dependencies
+		)
 	),
 	item(
 		'all',
@@ -109,10 +124,11 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 		'Seluruh library: komponen Svelte, gaya, font, logo, dan aturan.',
 		[
 			...Object.values(components).map(([svelte]) => component(svelte)),
+			...Object.values(extras).flatMap((extra) => extra.files),
 			...styles,
 			...fonts.files,
 			...brand
 		],
-		fonts.dependencies
+		[...fonts.dependencies, ...Object.values(extras).flatMap((extra) => extra.dependencies)]
 	)
 ]);

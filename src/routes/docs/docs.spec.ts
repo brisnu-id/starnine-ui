@@ -1,5 +1,8 @@
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { items } from '../r/registry';
+import { examplesFor } from './examples.server';
+import { highlight } from './highlight.server';
 import { componentDocs, docs, llms, markdown } from './docs';
 
 const origin = 'https://ui.example';
@@ -23,15 +26,40 @@ describe('docs', () => {
 		}
 	});
 
-	it('writes a markdown page with code, install command and props', () => {
-		const button = markdown(
-			docs.find((doc) => doc.name === 'button')!,
-			origin
-		);
+	it('writes a markdown page with code, install command and props', async () => {
+		const doc = docs.find((doc) => doc.name === 'button')!;
+		const button = markdown(doc, await examplesFor(doc), origin);
+		expect(button).toContain(`npx shadcn@latest add ${origin}/r/styles.json`);
+		expect(button).toContain('className="nu-btn nu-btn-primary"');
 		expect(button).toContain(`npx shadcn@latest add ${origin}/r/button.json`);
 		expect(button).toContain("import Button from '#lib/nu-ui/components/Button.svelte';");
 		expect(button).toContain('variant?:');
 		expect(button).toContain('adalah Tailwind');
+	});
+
+	it('has every example for React, Vue and HTML, without Svelte leftovers', async () => {
+		for (const doc of docs) {
+			const [, react, vue, html] = await examplesFor(doc);
+			const { diagnostics } = ts.transpileModule(react.code, {
+				fileName: 'example.tsx',
+				reportDiagnostics: true,
+				compilerOptions: { jsx: ts.JsxEmit.ReactJSX }
+			});
+			expect(diagnostics, doc.name).toEqual([]);
+			expect(react.code, doc.name).not.toMatch(/\s(class|for|checked|style)(="|[\s/>])/);
+			expect(vue.code, doc.name).toContain('<template>');
+			for (const { code } of [react, vue, html]) {
+				expect(code, doc.name).toContain('nu-');
+				expect(code, doc.name).not.toMatch(/<!--(\[|\]|\$|-->)|\.svelte/);
+			}
+			for (const name of react.install) expect(items[name], name).toBeDefined();
+		}
+	});
+
+	it('highlights code and escapes it', () => {
+		const { html } = highlight('<script>let a = 1;</script>', 'svelte');
+		expect(html).toContain('--shiki-token-keyword');
+		expect(html).not.toContain('<script>');
 	});
 
 	it('lists every page and registry item in llms.txt with absolute links', () => {

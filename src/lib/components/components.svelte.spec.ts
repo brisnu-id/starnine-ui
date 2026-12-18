@@ -4,6 +4,7 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import Dialog from './Dialog.svelte';
 import Field from './Field.svelte';
+import Illustration from './Illustration.svelte';
 
 type Control = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: true };
 
@@ -36,4 +37,16 @@ describe('Dialog', () => {
 		await screen.rerender({ open: false });
 		await expect.poll(() => dialog().open).toBe(false);
 	});
+});
+
+describe('Illustration', () => {
+	it.each(['identity', 'padlock', 'plug', 'lockers', 'qr', 'laptop'] as const)(
+		'draws %s under its label',
+		async (name) => {
+			await render(Illustration, { name, label: 'Gambar' });
+			const figure = page.getByRole('img', { name: 'Gambar' });
+			await expect.element(figure).toBeInTheDocument();
+			expect(figure.element().querySelectorAll('svg path').length).toBeGreaterThan(5);
+		}
+	);
 });

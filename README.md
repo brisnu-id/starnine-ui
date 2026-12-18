@@ -13,14 +13,14 @@ npx shadcn@latest add <URL>/r/button.json   # satu komponen
 npx shadcn@latest add <URL>/r/styles.json   # gaya dan aturan saja (React, HTML)
 ```
 
-| Item                                                                                        | Isi                                      |
-| ------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `all`                                                                                       | semua di bawah ini                       |
-| `alert`, `badge`, `button`, `card`, `dialog`, `empty-state`, `field`, `logo`, `page-header` | komponen Svelte, beserta gaya dan aturan |
-| `styles`                                                                                    | `tokens.css`, `components.css`, aturan   |
-| `fonts`                                                                                     | Sora, Geist, Geist Mono                  |
-| `brand`                                                                                     | logo SVG, empat varian                   |
-| `rules`                                                                                     | `NU-UI-RULES.md`                         |
+| Item                                                                                                        | Isi                                      |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `all`                                                                                                       | semua di bawah ini                       |
+| `alert`, `badge`, `button`, `card`, `dialog`, `empty-state`, `field`, `illustration`, `logo`, `page-header` | komponen Svelte, beserta gaya dan aturan |
+| `styles`                                                                                                    | `tokens.css`, `components.css`, aturan   |
+| `fonts`                                                                                                     | Sora, Geist, Geist Mono                  |
+| `brand`                                                                                                     | logo SVG, empat varian                   |
+| `rules`                                                                                                     | `NU-UI-RULES.md`                         |
 
 - File masuk ke `src/lib/nu-ui/`, aturan ke `NU-UI-RULES.md` di root proyek.
 - Folder lain: tambahkan `--path web/nu-ui` (semua file masuk ke satu folder itu, tanpa subfolder).
@@ -54,3 +54,6 @@ ORIGIN=https://alamat-kamu node build   # tanpa ORIGIN, perintah pasang di halam
 Komponen baru: taruh di `src/lib/components`, ekspor di `src/lib/index.ts`, daftarkan di
 `src/routes/r/registry.ts`, beri class CSS-nya di `src/routes/docs/docs.ts`, dan buat contohnya di
 `src/routes/docs/examples/<nama>.svelte`. Halaman docs, versi `.md`, dan `llms.txt` ikut terisi.
+
+Contoh React, Vue, dan HTML dibuat otomatis dari contoh Svelte. Kalau contohnya butuh skrip atau aset
+sendiri (seperti dialog), tulis versinya di `registry/examples/<nama>.tsx`, `.vue`, atau `.html`.

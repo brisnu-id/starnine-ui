@@ -24,7 +24,8 @@ Sesuaikan path dengan letak file kamu. Pasang `class="nu-root"` pada pembungkus 
 5. **Isian selalu berlabel.** Pakai `Field`, atau `<label class="nu-label" for="…">`.
 6. **Status selalu dengan teks**, tidak hanya warna.
 7. **Aksi yang menghapus atau menutup** memakai tombol `danger` dan dialog konfirmasi.
-8. **Pakai yang sudah ada** sebelum membuat komponen atau class baru.
+8. **Ilustrasi** memakai `Illustration`, dengan sorotan hijau.
+9. **Pakai yang sudah ada** sebelum membuat komponen atau class baru.
 
 ## Status tiket
 

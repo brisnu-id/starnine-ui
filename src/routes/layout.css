@@ -17,3 +17,23 @@ html {
 	background: var(--nu-brand-500);
 	color: var(--nu-on-primary);
 }
+
+/* code blocks: Shiki's variable theme, in the kit's colors */
+.shiki {
+	--shiki-foreground: var(--nu-ink);
+	--shiki-background: transparent;
+	--shiki-token-keyword: var(--nu-brand-800);
+	--shiki-token-function: var(--nu-cyan-text);
+	--shiki-token-string: var(--nu-info-text);
+	--shiki-token-string-expression: var(--nu-info-text);
+	--shiki-token-constant: var(--nu-warning-text);
+	--shiki-token-parameter: var(--nu-ink);
+	--shiki-token-punctuation: var(--nu-ink-soft);
+	--shiki-token-comment: var(--nu-ink-soft);
+	--shiki-token-link: var(--nu-info-text);
+	max-height: 24rem;
+	margin: 0;
+	overflow: auto;
+	font: 400 14px/1.625 var(--nu-font-mono);
+	tab-size: 4;
+}

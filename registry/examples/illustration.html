@@ -1,0 +1,25 @@
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+	<div class="nu-illustration" data-name="identity" role="img" aria-label="Logo NU Identity"></div>
+	<div class="nu-illustration" data-name="padlock" role="img" aria-label="Gembok"></div>
+	<div class="nu-illustration" data-name="plug" role="img" aria-label="Steker"></div>
+	<div class="nu-illustration" data-name="lockers" role="img" aria-label="Loker"></div>
+	<div class="nu-illustration" data-name="qr" role="img" aria-label="Kode QR"></div>
+	<div class="nu-illustration" data-name="laptop" role="img" aria-label="Laptop"></div>
+</div>
+
+<script type="module">
+	import { laptop, lockers, plug } from 'https://esm.sh/@lucasmarkes/hairline@0.5';
+	import { padlockShut, qrTile, settleLogo } from './lib/nu-ui/components/illustrations.js';
+
+	const figures = {
+		identity: settleLogo,
+		padlock: padlockShut,
+		plug,
+		lockers,
+		qr: qrTile,
+		laptop
+	};
+
+	for (const element of document.querySelectorAll('.nu-illustration'))
+		figures[element.dataset.name](element);
+</script>

@@ -1,17 +1,12 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
 	import { PageHeader } from '#lib';
 	import Code from './Code.svelte';
 	import Toc from './Toc.svelte';
-	import { installCommand, tailwindNote } from './docs';
+	import { tailwindNote } from './docs';
+	import type { PageProps } from './$types';
 
-	const imports = `import './lib/nu-ui/styles/tokens.css';
-import './lib/nu-ui/styles/components.css';`;
-	const theme = `:root {
-	--nu-primary: var(--nu-brand-800);
-	--nu-primary-hover: var(--nu-brand-900);
-}`;
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -23,7 +18,7 @@ import './lib/nu-ui/styles/components.css';`;
 		<PageHeader
 			eyebrow="Dokumentasi"
 			title="Pengantar"
-			description="NU UI disalin ke proyekmu dan jadi milikmu, seperti shadcn. Komponen Svelte 5, plus class CSS biasa untuk React atau HTML."
+			description="NU UI disalin ke proyekmu dan jadi milikmu, seperti shadcn. Komponen Svelte 5, plus class CSS biasa untuk React, Vue, atau HTML."
 		/>
 
 		<section class="flex flex-col gap-3" id="pasang">
@@ -31,9 +26,11 @@ import './lib/nu-ui/styles/components.css';`;
 			<p class="nu-page-description">
 				Jalankan di folder proyekmu. Tidak perlu <code>components.json</code> atau Tailwind.
 			</p>
-			<Code code={installCommand(page.url.origin, 'all')} />
-			<p class="nu-page-description">Untuk React atau HTML, pasang gaya dan aturannya saja:</p>
-			<Code code={installCommand(page.url.origin, 'styles')} />
+			<Code {...data.all} />
+			<p class="nu-page-description">
+				Untuk React, Vue, atau HTML, pasang gaya dan aturannya saja:
+			</p>
+			<Code {...data.styles} />
 		</section>
 
 		<section class="flex flex-col gap-3" id="pakai">
@@ -42,7 +39,7 @@ import './lib/nu-ui/styles/components.css';`;
 				Import sekali di layout utama, urutannya penting. Lalu pasang <code>class="nu-root"</code>
 				di pembungkus halaman.
 			</p>
-			<Code code={imports} />
+			<Code {...data.imports} />
 			<p class="nu-page-description">{tailwindNote}</p>
 			<p class="nu-page-description">
 				Contoh kode memakai alias <code>#lib</code> (SvelteKit 3). Di SvelteKit 2 ganti dengan
@@ -56,7 +53,7 @@ import './lib/nu-ui/styles/components.css';`;
 				Timpa token di stylesheet aplikasimu yang dimuat setelah <code>tokens.css</code>. Contoh ini
 				menaikkan kontras tombol supaya lolos WCAG AA:
 			</p>
-			<Code code={theme} />
+			<Code {...data.theme} />
 		</section>
 
 		<section class="flex flex-col gap-3" id="ai">
@@ -67,7 +64,7 @@ import './lib/nu-ui/styles/components.css';`;
 				<a class="nu-link" href={resolve('/docs/rules.md')} data-sveltekit-reload>rules.md</a> dan
 				ikut terpasang sebagai <code>NU-UI-RULES.md</code>.
 			</p>
-			<Code code={`${page.url.origin}${resolve('/llms.txt')}`} />
+			<Code {...data.llms} />
 		</section>
 	</main>
 

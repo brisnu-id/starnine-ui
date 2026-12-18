@@ -1,4 +1,5 @@
 // The docs pages, the .md pages and llms.txt are all built from this list.
+import type { Language } from './highlight.server';
 import { FOLDER, components, items } from '../r/registry';
 
 const examples = import.meta.glob<string>('./examples/*.svelte', {
@@ -13,9 +14,11 @@ export interface Doc {
 	description: string;
 	/** Registry items the example needs. */
 	install: string[];
+	/** Registry items for the class-based versions. */
+	installClasses: string[];
 	/** Usage as it reads in a consumer project. */
 	code: string;
-	/** For React and plain HTML. */
+	/** For React, Vue and plain HTML. */
 	classes: string;
 	/** TypeScript interfaces taken from the component source, empty for CSS-only patterns. */
 	props: string;
@@ -29,6 +32,7 @@ const classes: Record<string, string> = {
 	dialog: 'nu-dialog, nu-dialog-title, di elemen <dialog>',
 	'empty-state': 'nu-empty, nu-empty-title, nu-empty-description',
 	field: 'nu-field, nu-label, nu-input, nu-hint, nu-error',
+	illustration: 'nu-illustration (gambarnya butuh JavaScript: @lucasmarkes/hairline)',
 	logo: 'nu-logo',
 	'page-header': 'nu-page-header, nu-page-title, nu-page-description',
 	choice: 'nu-choice, nu-choice-card',
@@ -36,8 +40,22 @@ const classes: Record<string, string> = {
 	nav: 'nu-nav (tautan aktif: aria-current="page")'
 };
 
+/** The same example for one framework. */
+export interface Example {
+	framework: string;
+	language: Language;
+	code: string;
+	install: string[];
+}
+
 // Where `#lib/...` ends up after installing from the registry.
 const installed = `${FOLDER.replace('~/src/lib', '#lib')}/`;
+
+// What the React, Vue and HTML versions need when the styles alone are not enough.
+const classInstalls: Record<string, string[]> = {
+	illustration: ['illustration'],
+	logo: ['styles', 'brand']
+};
 
 function interfaces(source: string) {
 	const blocks = source.match(/^(\t\/\*\*.*\*\/\n)?\tinterface [\s\S]*?^\t\}/gm) ?? [];
@@ -58,6 +76,7 @@ function doc(name: string, title: string, description: string): Doc {
 		title,
 		description,
 		install: install.length ? install : ['styles'],
+		installClasses: classInstalls[name] ?? ['styles'],
 		code: example.trim().replaceAll('#lib/', installed),
 		classes: classes[name],
 		props: isComponent ? interfaces(items[name].files[0].content) : ''
@@ -86,17 +105,18 @@ export const tailwindNote =
 
 const fence = (language: string, code: string) => `\`\`\`${language}\n${code}\n\`\`\``;
 
-export function markdown(doc: Doc, origin: string) {
+export function markdown(doc: Doc, examples: Example[], origin: string) {
 	return [
 		`# ${doc.title}`,
 		doc.description,
-		'## Pasang',
-		fence('bash', installCommand(origin, ...doc.install)),
-		'## Contoh',
-		fence('svelte', doc.code),
 		tailwindNote,
-		...(doc.props ? ['## Props', fence('ts', doc.props)] : []),
-		'## Class untuk React dan HTML',
+		...examples.flatMap(({ framework, language, code, install }) => [
+			`## ${framework}`,
+			fence('bash', installCommand(origin, ...install)),
+			fence(language, code)
+		]),
+		...(doc.props ? ['## Props (Svelte)', fence('ts', doc.props)] : []),
+		'## Class untuk React, Vue, dan HTML',
 		`\`${doc.classes}\``,
 		''
 	].join('\n\n');
@@ -110,7 +130,7 @@ export function llms(origin: string) {
 	return [
 		'# NU UI',
 		'',
-		'> UI library dan brand kit NU Identity: hijau dan putih, tanpa gradient. Komponen Svelte 5 dan class CSS biasa untuk React atau HTML. File sumber disalin ke proyekmu lewat CLI shadcn.',
+		'> UI library dan brand kit NU Identity: hijau dan putih, tanpa gradient. Komponen Svelte 5 dan class CSS biasa untuk React, Vue, atau HTML. File sumber disalin ke proyekmu lewat CLI shadcn.',
 		'',
 		'Baca Aturan sebelum menulis UI.',
 		'',
