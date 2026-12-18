@@ -1,0 +1,54 @@
+# NU UI
+
+UI library dan brand kit NU Identity: hijau dan putih, tanpa gradient. Mengikuti tampilan nu.id.
+
+## Pasang di proyek lain
+
+Cara kerjanya seperti shadcn: file sumber disalin ke proyekmu dan jadi milikmu. Jalankan di folder
+proyek. Tidak perlu `components.json` atau Tailwind. `<URL>` adalah alamat tempat repo ini di-host.
+
+```bash
+npx shadcn@latest add <URL>/r/all.json      # seluruh library
+npx shadcn@latest add <URL>/r/button.json   # satu komponen
+npx shadcn@latest add <URL>/r/styles.json   # gaya dan aturan saja (React, HTML)
+```
+
+| Item                                                                                        | Isi                                      |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `all`                                                                                       | semua di bawah ini                       |
+| `alert`, `badge`, `button`, `card`, `dialog`, `empty-state`, `field`, `logo`, `page-header` | komponen Svelte, beserta gaya dan aturan |
+| `styles`                                                                                    | `tokens.css`, `components.css`, aturan   |
+| `fonts`                                                                                     | Sora, Geist, Geist Mono                  |
+| `brand`                                                                                     | logo SVG, empat varian                   |
+| `rules`                                                                                     | `NU-UI-RULES.md`                         |
+
+- File masuk ke `src/lib/nu-ui/`, aturan ke `NU-UI-RULES.md` di root proyek.
+- Folder lain: tambahkan `--path web/nu-ui` (semua file masuk ke satu folder itu, tanpa subfolder).
+- File yang sama dilewati. File yang sudah kamu ubah ditanyakan dulu sebelum ditimpa.
+- Komponen hanya untuk Svelte 5.29+. React (nu.id, helpdesk) memakai `styles` dan class CSS-nya.
+
+## Aturan
+
+Ada di [registry/NU-UI-RULES.md](registry/NU-UI-RULES.md) dan ikut terpasang. Supaya AI agent
+membacanya, rujuk file itu dari `AGENTS.md` atau `CLAUDE.md` proyekmu.
+
+## Kembangkan
+
+```bash
+bun install
+bun run dev --open     # / komponen, /brand brand kit, /r/<item>.json registry
+bun run lint && bun run check && bun run test
+bun run build
+ORIGIN=https://alamat-kamu node build   # tanpa ORIGIN, perintah pasang di halaman bisa salah
+```
+
+| Folder         | Isi                                                             |
+| -------------- | --------------------------------------------------------------- |
+| `src/lib`      | komponen, gaya, logo                                            |
+| `src/routes/r` | definisi registry, dibangun dari `src/lib`                      |
+| `registry`     | aturan yang ikut terpasang                                      |
+| `adapters`     | [penyesuaian untuk helpdesk dan form.nu.id](adapters/README.md) |
+| `docs`         | [hasil riset](docs/riset-ui-kit.md)                             |
+
+Komponen baru: taruh di `src/lib/components`, ekspor di `src/lib/index.ts`, daftarkan di
+`src/routes/r/registry.ts` (tes akan gagal kalau lupa).

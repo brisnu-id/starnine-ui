@@ -1,0 +1,4 @@
+/* Optional: self-hosted fonts. Skip if the app already loads Geist and Sora. */
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/sora';

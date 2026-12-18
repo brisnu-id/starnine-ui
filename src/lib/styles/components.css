@@ -1,0 +1,439 @@
+/*
+ * NU component classes. Plain CSS, needs only tokens.css: works in Svelte, React or plain HTML.
+ * No bare element selectors, so nothing leaks into the host app.
+ */
+
+/* Put on a wrapper (or body) to get the base font and colors. */
+.nu-root {
+	background: var(--nu-canvas);
+	color: var(--nu-ink);
+	font-family: var(--nu-font-sans);
+	-webkit-font-smoothing: antialiased;
+}
+.nu-heading {
+	font-family: var(--nu-font-heading);
+	font-weight: 600;
+	letter-spacing: -0.025em;
+}
+.nu-link {
+	color: var(--nu-link);
+	font-weight: 500;
+}
+.nu-link:hover {
+	color: var(--nu-brand-700);
+}
+.nu-label-mono {
+	margin: 0;
+	color: var(--nu-muted);
+	font: 400 11px/1.5 var(--nu-font-mono);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+/* Button */
+.nu-btn {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 11px 20px;
+	border: 1px solid transparent;
+	border-radius: var(--nu-radius-control);
+	background: transparent;
+	font: 500 14px/20px var(--nu-font-sans);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 0.2s,
+		border-color 0.2s;
+}
+.nu-btn:focus-visible {
+	outline: 2px solid var(--nu-primary);
+	outline-offset: 2px;
+}
+.nu-btn:disabled {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+.nu-btn-primary {
+	background: var(--nu-primary);
+	color: var(--nu-on-primary);
+}
+.nu-btn-primary:hover:enabled,
+a.nu-btn-primary:hover {
+	background: var(--nu-primary-hover);
+}
+.nu-btn-outline {
+	border-color: var(--nu-line-strong);
+	background: var(--nu-canvas);
+	color: var(--nu-ink);
+}
+.nu-btn-outline:hover:enabled,
+a.nu-btn-outline:hover {
+	border-color: rgb(10 10 10 / 0.4);
+}
+.nu-btn-ghost {
+	color: var(--nu-ink-soft);
+}
+.nu-btn-ghost:hover:enabled,
+a.nu-btn-ghost:hover {
+	background: var(--nu-stone);
+}
+.nu-btn-danger {
+	background: #dc2626;
+	color: #ffffff;
+}
+.nu-btn-danger:hover:enabled,
+a.nu-btn-danger:hover {
+	background: var(--nu-danger-text);
+}
+.nu-btn[aria-busy='true']::before {
+	content: '';
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: nu-spin 0.6s linear infinite;
+}
+@keyframes nu-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.nu-btn[aria-busy='true']::before {
+		animation-duration: 2s;
+	}
+}
+
+/* Form field */
+.nu-field {
+	display: grid;
+	/* keeps inputs their own height when a grid row stretches the field */
+	align-content: start;
+	gap: 6px;
+}
+.nu-label {
+	color: var(--nu-ink-soft);
+	font: 500 14px/20px var(--nu-font-sans);
+}
+.nu-hint,
+.nu-error {
+	margin: 0;
+	font: 400 13px/1.5 var(--nu-font-sans);
+}
+.nu-hint {
+	color: var(--nu-muted);
+}
+.nu-error {
+	color: var(--nu-danger-text);
+}
+.nu-input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 16px;
+	border: 1px solid var(--nu-line-strong);
+	border-radius: var(--nu-radius-control);
+	background-color: var(--nu-canvas);
+	color: var(--nu-ink);
+	/* 16px stops iOS from zooming on focus */
+	font: 400 16px/24px var(--nu-font-sans);
+}
+.nu-input::placeholder {
+	color: var(--nu-faint);
+}
+.nu-input:focus {
+	border-color: var(--nu-brand-400);
+	outline: none;
+	box-shadow: 0 0 0 4px var(--nu-brand-100);
+}
+.nu-input:disabled {
+	background-color: var(--nu-stone);
+	cursor: not-allowed;
+}
+.nu-input[aria-invalid='true'] {
+	border-color: #f87171;
+}
+.nu-input[aria-invalid='true']:focus {
+	box-shadow: 0 0 0 4px #fee2e2;
+}
+textarea.nu-input {
+	min-height: 96px;
+	resize: vertical;
+}
+select.nu-input {
+	appearance: none;
+	padding-right: 40px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-position: right 14px center;
+	background-repeat: no-repeat;
+	background-size: 16px;
+}
+
+/* Checkbox and radio: <label class="nu-choice"><input type="checkbox"> Text</label> */
+.nu-choice {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 32px;
+	font: 400 14px/20px var(--nu-font-sans);
+	cursor: pointer;
+}
+.nu-choice > input {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--nu-primary);
+}
+.nu-choice-card {
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 10px 14px;
+	border: 1px solid var(--nu-line-strong);
+	border-radius: var(--nu-radius-control);
+}
+.nu-choice-card:has(input:checked) {
+	border-color: var(--nu-primary);
+	background: var(--nu-brand-50);
+}
+
+/* Badge */
+.nu-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 10px;
+	border: 1px solid var(--nu-line-strong);
+	border-radius: 9999px;
+	color: var(--nu-ink-soft);
+	font: 400 11px/1.4 var(--nu-font-mono);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.nu-badge-success {
+	border-color: var(--nu-success-line);
+	background: var(--nu-success-bg);
+	color: var(--nu-success-text);
+}
+.nu-badge-info {
+	border-color: var(--nu-info-line);
+	background: var(--nu-info-bg);
+	color: var(--nu-info-text);
+}
+.nu-badge-cyan {
+	border-color: var(--nu-cyan-line);
+	background: var(--nu-cyan-bg);
+	color: var(--nu-cyan-text);
+}
+.nu-badge-warning {
+	border-color: var(--nu-warning-line);
+	background: var(--nu-warning-bg);
+	color: var(--nu-warning-text);
+}
+.nu-badge-danger {
+	border-color: var(--nu-danger-line);
+	background: var(--nu-danger-bg);
+	color: var(--nu-danger-text);
+}
+
+/* Alert */
+.nu-alert {
+	padding: 12px 16px;
+	border: 1px solid;
+	border-radius: var(--nu-radius-control);
+	font: 400 14px/1.6 var(--nu-font-sans);
+}
+.nu-alert-title {
+	display: block;
+	font-weight: 600;
+}
+.nu-alert-success {
+	border-color: var(--nu-success-line);
+	background: var(--nu-success-bg);
+	color: var(--nu-success-text);
+}
+.nu-alert-info {
+	border-color: var(--nu-info-line);
+	background: var(--nu-info-bg);
+	color: var(--nu-info-text);
+}
+.nu-alert-warning {
+	border-color: var(--nu-warning-line);
+	background: var(--nu-warning-bg);
+	color: var(--nu-warning-text);
+}
+.nu-alert-danger {
+	border-color: var(--nu-danger-line);
+	background: var(--nu-danger-bg);
+	color: var(--nu-danger-text);
+}
+
+/* Card */
+.nu-card {
+	border: 1px solid var(--nu-line-strong);
+	border-radius: var(--nu-radius-card);
+	background: var(--nu-canvas);
+}
+.nu-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 24px;
+	border-bottom: 1px solid var(--nu-line);
+}
+.nu-card-title {
+	margin: 0;
+	color: var(--nu-ink-soft);
+	font: 400 11px/1.5 var(--nu-font-mono);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.nu-card-body {
+	padding: 20px 24px;
+}
+
+/* Page header */
+.nu-page-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+}
+.nu-page-title {
+	margin: 8px 0 0;
+	font: 600 clamp(24px, 3vw, 30px) / 1.2 var(--nu-font-heading);
+	letter-spacing: -0.025em;
+}
+.nu-page-description {
+	max-width: 42rem;
+	margin: 8px 0 0;
+	color: var(--nu-muted);
+	font: 400 14px/1.6 var(--nu-font-sans);
+}
+.nu-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* Table: wrap in <div class="nu-card nu-table-wrap"> */
+.nu-table-wrap {
+	overflow-x: auto;
+}
+.nu-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+.nu-table th {
+	padding: 12px 24px;
+	border-bottom: 1px solid var(--nu-line);
+	background: rgb(244 244 244 / 0.6);
+	color: var(--nu-muted);
+	font: 400 11px/1.5 var(--nu-font-mono);
+	letter-spacing: 0.12em;
+	text-align: left;
+	text-transform: uppercase;
+}
+.nu-table td {
+	padding: 14px 24px;
+	border-bottom: 1px solid var(--nu-line);
+	color: var(--nu-ink-soft);
+	font: 400 14px/20px var(--nu-font-sans);
+}
+.nu-table tbody tr:hover {
+	background: rgb(244 244 244 / 0.4);
+}
+.nu-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+@media (max-width: 639px) {
+	.nu-table th,
+	.nu-table td {
+		padding-inline: 12px;
+	}
+}
+
+/* Sidebar navigation: <nav class="nu-nav"><a aria-current="page">…</a></nav> */
+.nu-nav {
+	display: grid;
+	gap: 2px;
+}
+.nu-nav a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 40px;
+	padding: 0 12px;
+	border-radius: var(--nu-radius-control);
+	color: var(--nu-ink-soft);
+	font: 400 14px/20px var(--nu-font-sans);
+	text-decoration: none;
+}
+.nu-nav a:hover {
+	background: var(--nu-stone);
+}
+.nu-nav a[aria-current='page'] {
+	background: var(--nu-stone);
+	box-shadow: inset 2px 0 0 var(--nu-brand-500);
+	color: var(--nu-ink);
+	font-weight: 500;
+}
+
+/* Empty state */
+.nu-empty {
+	padding: 56px 24px;
+	text-align: center;
+}
+.nu-empty-title {
+	margin: 0;
+	font: 600 16px/1.5 var(--nu-font-heading);
+}
+.nu-empty-description {
+	margin: 4px 0 0;
+	color: var(--nu-muted);
+	font: 400 14px/1.6 var(--nu-font-sans);
+}
+.nu-empty .nu-actions {
+	justify-content: center;
+	margin-top: 16px;
+}
+
+/* Dialog, on a native <dialog> */
+.nu-dialog {
+	box-sizing: border-box;
+	width: min(28rem, calc(100vw - 32px));
+	margin: auto;
+	padding: 24px;
+	border: 1px solid var(--nu-line-strong);
+	border-radius: var(--nu-radius-card);
+	background: var(--nu-canvas);
+	color: var(--nu-ink);
+	font: 400 14px/1.6 var(--nu-font-sans);
+}
+.nu-dialog::backdrop {
+	background: rgb(10 10 10 / 0.4);
+}
+.nu-dialog-title {
+	margin: 0 0 8px;
+	font: 600 18px/1.4 var(--nu-font-heading);
+}
+.nu-dialog .nu-actions {
+	justify-content: flex-end;
+	margin-top: 24px;
+}
+
+/* Logo with wordmark */
+.nu-logo {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font: 600 18px/1 var(--nu-font-heading);
+	letter-spacing: -0.025em;
+}

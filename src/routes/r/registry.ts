@@ -1,0 +1,112 @@
+// shadcn "universal" registry items, built from the files in src/lib so there is no second copy.
+// Every file has an explicit target, so `shadcn add <url>` works without components.json.
+const sources = import.meta.glob<string>(
+	[
+		'/src/lib/components/*.svelte',
+		'/src/lib/styles/*.css',
+		'/src/lib/assets/brand/*.svg',
+		'/registry/NU-UI-RULES.md'
+	],
+	{ query: '?raw', import: 'default', eager: true }
+);
+
+interface RegistryFile {
+	path: string;
+	type: 'registry:file';
+	target: string;
+	content: string;
+}
+
+export interface RegistryItem {
+	$schema: string;
+	name: string;
+	type: 'registry:item';
+	title: string;
+	description: string;
+	dependencies?: string[];
+	files: RegistryFile[];
+	docs: string;
+}
+
+/** Where installed files land in the consumer project. */
+export const FOLDER = '~/src/lib/nu-ui';
+
+function file(source: string, target: string): RegistryFile {
+	const content = sources[source];
+	if (!content) throw new Error(`registry: missing source ${source}`);
+	return { path: source.slice(1), type: 'registry:file', target, content };
+}
+
+const lib = (path: string) => file(`/src/lib/${path}`, `${FOLDER}/${path.replace('assets/', '')}`);
+
+const rules = [file('/registry/NU-UI-RULES.md', '~/NU-UI-RULES.md')];
+// Carried by every component: identical files are skipped when installing the next one.
+const styles = [lib('styles/tokens.css'), lib('styles/components.css'), ...rules];
+const fonts = {
+	dependencies: [
+		'@fontsource-variable/geist',
+		'@fontsource-variable/geist-mono',
+		'@fontsource-variable/sora'
+	],
+	files: [lib('styles/fonts.css')]
+};
+const brand = ['mark', 'mark-white', 'mark-green', 'mark-ink'].map((name) =>
+	lib(`assets/brand/${name}.svg`)
+);
+
+const components = {
+	alert: 'Alert',
+	badge: 'Badge',
+	button: 'Button',
+	card: 'Card',
+	dialog: 'Dialog',
+	'empty-state': 'EmptyState',
+	field: 'Field',
+	logo: 'Logo',
+	'page-header': 'PageHeader'
+};
+const component = (name: string) => lib(`components/${name}.svelte`);
+
+const docs =
+	'Baca NU-UI-RULES.md. Import styles/tokens.css lalu styles/components.css sekali di layout.';
+
+function item(
+	name: string,
+	title: string,
+	description: string,
+	files: RegistryFile[],
+	dependencies?: string[]
+): [string, RegistryItem] {
+	return [
+		name,
+		{
+			$schema: 'https://ui.shadcn.com/schema/registry-item.json',
+			name,
+			type: 'registry:item',
+			title,
+			description,
+			dependencies,
+			files,
+			docs
+		}
+	];
+}
+
+export const items: Record<string, RegistryItem> = Object.fromEntries([
+	item('styles', 'Gaya dasar', 'Token, class komponen, dan aturan. Untuk React atau HTML.', styles),
+	item('rules', 'Aturan', 'Aturan pemakaian NU UI.', rules),
+	item('fonts', 'Font', 'Sora, Geist, dan Geist Mono yang di-host sendiri.', fonts.files, [
+		...fonts.dependencies
+	]),
+	item('brand', 'Logo', 'Empat varian logo dalam SVG.', brand),
+	...Object.entries(components).map(([name, svelte]) =>
+		item(name, svelte, `Komponen Svelte ${svelte}.`, [component(svelte), ...styles])
+	),
+	item(
+		'all',
+		'Semua',
+		'Seluruh library: komponen Svelte, gaya, font, logo, dan aturan.',
+		[...Object.values(components).map(component), ...styles, ...fonts.files, ...brand],
+		fonts.dependencies
+	)
+]);

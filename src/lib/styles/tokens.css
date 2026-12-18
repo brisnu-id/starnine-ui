@@ -1,0 +1,56 @@
+/*
+ * NU design tokens, copied from nu.id (tailwind.config + globals.css) as it looks today.
+ * The purple accent and all gradients are left out on purpose.
+ */
+:root {
+	--nu-brand-50: #e9fbf3;
+	--nu-brand-100: #d0f6e4;
+	--nu-brand-200: #a3eccb;
+	--nu-brand-300: #6fddad;
+	--nu-brand-400: #3dca8f;
+	--nu-brand-500: #19b378;
+	--nu-brand-600: #149e69;
+	--nu-brand-700: #0f8a5b;
+	--nu-brand-800: #0c6e49;
+	--nu-brand-900: #0a5539;
+
+	/* Roles. Override these in your own stylesheet to restyle every button, link and focus ring. */
+	--nu-primary: var(--nu-brand-500);
+	--nu-primary-hover: var(--nu-brand-600);
+	--nu-on-primary: #ffffff;
+	--nu-link: var(--nu-brand-600);
+
+	--nu-ink: #0a0a0a;
+	--nu-ink-soft: #404040;
+	--nu-muted: #737373;
+	--nu-faint: #a3a3a3;
+	--nu-canvas: #ffffff;
+	--nu-stone: #f4f4f4;
+	--nu-line: rgb(10 10 10 / 0.08);
+	--nu-line-strong: rgb(10 10 10 / 0.16);
+
+	/* Status: background, border, text. */
+	--nu-success-bg: var(--nu-brand-50);
+	--nu-success-line: var(--nu-brand-200);
+	--nu-success-text: var(--nu-brand-800);
+	--nu-info-bg: #f0f9ff;
+	--nu-info-line: #bae6fd;
+	--nu-info-text: #075985;
+	--nu-cyan-bg: #ecfeff;
+	--nu-cyan-line: #a5f3fc;
+	--nu-cyan-text: #155e75;
+	--nu-warning-bg: #fffbeb;
+	--nu-warning-line: #fde68a;
+	--nu-warning-text: #92400e;
+	--nu-danger-bg: #fef2f2;
+	--nu-danger-line: #fecaca;
+	--nu-danger-text: #b91c1c;
+
+	/* next/font users: point these at var(--font-geist-sans) and friends. */
+	--nu-font-sans: 'Geist Variable', 'Geist', system-ui, sans-serif;
+	--nu-font-heading: 'Sora Variable', 'Sora', var(--nu-font-sans);
+	--nu-font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+
+	--nu-radius-card: 6px;
+	--nu-radius-control: 8px;
+}
