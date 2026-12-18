@@ -2,3 +2,18 @@
 @import '../lib/styles/tokens.css';
 /* in the components layer so Tailwind utilities can still override */
 @import '../lib/styles/components.css' layer(components);
+
+/* without this `font-mono` and code blocks fall back to the system font, not Geist Mono */
+@theme inline {
+	--font-sans: var(--nu-font-sans);
+	--font-mono: var(--nu-font-mono);
+}
+
+/* page behaviour taken from nu.id; site only, the kit does not touch these */
+html {
+	scroll-padding-top: 4rem; /* keep anchors clear of the sticky header */
+}
+::selection {
+	background: var(--nu-brand-500);
+	color: var(--nu-on-primary);
+}

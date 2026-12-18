@@ -42,7 +42,7 @@
 	</nav>
 {/snippet}
 
-<div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
+<div class="nu-container grid grid-cols-1 gap-8 py-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
 	<details class="nu-card lg:hidden" bind:open>
 		<summary class="nu-label cursor-pointer p-3">Menu dokumentasi</summary>
 		<div class="p-2">{@render menu()}</div>

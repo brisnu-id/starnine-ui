@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '#lib/styles/fonts.css';
 	import './layout.css';
+	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/brand/mark.svg';
@@ -8,6 +9,11 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	let menuOpen = $state(false);
+	afterNavigate(() => {
+		menuOpen = false;
+	});
 
 	const links = $derived.by(() => {
 		const path = page.url.pathname;
@@ -22,21 +28,53 @@
 			{ href: resolve('/brand'), label: 'Brand kit', active: path === resolve('/brand') }
 		];
 	});
+
+	interface FooterColumn {
+		title: string;
+		items: { label: string; href: string; file?: boolean }[];
+	}
+
+	const footer: FooterColumn[] = [
+		{
+			title: 'Dokumentasi',
+			items: [
+				{ label: 'Pengantar', href: resolve('/docs') },
+				{ label: 'Komponen', href: resolve('/docs/components') },
+				{ label: 'Brand kit', href: resolve('/brand') }
+			]
+		},
+		{
+			title: 'Untuk AI agent',
+			items: [
+				{ label: 'llms.txt', href: resolve('/llms.txt'), file: true },
+				{ label: 'Aturan', href: resolve('/docs/rules.md'), file: true }
+			]
+		},
+		{
+			title: 'NU.ID',
+			items: [
+				{ label: 'nu.id', href: 'https://nu.id' },
+				{ label: 'doc.nu.id', href: 'https://doc.nu.id/docs/intro' }
+			]
+		}
+	];
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="nu-root min-h-screen">
-	<header class="border-b border-(--nu-line)">
-		<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
+<div class="nu-root flex min-h-screen flex-col">
+	<header
+		class="sticky top-0 z-50 border-b border-(--nu-line) bg-(--nu-canvas)/80 backdrop-blur-xl"
+	>
+		<div class="nu-container flex h-16 items-center justify-between">
 			<a href={resolve('/')}><Logo /></a>
-			<nav class="flex gap-6" aria-label="Utama">
+			<nav class="hidden gap-6 md:flex" aria-label="Utama">
 				{#each links as link (link.href)}
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
 					<a
-						class="nu-label-mono py-3 aria-[current=page]:text-(--nu-ink)"
+						class="font-mono text-xs tracking-wider text-(--nu-muted) uppercase hover:text-(--nu-ink) aria-[current=page]:text-(--nu-ink)"
 						href={link.href}
 						aria-current={link.active ? 'page' : undefined}
 					>
@@ -44,7 +82,112 @@
 					</a>
 				{/each}
 			</nav>
+			<button
+				type="button"
+				class="nu-btn nu-btn-ghost -mr-3 px-3 md:hidden"
+				aria-label="Buka menu"
+				onclick={() => (menuOpen = true)}
+			>
+				<svg
+					viewBox="0 0 24 24"
+					class="size-5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<path d="M4 8h16M4 16h16" />
+				</svg>
+			</button>
 		</div>
 	</header>
-	{@render children()}
+
+	<!-- phones: a full-page sheet; the native dialog brings the focus trap and Escape -->
+	<dialog
+		class="m-0 h-dvh max-h-none w-full max-w-none bg-(--nu-canvas) text-(--nu-ink)"
+		aria-label="Menu"
+		onclose={() => (menuOpen = false)}
+		{@attach (dialog: HTMLDialogElement) => {
+			if (menuOpen) dialog.showModal();
+			else dialog.close();
+		}}
+	>
+		<div class="nu-container flex h-16 items-center justify-between border-b border-(--nu-line)">
+			<Logo />
+			<button
+				type="button"
+				class="nu-btn nu-btn-ghost -mr-3 px-3"
+				aria-label="Tutup menu"
+				onclick={() => (menuOpen = false)}
+			>
+				<svg
+					viewBox="0 0 24 24"
+					class="size-5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<path d="M6 6l12 12M18 6 6 18" />
+				</svg>
+			</button>
+		</div>
+		<nav class="nu-container divide-y divide-(--nu-line) pt-4" aria-label="Utama">
+			{#each links as link, index (link.href)}
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
+				<a
+					class="flex items-center gap-4 py-5"
+					href={link.href}
+					aria-current={link.active ? 'page' : undefined}
+					onclick={() => (menuOpen = false)}
+				>
+					<span class="font-mono text-xs text-(--nu-faint)">0{index + 1}</span>
+					<span class="nu-heading text-2xl">{link.label}</span>
+				</a>
+			{/each}
+		</nav>
+	</dialog>
+
+	<div class="flex-1">{@render children()}</div>
+
+	<footer class="border-t border-(--nu-line) bg-(--nu-stone)/40">
+		<div class="nu-container py-14">
+			<div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+				<div>
+					<a class="inline-block" href={resolve('/')}><Logo /></a>
+					<p class="nu-page-description max-w-xs">
+						Komponen antarmuka untuk ekosistem digital Nahdlatul Ulama.
+					</p>
+				</div>
+				{#each footer as column (column.title)}
+					<div>
+						<h2 class="nu-label-mono">{column.title}</h2>
+						<ul class="mt-4 grid gap-3">
+							{#each column.items as item (item.href)}
+								<li>
+									<!-- eslint-disable svelte/no-navigation-without-resolve -- resolved above, or external -->
+									<a
+										class="text-sm text-(--nu-muted) hover:text-(--nu-link)"
+										href={item.href}
+										data-sveltekit-reload={item.file}
+									>
+										{item.label}
+									</a>
+									<!-- eslint-enable svelte/no-navigation-without-resolve -->
+								</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
+			</div>
+			<div
+				class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-(--nu-line) pt-6 font-mono text-xs text-(--nu-muted) sm:flex-row"
+			>
+				<p class="m-0">NU UI Kit</p>
+				<p class="m-0">Visi <span class="text-(--nu-link)">Satu Data NU</span></p>
+			</div>
+		</div>
+	</footer>
 </div>

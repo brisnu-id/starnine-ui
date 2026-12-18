@@ -47,7 +47,7 @@
 	<title>Brand kit NU Identity</title>
 </svelte:head>
 
-<main class="mx-auto grid max-w-4xl gap-12 px-5 py-10">
+<main class="nu-container grid grid-cols-1 gap-12 py-10">
 	<PageHeader
 		eyebrow="Brand kit"
 		title="NU Identity"
@@ -56,7 +56,7 @@
 
 	<section class="grid gap-4">
 		<h2 class="nu-heading text-xl">Logo</h2>
-		<div class="grid gap-4 sm:grid-cols-2">
+		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 			{#each logos as logo (logo.color)}
 				<figure class="nu-card overflow-hidden">
 					<div class="grid h-32 place-items-center" style:background={logo.bg}>
@@ -67,7 +67,9 @@
 					>
 						<span class="text-sm">{logo.label}</span>
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- asset file, not a route -->
-						<a class="nu-link text-sm" href={logo.file} download={logo.name}>Unduh SVG</a>
+						<a class="nu-link text-sm whitespace-nowrap" href={logo.file} download={logo.name}>
+							Unduh SVG
+						</a>
 					</figcaption>
 				</figure>
 			{/each}
@@ -90,7 +92,7 @@
 
 	<section class="grid gap-4">
 		<h2 class="nu-heading text-xl">Warna</h2>
-		<ul class="grid gap-3 sm:grid-cols-3">
+		<ul class="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
 			{#each colors as color (color.name)}
 				<li class="nu-card overflow-hidden">
 					<div class="h-16 border-b border-(--nu-line)" style:background={color.hex}></div>

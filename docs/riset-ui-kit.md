@@ -7,6 +7,8 @@ Diteliti 18 Desember 2026.
 - Ikut tampilan nu.id sekarang: `#19B378` dengan teks putih, Sora + Geist, radius 8px dan 6px.
 - Hijau dan putih, tanpa ungu, tanpa gradient. Logo dikecualikan dari aturan ungu.
 - Ikon ditunda.
+- Ukuran halaman (lebar container, header, hero, footer) mengikuti revamp nu.id di
+  `gryzein/new-nuid`. Gradient, ungu, dan figur hairline dari revamp itu tidak diambil.
 
 ## Aplikasi dan kodenya
 

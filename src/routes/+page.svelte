@@ -23,28 +23,42 @@
 	<title>NU UI Kit</title>
 </svelte:head>
 
-<main class="mx-auto max-w-6xl px-5">
-	<section class="grid justify-items-center gap-5 py-16 text-center">
+<main class="nu-container">
+	<section class="grid justify-items-center gap-5 py-16 text-center lg:py-20">
 		<a class="nu-badge nu-badge-success" href={resolve('/llms.txt')} data-sveltekit-reload>
 			Baru: llms.txt untuk AI agent →
 		</a>
-		<h1 class="nu-heading m-0 max-w-3xl text-4xl text-balance sm:text-5xl">
-			Satu fondasi untuk UI ekosistem NU
+		<h1
+			class="nu-heading m-0 max-w-3xl text-4xl leading-[1.05] text-balance sm:text-5xl lg:text-[3.6rem]"
+		>
+			Satu fondasi untuk UI <span class="text-(--nu-link)">ekosistem NU</span>
 		</h1>
-		<p class="m-0 max-w-xl text-lg text-(--nu-muted)">
+		<p class="m-0 max-w-xl text-lg leading-relaxed text-(--nu-muted)">
 			Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih, tanpa gradient. Salin
 			kodenya, ubah, jadikan milikmu.
 		</p>
-		<div class="nu-actions justify-center">
-			<a class="nu-btn nu-btn-primary" href={resolve('/docs')}>Mulai pakai</a>
-			<a class="nu-btn nu-btn-outline" href={resolve('/docs/components')}>Lihat komponen</a>
+		<div class="nu-actions mt-3 justify-center gap-3">
+			<a class="nu-btn nu-btn-primary px-6 py-3.5 text-base" href={resolve('/docs')}>Mulai pakai</a>
+			<a class="nu-btn nu-btn-outline px-6 py-3.5 text-base" href={resolve('/docs/components')}>
+				Lihat komponen
+			</a>
 		</div>
 	</section>
 
 	<section
-		class="columns-1 gap-4 pb-16 *:mb-4 *:break-inside-avoid md:columns-2 lg:columns-3"
+		class="columns-1 gap-4 pb-20 *:mb-4 *:break-inside-avoid md:columns-2 lg:columns-3 lg:pb-28 xl:columns-4"
 		aria-label="Contoh pemakaian"
 	>
+		<div class="nu-card nu-card-body grid justify-items-center gap-4 text-center">
+			<Logo wordmark={false} size={48} />
+			<div>
+				<p class="nu-heading m-0 text-lg">Masuk dengan NU.ID</p>
+				<p class="nu-page-description">Satu akun untuk seluruh layanan digital NU.</p>
+			</div>
+			<input class="nu-input" type="email" placeholder="nama@mail.nu.id" aria-label="Email NU.ID" />
+			<Button class="w-full">Lanjutkan</Button>
+		</div>
+
 		<div class="nu-card nu-card-body grid gap-4">
 			<div class="nu-actions">
 				<Button>Simpan</Button>
@@ -66,8 +80,14 @@
 			</div>
 		</div>
 
-		<!-- tighter cells so three columns of text fit a narrow card -->
-		<div class="[&_td]:px-3 [&_th]:px-3"><Tickets /></div>
+		<div class="nu-card"><Empty /></div>
+
+		<!-- tighter cells, and no unit column once three or four columns make the card narrow -->
+		<div
+			class="[&_td]:px-3 lg:[&_td:nth-child(2)]:hidden [&_th]:px-3 lg:[&_th:nth-child(2)]:hidden"
+		>
+			<Tickets />
+		</div>
 
 		<Card title="Aduan selesai">
 			<ol class="flex h-48 items-end gap-3">
@@ -97,6 +117,8 @@
 			<Button class="w-full">Lihat laporan</Button>
 		</Card>
 
+		<Card title="Pemberitahuan"><Alerts /></Card>
+
 		<Card title="Buat aduan">
 			<div class="grid gap-4">
 				<Field label="Judul">
@@ -118,20 +140,6 @@
 		</Card>
 
 		<Card title="Menu akun"><Menu /></Card>
-
-		<div class="nu-card nu-card-body grid justify-items-center gap-4 text-center">
-			<Logo wordmark={false} size={48} />
-			<div>
-				<p class="nu-heading m-0 text-lg">Masuk dengan NU.ID</p>
-				<p class="nu-page-description">Satu akun untuk seluruh layanan digital NU.</p>
-			</div>
-			<input class="nu-input" type="email" placeholder="nama@mail.nu.id" aria-label="Email NU.ID" />
-			<Button class="w-full">Lanjutkan</Button>
-		</div>
-
-		<Card title="Pemberitahuan"><Alerts /></Card>
-
-		<div class="nu-card"><Empty /></div>
 
 		<div>
 			<Alert tone="info" title="Butuh bantuan?">Tim support membalas di hari kerja.</Alert>

@@ -43,6 +43,7 @@ Bisa dipakai di React, Svelte, atau HTML biasa:
 
 | Kebutuhan     | Class                                                                        |
 | ------------- | ---------------------------------------------------------------------------- |
+| Lebar halaman | `nu-container` (84rem, jarak tepi 20–48px) untuk header, isi, dan footer     |
 | Tombol        | `nu-btn` + `nu-btn-primary` / `-outline` / `-ghost` / `-danger`              |
 | Isian         | `nu-field`, `nu-label`, `nu-input`, `nu-hint`, `nu-error`                    |
 | Pilihan       | `nu-choice`, `nu-choice-card`                                                |

@@ -26,3 +26,26 @@ test('every link in llms.txt answers, and unknown components do not', async ({ r
 	expect((await request.get('/docs/components/nope')).status()).toBe(404);
 	expect((await request.get('/docs/components/nope.md')).status()).toBe(404);
 });
+
+// nu.id's page width: 84rem including a clamp(20px, 5vw, 48px) gutter
+for (const [width, start] of [
+	[1440, 96],
+	[390, 20]
+]) {
+	test(`header, content and footer share one container at ${width}px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto('/');
+		for (const selector of ['header a', 'main section >> nth=1', 'footer a'])
+			expect((await page.locator(selector).first().boundingBox())!.x, selector).toBe(start);
+	});
+}
+
+test('the phone menu opens, navigates and closes itself', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+	await page.getByRole('button', { name: 'Buka menu' }).click();
+	const menu = page.getByRole('dialog', { name: 'Menu' });
+	await menu.getByRole('link', { name: 'Komponen' }).click();
+	await expect(page).toHaveURL(/\/docs\/components$/);
+	await expect(menu).toBeHidden();
+});
