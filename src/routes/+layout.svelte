@@ -69,7 +69,7 @@
 		class="sticky top-0 z-50 border-b border-(--nu-line) bg-(--nu-canvas)/80 backdrop-blur-xl"
 	>
 		<div class="nu-container flex h-16 items-center justify-between">
-			<a href={resolve('/')}><Logo /></a>
+			<a class="flex" href={resolve('/')}><Logo /></a>
 			<nav class="hidden gap-6 md:flex" aria-label="Utama">
 				{#each links as link (link.href)}
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
