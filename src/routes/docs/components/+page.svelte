@@ -13,7 +13,7 @@
 	<title>Komponen · NU UI Kit</title>
 </svelte:head>
 
-<main class="grid min-w-0 content-start gap-10">
+<main data-reveal class="grid min-w-0 content-start gap-10">
 	<PageHeader
 		eyebrow="Dokumentasi"
 		title="Komponen"
@@ -21,9 +21,9 @@
 	/>
 
 	{#each groups as [label, list] (label)}
-		<section class="grid gap-4">
+		<section data-reveal class="grid gap-4">
 			<h2 class="nu-heading text-xl">{label}</h2>
-			<ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+			<ul data-reveal class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
 				{#each list as doc (doc.name)}
 					<li class="grid">
 						<a

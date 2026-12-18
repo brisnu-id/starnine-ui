@@ -1,11 +1,12 @@
 <script lang="ts">
 	import '#lib/styles/fonts.css';
 	import './layout.css';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/brand/mark.svg';
 	import { Logo } from '#lib';
+	import { fadeBetweenPages, revealOnScroll } from './reveal';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -13,7 +14,9 @@
 	let menuOpen = $state(false);
 	afterNavigate(() => {
 		menuOpen = false;
+		revealOnScroll();
 	});
+	onNavigate(fadeBetweenPages);
 
 	const links = $derived.by(() => {
 		const path = page.url.pathname;

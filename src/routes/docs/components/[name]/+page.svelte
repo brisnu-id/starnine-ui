@@ -34,78 +34,80 @@
 </svelte:head>
 
 <div class="grid min-w-0 grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_10rem]">
-	<main class="flex min-w-0 flex-col gap-10">
-		<PageHeader title={doc.title} description={doc.description}>
-			{#snippet actions()}
-				<CopyButton text={data.markdown} label="Salin halaman" />
-				<a
-					class="nu-btn nu-btn-outline"
-					href={resolve('/docs/components/[name].md', { name: doc.name })}
-					data-sveltekit-reload
-				>
-					.md
-				</a>
-			{/snippet}
-		</PageHeader>
-
-		<section class="flex flex-col gap-3" id="contoh" aria-label="Contoh">
-			<div class="nu-card p-6">
-				<!-- keyed so one example's state never carries over to the next page -->
-				{#key doc.name}<Preview />{/key}
-			</div>
-			<div class="flex flex-wrap gap-1" role="group" aria-label="Framework">
-				{#each data.examples as item (item.framework)}
-					<button
-						type="button"
-						class="nu-btn nu-btn-ghost aria-pressed:bg-(--nu-stone) aria-pressed:text-(--nu-ink)"
-						aria-pressed={item.framework === framework}
-						onclick={() => (framework = item.framework)}
+	<!-- keyed so each component animates in and no example's state carries over -->
+	{#key doc.name}
+		<main data-reveal class="flex min-w-0 flex-col gap-10">
+			<PageHeader title={doc.title} description={doc.description}>
+				{#snippet actions()}
+					<CopyButton text={data.markdown} label="Salin halaman" />
+					<a
+						class="nu-btn nu-btn-outline"
+						href={resolve('/docs/components/[name].md', { name: doc.name })}
+						data-sveltekit-reload
 					>
-						{item.framework}
-					</button>
-				{/each}
-			</div>
-			<Code {...current.example} />
-			<p class="nu-page-description">{tailwindNote}</p>
-		</section>
+						.md
+					</a>
+				{/snippet}
+			</PageHeader>
 
-		<section class="flex flex-col gap-3" id="pasang">
-			<h2 class="nu-heading text-xl">Pasang</h2>
-			<Code {...current.install} />
-		</section>
-
-		{#if propsCode}
-			<section class="flex flex-col gap-3" id="props">
-				<h2 class="nu-heading text-xl">Props</h2>
-				<Code {...propsCode} />
+			<section data-reveal class="flex flex-col gap-3" id="contoh" aria-label="Contoh">
+				<div class="nu-card p-6">
+					<Preview />
+				</div>
+				<div class="flex flex-wrap gap-1" role="group" aria-label="Framework">
+					{#each data.examples as item (item.framework)}
+						<button
+							type="button"
+							class="nu-btn nu-btn-ghost aria-pressed:bg-(--nu-stone) aria-pressed:text-(--nu-ink)"
+							aria-pressed={item.framework === framework}
+							onclick={() => (framework = item.framework)}
+						>
+							{item.framework}
+						</button>
+					{/each}
+				</div>
+				<Code {...current.example} />
+				<p class="nu-page-description">{tailwindNote}</p>
 			</section>
-		{/if}
 
-		<section class="flex flex-col gap-3" id="class">
-			<h2 class="nu-heading text-xl">Class CSS</h2>
-			<p class="nu-page-description">Untuk React, Vue, dan HTML biasa.</p>
-			<p class="m-0 font-mono text-sm leading-relaxed">{doc.classes}</p>
-		</section>
+			<section data-reveal class="flex flex-col gap-3" id="pasang">
+				<h2 class="nu-heading text-xl">Pasang</h2>
+				<Code {...current.install} />
+			</section>
 
-		<nav class="flex justify-between gap-3" aria-label="Komponen lain">
-			{#if data.previous}
-				<a
-					class="nu-btn nu-btn-outline"
-					href={resolve('/docs/components/[name]', { name: data.previous.name })}
-				>
-					← {data.previous.title}
-				</a>
+			{#if propsCode}
+				<section data-reveal class="flex flex-col gap-3" id="props">
+					<h2 class="nu-heading text-xl">Props</h2>
+					<Code {...propsCode} />
+				</section>
 			{/if}
-			{#if data.next}
-				<a
-					class="nu-btn nu-btn-outline ml-auto"
-					href={resolve('/docs/components/[name]', { name: data.next.name })}
-				>
-					{data.next.title} →
-				</a>
-			{/if}
-		</nav>
-	</main>
+
+			<section data-reveal class="flex flex-col gap-3" id="class">
+				<h2 class="nu-heading text-xl">Class CSS</h2>
+				<p class="nu-page-description">Untuk React, Vue, dan HTML biasa.</p>
+				<p class="m-0 font-mono text-sm leading-relaxed">{doc.classes}</p>
+			</section>
+
+			<nav class="flex justify-between gap-3" aria-label="Komponen lain">
+				{#if data.previous}
+					<a
+						class="nu-btn nu-btn-outline"
+						href={resolve('/docs/components/[name]', { name: data.previous.name })}
+					>
+						← {data.previous.title}
+					</a>
+				{/if}
+				{#if data.next}
+					<a
+						class="nu-btn nu-btn-outline ml-auto"
+						href={resolve('/docs/components/[name]', { name: data.next.name })}
+					>
+						{data.next.title} →
+					</a>
+				{/if}
+			</nav>
+		</main>
+	{/key}
 
 	<Toc {sections} />
 </div>

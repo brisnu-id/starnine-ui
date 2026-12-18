@@ -23,8 +23,8 @@
 	<title>NU UI Kit</title>
 </svelte:head>
 
-<main class="nu-container">
-	<section class="grid justify-items-center gap-5 py-16 text-center lg:py-20">
+<main data-reveal class="nu-container">
+	<section data-reveal class="grid justify-items-center gap-5 py-16 text-center lg:py-20">
 		<a class="nu-badge nu-badge-success" href={resolve('/llms.txt')} data-sveltekit-reload>
 			Baru: llms.txt untuk AI agent →
 		</a>
@@ -46,6 +46,7 @@
 	</section>
 
 	<section
+		data-reveal
 		class="columns-1 gap-4 pb-20 *:mb-4 *:break-inside-avoid md:columns-2 lg:columns-3 lg:pb-28 xl:columns-4"
 		aria-label="Contoh pemakaian"
 	>

@@ -61,3 +61,22 @@ test('the phone menu opens, navigates and closes itself', async ({ page }) => {
 	await expect(page).toHaveURL(/\/docs\/components$/);
 	await expect(menu).toBeHidden();
 });
+
+test('content below the fold waits, then appears on scroll', async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 600 });
+	await page.goto('/brand');
+	const waiting = page.locator('.reveal-wait');
+	await expect(waiting).not.toHaveCount(0);
+	const last = page.locator('main > section').last().locator('p');
+	await expect(last).toHaveCSS('opacity', '0');
+	await last.scrollIntoViewIfNeeded();
+	await expect(last).toHaveCSS('opacity', '1');
+});
+
+test('nothing is held back with reduced motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/brand');
+	await page.getByRole('link', { name: 'Docs', exact: true }).first().click();
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pengantar');
+	await expect(page.locator('.reveal-wait')).toHaveCount(0);
+});

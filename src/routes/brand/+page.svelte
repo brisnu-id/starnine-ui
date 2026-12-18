@@ -47,16 +47,16 @@
 	<title>Brand kit NU Identity</title>
 </svelte:head>
 
-<main class="nu-container grid grid-cols-1 gap-12 py-10">
+<main data-reveal class="nu-container grid grid-cols-1 gap-12 py-10">
 	<PageHeader
 		eyebrow="Brand kit"
 		title="NU Identity"
 		description="Satu Akun untuk Seluruh Ekosistem Digital NU. Nama pendek: NU.ID."
 	/>
 
-	<section class="grid gap-4">
+	<section data-reveal class="grid gap-4">
 		<h2 class="nu-heading text-xl">Logo</h2>
-		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		<div data-reveal class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 			{#each logos as logo (logo.color)}
 				<figure class="nu-card overflow-hidden">
 					<div class="grid h-32 place-items-center" style:background={logo.bg}>
@@ -90,9 +90,9 @@
 		</div>
 	</section>
 
-	<section class="grid gap-4">
+	<section data-reveal class="grid gap-4">
 		<h2 class="nu-heading text-xl">Warna</h2>
-		<ul class="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
+		<ul data-reveal class="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
 			{#each colors as color (color.name)}
 				<li class="nu-card overflow-hidden">
 					<div class="h-16 border-b border-(--nu-line)" style:background={color.hex}></div>
@@ -103,7 +103,7 @@
 				</li>
 			{/each}
 		</ul>
-		<div class="grid grid-cols-5 gap-1 sm:grid-cols-10">
+		<div data-reveal class="grid grid-cols-5 gap-1 sm:grid-cols-10">
 			{#each scale as step (step)}
 				<div class="text-center">
 					<div class="h-10 rounded-sm" style:background="var(--nu-brand-{step})"></div>
@@ -117,7 +117,7 @@
 		</p>
 	</section>
 
-	<section class="grid gap-4">
+	<section data-reveal class="grid gap-4">
 		<h2 class="nu-heading text-xl">Tipografi</h2>
 		<div class="nu-card nu-card-body grid gap-5">
 			<div>
@@ -135,7 +135,7 @@
 		</div>
 	</section>
 
-	<section class="grid gap-4">
+	<section data-reveal class="grid gap-4">
 		<h2 class="nu-heading text-xl">Bentuk</h2>
 		<p>
 			Radius 8px untuk kontrol dan 6px untuk kartu. Garis tipis 1px. Tanpa gradient dan tanpa
