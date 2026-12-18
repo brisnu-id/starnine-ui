@@ -8,6 +8,20 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	const links = $derived.by(() => {
+		const path = page.url.pathname;
+		const inComponents = path.startsWith(resolve('/docs/components'));
+		return [
+			{
+				href: resolve('/docs'),
+				label: 'Docs',
+				active: path.startsWith(resolve('/docs')) && !inComponents
+			},
+			{ href: resolve('/docs/components'), label: 'Komponen', active: inComponents },
+			{ href: resolve('/brand'), label: 'Brand kit', active: path === resolve('/brand') }
+		];
+	});
 </script>
 
 <svelte:head>
@@ -16,23 +30,19 @@
 
 <div class="nu-root min-h-screen">
 	<header class="border-b border-(--nu-line)">
-		<div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-5 py-3">
+		<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
 			<a href={resolve('/')}><Logo /></a>
 			<nav class="flex gap-6" aria-label="Utama">
-				<a
-					class="nu-label-mono py-3 aria-[current=page]:text-(--nu-ink)"
-					href={resolve('/')}
-					aria-current={page.url.pathname === resolve('/') ? 'page' : undefined}
-				>
-					Komponen
-				</a>
-				<a
-					class="nu-label-mono py-3 aria-[current=page]:text-(--nu-ink)"
-					href={resolve('/brand')}
-					aria-current={page.url.pathname === resolve('/brand') ? 'page' : undefined}
-				>
-					Brand kit
-				</a>
+				{#each links as link (link.href)}
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
+					<a
+						class="nu-label-mono py-3 aria-[current=page]:text-(--nu-ink)"
+						href={link.href}
+						aria-current={link.active ? 'page' : undefined}
+					>
+						{link.label}
+					</a>
+				{/each}
 			</nav>
 		</div>
 	</header>

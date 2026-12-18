@@ -36,19 +36,21 @@ membacanya, rujuk file itu dari `AGENTS.md` atau `CLAUDE.md` proyekmu.
 
 ```bash
 bun install
-bun run dev --open     # / komponen, /brand brand kit, /r/<item>.json registry
+bun run dev --open     # / contoh, /docs dokumentasi, /brand, /llms.txt, /r/<item>.json registry
 bun run lint && bun run check && bun run test
 bun run build
 ORIGIN=https://alamat-kamu node build   # tanpa ORIGIN, perintah pasang di halaman bisa salah
 ```
 
-| Folder         | Isi                                                             |
-| -------------- | --------------------------------------------------------------- |
-| `src/lib`      | komponen, gaya, logo                                            |
-| `src/routes/r` | definisi registry, dibangun dari `src/lib`                      |
-| `registry`     | aturan yang ikut terpasang                                      |
-| `adapters`     | [penyesuaian untuk helpdesk dan form.nu.id](adapters/README.md) |
-| `docs`         | [hasil riset](docs/riset-ui-kit.md)                             |
+| Folder            | Isi                                                             |
+| ----------------- | --------------------------------------------------------------- |
+| `src/lib`         | komponen, gaya, logo                                            |
+| `src/routes/r`    | definisi registry, dibangun dari `src/lib`                      |
+| `src/routes/docs` | halaman dokumentasi dan contoh per komponen                     |
+| `registry`        | aturan yang ikut terpasang                                      |
+| `adapters`        | [penyesuaian untuk helpdesk dan form.nu.id](adapters/README.md) |
+| `docs`            | [hasil riset](docs/riset-ui-kit.md)                             |
 
 Komponen baru: taruh di `src/lib/components`, ekspor di `src/lib/index.ts`, daftarkan di
-`src/routes/r/registry.ts` (tes akan gagal kalau lupa).
+`src/routes/r/registry.ts`, beri class CSS-nya di `src/routes/docs/docs.ts`, dan buat contohnya di
+`src/routes/docs/examples/<nama>.svelte`. Halaman docs, versi `.md`, dan `llms.txt` ikut terisi.

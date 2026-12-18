@@ -54,16 +54,17 @@ const brand = ['mark', 'mark-white', 'mark-green', 'mark-ink'].map((name) =>
 	lib(`assets/brand/${name}.svg`)
 );
 
-const components = {
-	alert: 'Alert',
-	badge: 'Badge',
-	button: 'Button',
-	card: 'Card',
-	dialog: 'Dialog',
-	'empty-state': 'EmptyState',
-	field: 'Field',
-	logo: 'Logo',
-	'page-header': 'PageHeader'
+/** Item name to [Svelte file name, one-line description]. */
+export const components: Record<string, [string, string]> = {
+	alert: ['Alert', 'Pemberitahuan di dalam halaman: sukses, info, peringatan, atau gagal.'],
+	badge: ['Badge', 'Label status kecil, selalu dengan teks.'],
+	button: ['Button', 'Tombol dengan empat varian dan keadaan memuat.'],
+	card: ['Card', 'Kotak bergaris dengan judul dan aksi.'],
+	dialog: ['Dialog', 'Dialog modal dari elemen dialog bawaan browser.'],
+	'empty-state': ['EmptyState', 'Keadaan kosong dengan ajakan bertindak.'],
+	field: ['Field', 'Label, petunjuk, dan pesan salah untuk input, select, atau textarea.'],
+	logo: ['Logo', 'Logo NU Identity dalam empat varian warna.'],
+	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
 const component = (name: string) => lib(`components/${name}.svelte`);
 
@@ -99,14 +100,19 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 		...fonts.dependencies
 	]),
 	item('brand', 'Logo', 'Empat varian logo dalam SVG.', brand),
-	...Object.entries(components).map(([name, svelte]) =>
-		item(name, svelte, `Komponen Svelte ${svelte}.`, [component(svelte), ...styles])
+	...Object.entries(components).map(([name, [svelte, description]]) =>
+		item(name, svelte, description, [component(svelte), ...styles])
 	),
 	item(
 		'all',
 		'Semua',
 		'Seluruh library: komponen Svelte, gaya, font, logo, dan aturan.',
-		[...Object.values(components).map(component), ...styles, ...fonts.files, ...brand],
+		[
+			...Object.values(components).map(([svelte]) => component(svelte)),
+			...styles,
+			...fonts.files,
+			...brand
+		],
 		fonts.dependencies
 	)
 ]);

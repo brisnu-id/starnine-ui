@@ -1,144 +1,140 @@
 <script lang="ts">
-	import { page } from '$app/state';
-	import { Alert, Badge, Button, Card, Dialog, EmptyState, Field, PageHeader } from '#lib';
+	import { resolve } from '$app/paths';
+	import { Alert, Badge, Button, Card, Dialog, Field, Logo } from '#lib';
+	import Alerts from './docs/examples/alert.svelte';
+	import Empty from './docs/examples/empty-state.svelte';
+	import Menu from './docs/examples/nav.svelte';
+	import Tickets from './docs/examples/table.svelte';
 
-	// Sample data. Statuses are the ticket stages of Digdaya Support.
-	const tickets = [
-		{ title: 'Tidak bisa masuk ke Persuratan', unit: 'PCNU', status: 'Diterima', tone: 'neutral' },
-		{ title: 'Tanda tangan surat gagal', unit: 'PWNU', status: 'Ditinjau', tone: 'cyan' },
-		{ title: 'Data pengurus belum muncul', unit: 'MWCNU', status: 'Diteruskan', tone: 'warning' },
-		{ title: 'Unggah berkas berhenti', unit: 'PBNU', status: 'Dikerjakan', tone: 'info' },
-		{ title: 'Ganti email akun', unit: 'PCNU', status: 'Selesai', tone: 'success' },
-		{ title: 'Aduan ganda', unit: 'PRNU', status: 'Ditutup', tone: 'danger' }
-	] as const;
+	// Sample numbers for the chart example.
+	const months = [
+		{ name: 'Jul', total: 42 },
+		{ name: 'Agu', total: 68 },
+		{ name: 'Sep', total: 55 },
+		{ name: 'Okt', total: 74 },
+		{ name: 'Nov', total: 38 }
+	];
+	const most = Math.max(...months.map((month) => month.total));
 
 	let open = $state(false);
-	let session = $state('pagi');
 </script>
 
 <svelte:head>
 	<title>NU UI Kit</title>
 </svelte:head>
 
-<main class="mx-auto grid max-w-4xl gap-12 px-5 py-10">
-	<PageHeader
-		eyebrow="UI library"
-		title="NU UI Kit"
-		description="Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih, tanpa gradient."
-	/>
-
-	<section class="grid gap-3">
-		<h2 class="nu-heading text-xl">Pasang</h2>
-		<p class="nu-page-description">
-			Jalankan di folder proyekmu. <code>all</code> bisa diganti nama komponen, misalnya
-			<code>button</code>, atau <code>styles</code> untuk React dan HTML.
+<main class="mx-auto max-w-6xl px-5">
+	<section class="grid justify-items-center gap-5 py-16 text-center">
+		<a class="nu-badge nu-badge-success" href={resolve('/llms.txt')} data-sveltekit-reload>
+			Baru: llms.txt untuk AI agent →
+		</a>
+		<h1 class="nu-heading m-0 max-w-3xl text-4xl text-balance sm:text-5xl">
+			Satu fondasi untuk UI ekosistem NU
+		</h1>
+		<p class="m-0 max-w-xl text-lg text-(--nu-muted)">
+			Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih, tanpa gradient. Salin
+			kodenya, ubah, jadikan milikmu.
 		</p>
-		<pre class="nu-card overflow-x-auto p-4 text-sm"><code
-				>npx shadcn@latest add {page.url.origin}/r/all.json</code
-			></pre>
-	</section>
-
-	<section class="grid gap-4">
-		<h2 class="nu-heading text-xl">Tombol</h2>
-		<div class="nu-actions">
-			<Button>Simpan</Button>
-			<Button variant="outline">Batal</Button>
-			<Button variant="ghost">Lewati</Button>
-			<Button variant="danger">Hapus</Button>
-			<Button loading>Mengirim</Button>
-			<Button disabled>Nonaktif</Button>
+		<div class="nu-actions justify-center">
+			<a class="nu-btn nu-btn-primary" href={resolve('/docs')}>Mulai pakai</a>
+			<a class="nu-btn nu-btn-outline" href={resolve('/docs/components')}>Lihat komponen</a>
 		</div>
 	</section>
 
-	<section class="grid gap-4">
-		<h2 class="nu-heading text-xl">Isian</h2>
-		<div class="grid gap-4 sm:grid-cols-2">
-			<Field label="Email" hint="Gunakan email yang terdaftar.">
-				{#snippet children(control)}
-					<input class="nu-input" type="email" placeholder="nama@mail.nu.id" {...control} />
-				{/snippet}
-			</Field>
-			<Field label="Aplikasi">
-				{#snippet children(control)}
-					<select class="nu-input" {...control}>
-						<option>Persuratan</option>
-						<option>Kepengurusan</option>
-					</select>
-				{/snippet}
-			</Field>
-			<Field label="Judul aduan" error="Judul wajib diisi.">
-				{#snippet children(control)}
-					<input class="nu-input" {...control} />
-				{/snippet}
-			</Field>
-			<Field label="Keterangan">
-				{#snippet children(control)}
-					<textarea class="nu-input" {...control}></textarea>
-				{/snippet}
-			</Field>
-		</div>
-	</section>
-
-	<section class="grid gap-4">
-		<h2 class="nu-heading text-xl">Pilihan</h2>
-		<label class="nu-choice"><input type="checkbox" checked /> Kirim salinan ke email saya</label>
-		<fieldset class="grid gap-2 sm:grid-cols-2">
-			<legend class="nu-label mb-2">Pilih sesi</legend>
-			<label class="nu-choice nu-choice-card">
-				<input type="radio" bind:group={session} value="pagi" /> Pagi
+	<section
+		class="columns-1 gap-4 pb-16 *:mb-4 *:break-inside-avoid md:columns-2 lg:columns-3"
+		aria-label="Contoh pemakaian"
+	>
+		<div class="nu-card nu-card-body grid gap-4">
+			<div class="nu-actions">
+				<Button>Simpan</Button>
+				<Button variant="outline">Batal</Button>
+				<Button variant="ghost">Lewati</Button>
+			</div>
+			<input class="nu-input" type="search" placeholder="Cari aduan" aria-label="Cari aduan" />
+			<textarea class="nu-input" placeholder="Tulis pesan" aria-label="Pesan"></textarea>
+			<div class="nu-actions">
+				<Badge tone="success">Selesai</Badge>
+				<Badge tone="info">Dikerjakan</Badge>
+				<Badge tone="warning">Diteruskan</Badge>
+			</div>
+			<label class="nu-choice">
+				<input type="checkbox" checked /> Kirim salinan ke email saya
 			</label>
-			<label class="nu-choice nu-choice-card">
-				<input type="radio" bind:group={session} value="siang" /> Siang
-			</label>
-		</fieldset>
-	</section>
-
-	<section class="grid gap-4">
-		<h2 class="nu-heading text-xl">Pemberitahuan</h2>
-		<Alert tone="success" title="Tersimpan">Perubahan profil sudah disimpan.</Alert>
-		<Alert tone="info">Tim support membalas di hari kerja.</Alert>
-		<Alert tone="warning" title="Belum lengkap">Lampirkan tangkapan layar bila ada.</Alert>
-		<Alert tone="danger" title="Gagal mengirim">Periksa koneksi lalu coba lagi.</Alert>
-	</section>
-
-	<section class="grid gap-4">
-		<h2 class="nu-heading text-xl">Daftar tiket</h2>
-		<div class="nu-card nu-table-wrap">
-			<table class="nu-table">
-				<thead>
-					<tr><th scope="col">Aduan</th><th scope="col">Unit</th><th scope="col">Status</th></tr>
-				</thead>
-				<tbody>
-					{#each tickets as ticket (ticket.title)}
-						<tr>
-							<td>{ticket.title}</td>
-							<td>{ticket.unit}</td>
-							<td><Badge tone={ticket.tone}>{ticket.status}</Badge></td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
+			<div class="nu-actions">
+				<Button variant="outline" onclick={() => (open = true)}>Buka dialog</Button>
+			</div>
 		</div>
-	</section>
 
-	<section class="grid gap-4">
-		<h2 class="nu-heading text-xl">Kartu, menu, dan keadaan kosong</h2>
-		<div class="grid gap-4 sm:grid-cols-[14rem_1fr]">
-			<nav class="nu-nav content-start" aria-label="Contoh menu samping">
-				<a href="#top" aria-current="page">Profil</a>
-				<a href="#top">Kotak surat</a>
-				<a href="#top">Keamanan</a>
-			</nav>
-			<Card title="Aduan saya">
-				{#snippet actions()}
-					<Button variant="outline" onclick={() => (open = true)}>Tutup aduan</Button>
-				{/snippet}
-				<EmptyState title="Belum ada aduan" description="Aduan yang kamu kirim muncul di sini.">
-					{#snippet actions()}
-						<Button>Buat aduan</Button>
+		<!-- tighter cells so three columns of text fit a narrow card -->
+		<div class="[&_td]:px-3 [&_th]:px-3"><Tickets /></div>
+
+		<Card title="Aduan selesai">
+			<ol class="flex h-48 items-end gap-3">
+				{#each months as month (month.name)}
+					<li class="grid h-full flex-1 grid-rows-[1fr_auto] items-end gap-2 text-center">
+						<div
+							class="rounded-(--nu-radius-control) bg-(--nu-brand-500)"
+							style:height="{(month.total / most) * 100}%"
+							aria-hidden="true"
+						></div>
+						<span class="text-xs text-(--nu-muted)">
+							{month.name}<span class="sr-only">: {month.total} aduan</span>
+						</span>
+					</li>
+				{/each}
+			</ol>
+			<dl class="my-4 grid grid-cols-2 gap-3">
+				<div class="rounded-(--nu-radius-control) bg-(--nu-stone) p-3">
+					<dt class="nu-label-mono">Balasan</dt>
+					<dd class="nu-heading">2 jam</dd>
+				</div>
+				<div class="rounded-(--nu-radius-control) bg-(--nu-stone) p-3">
+					<dt class="nu-label-mono">Selesai</dt>
+					<dd class="nu-heading">92%</dd>
+				</div>
+			</dl>
+			<Button class="w-full">Lihat laporan</Button>
+		</Card>
+
+		<Card title="Buat aduan">
+			<div class="grid gap-4">
+				<Field label="Judul">
+					{#snippet children(control)}
+						<input class="nu-input" placeholder="Tidak bisa masuk" {...control} />
 					{/snippet}
-				</EmptyState>
-			</Card>
+				</Field>
+				<Field label="Aplikasi" hint="Pilih yang bermasalah.">
+					{#snippet children(control)}
+						<select class="nu-input" {...control}>
+							<option>Persuratan</option>
+							<option>Kepengurusan</option>
+						</select>
+					{/snippet}
+				</Field>
+				<Button>Kirim aduan</Button>
+				<Button variant="outline">Batal</Button>
+			</div>
+		</Card>
+
+		<Card title="Menu akun"><Menu /></Card>
+
+		<div class="nu-card nu-card-body grid justify-items-center gap-4 text-center">
+			<Logo wordmark={false} size={48} />
+			<div>
+				<p class="nu-heading m-0 text-lg">Masuk dengan NU.ID</p>
+				<p class="nu-page-description">Satu akun untuk seluruh layanan digital NU.</p>
+			</div>
+			<input class="nu-input" type="email" placeholder="nama@mail.nu.id" aria-label="Email NU.ID" />
+			<Button class="w-full">Lanjutkan</Button>
+		</div>
+
+		<Card title="Pemberitahuan"><Alerts /></Card>
+
+		<div class="nu-card"><Empty /></div>
+
+		<div>
+			<Alert tone="info" title="Butuh bantuan?">Tim support membalas di hari kerja.</Alert>
 		</div>
 	</section>
 </main>
