@@ -167,7 +167,7 @@ export function llms(origin: string) {
 		'',
 		link('/docs/rules.md', 'Aturan', 'Cara import, aturan warna dan bentuk, daftar class.'),
 		link('/docs', 'Pengantar', 'Cara pasang dan ganti tema.'),
-		link('/brand', 'Brand kit', 'Logo, warna, dan tipografi.'),
+		link('/brand', 'Brand kit', 'Aturan pakai logo, warna, tipografi, dan bentuk.'),
 		'',
 		'## Komponen Svelte',
 		'',

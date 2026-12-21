@@ -5,10 +5,12 @@ test('has expected h1', async ({ page }) => {
 	await expect(page.locator('h1')).toBeVisible();
 });
 
-test('brand kit offers the four logo downloads', async ({ page }) => {
+test('brand kit explains logo, color, type and shape without shipping a logo', async ({ page }) => {
 	await page.goto('/brand');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Design System 9');
-	await expect(page.getByRole('link', { name: 'Unduh SVG' })).toHaveCount(4);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pedoman brand');
+	for (const name of ['Logo proyekmu', 'Warna', 'Tipografi', 'Bentuk dan tata letak'])
+		await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Unduh SVG' })).toHaveCount(0);
 });
 
 test('component page shows a working preview next to its code', async ({ page }) => {
