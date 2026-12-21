@@ -53,7 +53,10 @@
 </svelte:head>
 
 <main data-reveal class="nu-container">
-	<section data-reveal class="grid justify-items-center gap-5 py-16 text-center lg:py-20">
+	<section
+		data-reveal
+		class="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-5 py-16 text-center lg:py-20"
+	>
 		<a class="nu-badge nu-badge-success" href={resolve('/llms.txt')} target="_blank" rel="noopener">
 			Baru: llms.txt untuk AI agent →
 		</a>
