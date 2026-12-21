@@ -52,24 +52,24 @@
 <main data-reveal class="nu-container">
 	<section
 		data-reveal
-		class="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-5 py-16 text-center lg:py-20"
+		class="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-3 py-10 text-center lg:py-14"
 	>
 		<h1 class="nu-heading m-0 text-[clamp(1.5rem,4vw,3rem)] leading-[1.05] whitespace-nowrap">
-			Landasan untuk <span class="text-(--nu-link)">design system</span>
+			Landasan Untuk <span class="text-(--nu-link)">Design System</span>
 		</h1>
 		<p class="m-0 max-w-xl text-lg leading-relaxed text-(--nu-muted)">
 			Komponen yang mudah dirangkai dan ramah akses. Salin kodenya, sesuaikan, dan jadikan milikmu.
 		</p>
-		<div class="nu-actions mt-3 justify-center gap-3">
-			<a class="nu-btn nu-btn-primary px-6 py-3.5 text-base" href={resolve('/docs')}>Mulai pakai</a>
-			<a class="nu-btn nu-btn-outline px-6 py-3.5 text-base" href={resolve('/docs/components')}>
+		<div class="nu-actions mt-2 justify-center gap-2">
+			<a class="nu-btn nu-btn-primary px-5 py-2.5 text-base" href={resolve('/docs')}>Mulai pakai</a>
+			<a class="nu-btn nu-btn-outline px-5 py-2.5 text-base" href={resolve('/docs/components')}>
 				Lihat komponen
 			</a>
 		</div>
-		<ul class="nu-label-mono m-0 flex list-none items-center gap-6 p-0">
+		<ul class="nu-label-mono m-0 mt-2 flex list-none items-center gap-4 p-0">
 			{#each [['React', asset('logos/react.svg')], ['Swift', asset('logos/swift.svg')], ['Kotlin', asset('logos/kotlin.svg')]] as [name, src] (name)}
-				<li class="flex items-center gap-2">
-					<img {src} alt="" class="size-5" />{name}
+				<li class="flex items-center gap-1.5">
+					<img {src} alt="" class="size-3.5" />{name}
 				</li>
 			{/each}
 		</ul>

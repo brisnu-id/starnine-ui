@@ -84,9 +84,7 @@
 </svelte:head>
 
 <div class="nu-root flex min-h-screen flex-col">
-	<header
-		class="sticky top-0 z-50 border-b border-(--nu-line) bg-(--nu-canvas)/80 backdrop-blur-xl"
-	>
+	<header class="sticky top-0 z-50 bg-(--nu-canvas)/80 backdrop-blur-xl">
 		<div class="nu-container flex h-16 items-center justify-between">
 			<a class="flex" href={resolve('/')}><Logo /></a>
 			<nav class="hidden gap-6 md:flex" aria-label="Utama">
@@ -137,7 +135,7 @@
 			else dialog.close();
 		}}
 	>
-		<div class="nu-container flex h-16 items-center justify-between border-b border-(--nu-line)">
+		<div class="nu-container flex h-16 items-center justify-between">
 			<Logo />
 			<button
 				type="button"
