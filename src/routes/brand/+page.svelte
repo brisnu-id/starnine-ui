@@ -28,7 +28,7 @@
 		{
 			token: '--nu-primary',
 			swatch: 'var(--nu-primary)',
-			use: 'Aksi utama, menu aktif, cincin fokus'
+			use: 'Aksi utama, pilihan tercentang, cincin fokus'
 		},
 		{ token: '--nu-primary-hover', swatch: 'var(--nu-primary-hover)', use: 'Hover aksi utama' },
 		{ token: '--nu-link', swatch: 'var(--nu-link)', use: 'Tautan di dalam teks' },
@@ -43,18 +43,18 @@
 		{
 			token: '--nu-faint',
 			swatch: 'var(--nu-faint)',
-			use: 'Placeholder dan ikon nonaktif, bukan teks'
+			use: 'Placeholder, bukan teks biasa'
 		},
 		{ token: '--nu-canvas', swatch: 'var(--nu-canvas)', use: 'Latar halaman dan kartu' },
 		{
 			token: '--nu-stone',
 			swatch: 'var(--nu-stone)',
-			use: 'Latar halus: bagian, baris tabel, kode'
+			use: 'Latar halus: hover, isian nonaktif, addon'
 		},
 		{
-			token: '--nu-line',
+			token: '--nu-line-strong',
 			swatch: 'var(--nu-line-strong)',
-			use: 'Garis 1px; --nu-line-strong untuk kontrol'
+			use: 'Garis 1px kontrol; --nu-line untuk kartu dan pemisah'
 		}
 	];
 
@@ -93,7 +93,7 @@
 			role: 'Isi dan kontrol',
 			font: 'Geist 400 / 500',
 			how: 'nu-root',
-			note: '400 untuk isi, 500 untuk tombol, tautan dan label. Kontrol 14px.'
+			note: '400 untuk isi, 500 untuk tombol dan tautan. Tombol 14px, isian 16px.'
 		},
 		{
 			role: 'Label kecil',
@@ -123,7 +123,7 @@
 	<PageHeader
 		eyebrow="Brand kit"
 		title="Pedoman brand"
-		description="Satu brand kit untuk banyak proyek. Halaman ini menjelaskan cara memasang logo proyekmu, memakai warna, huruf, dan bentuk supaya setiap aplikasi terlihat dari keluarga yang sama."
+		description="Satu brand kit untuk banyak proyek. Halaman ini menjelaskan cara memasang logo proyekmu, memakai warna, huruf, dan bentuk supaya setiap aplikasi terlihat dari keluarga yang sama. Aturan yang tidak ada di NU-UI-RULES.md adalah usulan, bukan pedoman resmi."
 	/>
 
 	<section data-reveal class="grid gap-4">
@@ -215,7 +215,7 @@
 				{#each scale as step (step)}
 					<div class="text-center">
 						<div class="h-10 rounded-sm" style:background="var(--nu-{palette}-{step})"></div>
-						<span class="nu-label-mono">{palette} {step}</span>
+						<span class="nu-label-mono">{step}</span>
 					</div>
 				{/each}
 			</div>
@@ -227,9 +227,10 @@
 
 		<h3 class="nu-heading mt-4 text-base">Status</h3>
 		<p class="nu-page-description">
-			Setiap status punya tiga token: <code>--nu-&lt;status&gt;-bg</code>, <code>-line</code>, dan
+			Setiap status berwarna punya tiga token: <code>--nu-&lt;status&gt;-bg</code>,
+			<code>-line</code>, dan
 			<code>-text</code>. Selalu pakai ketiganya bersama, dan selalu sertakan teks: warna saja tidak
-			cukup.
+			cukup. <code>neutral</code> memakai garis dan teks bawaan.
 		</p>
 		<div class="nu-card nu-table-wrap">
 			<table class="nu-table">
@@ -304,7 +305,7 @@
 							<td>{row.role}</td>
 							<td class="whitespace-nowrap">{row.font}</td>
 							<td><code>{row.how}</code></td>
-							<td>{row.note}</td>
+							<td class="min-w-64">{row.note}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -329,9 +330,9 @@
 			</div>
 			<div class="nu-card nu-card-body text-sm">
 				<div class="mb-3 h-11 rounded-(--nu-radius-card) border border-(--nu-line-strong)"></div>
-				<p class="font-medium">Kartu: 6px</p>
+				<p class="font-medium">Kartu: 12px</p>
 				<p class="text-(--nu-muted)">
-					<code>--nu-radius-card</code> untuk kartu, tabel, dan pemberitahuan.
+					<code>--nu-radius-card</code> untuk kartu, dialog, dan pemberitahuan.
 				</p>
 			</div>
 			<div class="nu-card nu-card-body text-sm">
@@ -344,6 +345,10 @@
 		</div>
 		<ul class="list-disc pl-5 text-sm leading-relaxed">
 			<li>Tanpa gradient, tanpa glow, tanpa bayangan tebal.</li>
+			<li>
+				Wadah selalu lebih bulat dari isinya. Elemen yang menempel di dalam elemen lain memakai
+				radius dalam = radius luar − jarak, dengan border ikut dihitung.
+			</li>
 			<li>
 				Lebar halaman memakai <code>nu-container</code> (maksimal 84rem, jarak tepi 20–48px) di header,
 				isi, dan footer.

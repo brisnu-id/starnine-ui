@@ -347,7 +347,8 @@ select.nu-input,
 .nu-combobox-option,
 .nu-combobox-empty {
 	padding: 9px 36px 9px 12px;
-	border-radius: calc(var(--nu-radius-control) - 2px);
+	/* panel border 1px + list padding 4px */
+	border-radius: calc(var(--nu-radius-control) - 5px);
 	font: 400 14px/20px var(--nu-font-sans);
 }
 .nu-combobox-option[data-active] {
@@ -447,15 +448,16 @@ input.nu-switch:disabled {
 
 /* File picker: <input type="file" class="nu-input nu-file"> */
 .nu-file {
-	padding: 6px;
+	padding: 3px;
 	color: var(--nu-muted);
 	font-size: 14px;
 }
 .nu-file::file-selector-button {
 	margin-right: 12px;
-	padding: 6px 14px;
+	padding: 9px 14px;
 	border: 1px solid var(--nu-line-strong);
-	border-radius: calc(var(--nu-radius-control) - 2px);
+	/* input border 1px + padding 3px */
+	border-radius: calc(var(--nu-radius-control) - 4px);
 	background: var(--nu-stone);
 	color: var(--nu-ink);
 	font: 500 14px/20px var(--nu-font-sans);
@@ -544,7 +546,7 @@ input.nu-switch:disabled {
 .nu-alert {
 	padding: 12px 16px;
 	border: 1px solid;
-	border-radius: var(--nu-radius-control);
+	border-radius: var(--nu-radius-card);
 	font: 400 14px/1.6 var(--nu-font-sans);
 }
 .nu-alert-title {

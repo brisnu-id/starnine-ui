@@ -46,7 +46,9 @@
 		/>
 	</div>
 {:else if name === 'logo'}
-	<span class={['rounded-md p-4', values.color === 'white' && 'bg-(--nu-brand-500)']}>
+	<span
+		class={['rounded-(--nu-radius-card) p-4', values.color === 'white' && 'bg-(--nu-brand-500)']}
+	>
 		<Logo color={values.color} wordmark={values.wordmark} size={values.size} />
 	</span>
 {:else if name === 'illustration'}

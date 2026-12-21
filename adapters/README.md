@@ -43,8 +43,7 @@ Semua file masuk rata ke `web/nu-ui/` (tanpa subfolder), termasuk aturannya. Jad
    (`web/Answer.svelte`) tetap otomatis.
 3. Font: ganti `@fontsource-variable/plus-jakarta-sans` di `web/main.js` dengan paket Geist dan Sora,
    lalu `font` di `web/style.css`.
-4. `web/style.css`: `--radius-surface: 12px` menjadi `6px`.
-5. `web/FormDemo.svelte`: hapus pola titik (`radial-gradient`).
+4. `web/FormDemo.svelte`: hapus pola titik (`radial-gradient`).
 
 ## nu.id
 

@@ -6,6 +6,8 @@
 	<Logo />
 	<Logo color="green" />
 	<Logo color="ink" />
-	<span class="rounded-md bg-(--nu-brand-500) px-4 py-3"><Logo color="white" /></span>
+	<span class="rounded-(--nu-radius-card) bg-(--nu-brand-500) px-4 py-3">
+		<Logo color="white" />
+	</span>
 	<Logo wordmark={false} size={40} />
 </div>
