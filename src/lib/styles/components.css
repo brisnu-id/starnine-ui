@@ -10,6 +10,31 @@
 	font-family: var(--nu-font-sans);
 	-webkit-font-smoothing: antialiased;
 }
+/* Everything clickable inside the root gets the hand cursor, Tailwind's preflight resets buttons to default. */
+.nu-root
+	:where(
+		a[href],
+		button,
+		[role='button'],
+		[role='tab'],
+		[role='option'],
+		[role='menuitem'],
+		summary,
+		select,
+		label:has(input:is([type='checkbox'], [type='radio']):not(:disabled)),
+		input:is(
+			[type='checkbox'],
+			[type='radio'],
+			[type='file'],
+			[type='color'],
+			[type='range'],
+			[type='submit'],
+			[type='button'],
+			[type='reset']
+		)
+	):not(:disabled, [aria-disabled='true']) {
+	cursor: pointer;
+}
 .nu-heading {
 	font-family: var(--nu-font-heading);
 	font-weight: 600;
@@ -56,7 +81,11 @@
 	cursor: pointer;
 	transition:
 		background-color 0.2s,
-		border-color 0.2s;
+		border-color 0.2s,
+		transform 0.1s ease-out;
+}
+.nu-btn:active:not(:disabled) {
+	transform: scale(0.97);
 }
 .nu-btn:focus-visible {
 	outline: 2px solid var(--nu-primary);
@@ -126,6 +155,9 @@ a.nu-btn-danger:hover {
 @media (prefers-reduced-motion: reduce) {
 	.nu-btn[aria-busy='true']::before {
 		animation-duration: 2s;
+	}
+	.nu-btn:active:not(:disabled) {
+		transform: none;
 	}
 }
 
@@ -460,6 +492,41 @@ select.nu-input {
 }
 .nu-dialog::backdrop {
 	background: rgb(10 10 10 / 0.4);
+}
+/* Open and close transition: allow-discrete keeps the dialog in the top layer while it fades out. */
+.nu-dialog,
+.nu-dialog::backdrop {
+	opacity: 0;
+	transition:
+		opacity 0.2s ease-out,
+		transform 0.2s ease-out,
+		overlay 0.2s allow-discrete,
+		display 0.2s allow-discrete;
+}
+.nu-dialog {
+	transform: translateY(8px) scale(0.97);
+}
+.nu-dialog[open],
+.nu-dialog[open]::backdrop {
+	opacity: 1;
+}
+.nu-dialog[open] {
+	transform: none;
+}
+@starting-style {
+	.nu-dialog[open],
+	.nu-dialog[open]::backdrop {
+		opacity: 0;
+	}
+	.nu-dialog[open] {
+		transform: translateY(8px) scale(0.97);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.nu-dialog,
+	.nu-dialog[open] {
+		transform: none;
+	}
 }
 .nu-dialog-title {
 	margin: 0 0 8px;
