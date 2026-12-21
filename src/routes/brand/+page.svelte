@@ -46,13 +46,13 @@
 </script>
 
 <svelte:head>
-	<title>Brand kit NU Identity</title>
+	<title>Brand kit NU UI Library</title>
 </svelte:head>
 
 <main data-reveal class="nu-container grid grid-cols-1 gap-12 py-10">
 	<PageHeader
 		eyebrow="Brand kit"
-		title="NU Identity"
+		title="NU UI Library"
 		description="Satu Akun untuk Seluruh Ekosistem Digital NU. Nama pendek: NU.ID."
 	/>
 
@@ -77,7 +77,7 @@
 			{/each}
 		</div>
 		<p class="nu-page-description">
-			File unduhan hanya berisi tanda (mark). Tulisan "NU Identity" di layar memakai font Sora,
+			File unduhan hanya berisi tanda (mark). Tulisan "NU UI Library" di layar memakai font Sora,
 			belum ada versi outline.
 		</p>
 		<div class="nu-card nu-card-body text-sm leading-relaxed">

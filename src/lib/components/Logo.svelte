@@ -28,5 +28,5 @@
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html MARK}
 	</svg>
-	{#if wordmark}NU Identity{/if}
+	{#if wordmark}NU UI Library{/if}
 </span>
