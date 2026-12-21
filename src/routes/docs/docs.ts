@@ -36,6 +36,11 @@ const classes: Record<string, string> = {
 	logo: 'nu-logo',
 	'page-header': 'nu-page-header, nu-page-title, nu-page-description',
 	choice: 'nu-choice, nu-choice-card',
+	switch: 'nu-choice > input.nu-switch (type="checkbox" role="switch")',
+	'input-group': 'nu-input-group > nu-input-addon | nu-input | nu-btn',
+	file: 'nu-input nu-file, di input type="file"',
+	range: 'nu-range, di input type="range"',
+	form: 'nu-form, nu-fieldset, nu-legend, nu-actions',
 	table: 'nu-card nu-table-wrap > nu-table',
 	nav: 'nu-nav (tautan aktif: aria-current="page")'
 };
@@ -90,13 +95,18 @@ export const componentDocs = Object.entries(components).map(([name, [title, desc
 /** CSS classes without a Svelte component. */
 export const patternDocs = [
 	doc('choice', 'Checkbox & Radio', 'Pilihan ganda dan tunggal dari input bawaan.'),
+	doc('switch', 'Switch', 'Saklar nyala/mati untuk pengaturan yang langsung berlaku.'),
+	doc('input-group', 'Input Group', 'Input dengan teks atau tombol di depan atau belakangnya.'),
+	doc('file', 'File Input', 'Pilih berkas dari input file bawaan.'),
+	doc('range', 'Slider', 'Pilih angka dalam rentang dari input range bawaan.'),
+	doc('form', 'Form', 'Susunan form lengkap: bagian, isian, pilihan, dan tombol.'),
 	doc('table', 'Table', 'Tabel di dalam kartu, bisa digeser di layar kecil.'),
 	doc('nav', 'Sidebar Nav', 'Menu samping dengan penanda halaman aktif.')
 ];
 
 const groups: [string, string[]][] = [
 	['Aksi', ['button', 'dialog']],
-	['Isian', ['field', 'choice']],
+	['Isian', ['form', 'field', 'input-group', 'choice', 'switch', 'file', 'range']],
 	['Status', ['alert', 'badge', 'empty-state']],
 	['Tata letak', ['card', 'page-header', 'table', 'nav']],
 	['Brand', ['logo', 'illustration']]

@@ -49,6 +49,11 @@ Bisa dipakai di React, Svelte, atau HTML biasa:
 | Tombol        | `nu-btn` + `nu-btn-primary` / `-accent` / `-outline` / `-ghost` / `-danger`              |
 | Isian         | `nu-field`, `nu-label`, `nu-input`, `nu-hint`, `nu-error`                                |
 | Pilihan       | `nu-choice`, `nu-choice-card`                                                            |
+| Saklar        | `nu-choice` > `input.nu-switch` (`type="checkbox" role="switch"`)                        |
+| Input + teks  | `nu-input-group` > `nu-input-addon` / `nu-input` / `nu-btn`                              |
+| Berkas        | `nu-input nu-file` pada `input type="file"`                                              |
+| Slider        | `nu-range` pada `input type="range"`                                                     |
+| Form          | `nu-form`, `nu-fieldset` + `nu-legend`, tombol di `nu-actions`                           |
 | Status        | `nu-badge` + `nu-badge-success` / `-info` / `-cyan` / `-warning` / `-danger` / `-accent` |
 | Pemberitahuan | `nu-alert` + `nu-alert-success` / `-info` / `-warning` / `-danger`                       |
 | Kartu         | `nu-card`, `nu-card-header`, `nu-card-title`, `nu-card-body`                             |
