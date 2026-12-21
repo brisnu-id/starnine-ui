@@ -16,6 +16,8 @@ export default defineConfig({
 			adapter: adapter()
 		})
 	],
+	// bundle runtime deps into the server build: prod ships build/ without node_modules
+	ssr: { noExternal: ['@lucasmarkes/hairline'] },
 	test: {
 		expect: { requireAssertions: true },
 		projects: [

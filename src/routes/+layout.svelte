@@ -11,6 +11,9 @@
 
 	let { children }: LayoutProps = $props();
 
+	const description =
+		'Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa gradient. Salin kodenya, ubah, jadikan milikmu.';
+
 	let menuOpen = $state(false);
 	let closeInstantly = $state(false);
 	afterNavigate(({ from, to }) => {
@@ -67,6 +70,17 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<meta name="description" content={description} />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="NU UI Kit" />
+	<meta property="og:title" content="NU UI Kit" />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={page.url.origin + page.url.pathname} />
+	<meta property="og:image" content="{page.url.origin}/og.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="NU UI Library: satu fondasi untuk UI ekosistem NU" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <div class="nu-root flex min-h-screen flex-col">

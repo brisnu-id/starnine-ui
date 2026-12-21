@@ -11,7 +11,7 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
 	// snippets to copy into other repos; their imports are not installed here
-	{ ignores: ['adapters/**', 'registry/examples/**'] },
+	{ ignores: ['adapters/**', 'registry/examples/**', 'deploy/**'] },
 	// bundled third-party code
 	{ ignores: ['src/lib/components/illustrations.js'] },
 	js.configs.recommended,
