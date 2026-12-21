@@ -14,8 +14,11 @@
 	});
 
 	let filter = $state('');
+	// '' shows every category
+	let only = $state('');
 	const shown = $derived(
 		categories
+			.filter((category) => !only || category.name === only)
 			.map((category) => ({
 				...category,
 				docs: category.docs.filter((doc) =>
@@ -26,25 +29,89 @@
 	);
 
 	const current = (path: string) => (page.url.pathname === path ? 'page' : undefined);
+
+	// Lucide outlines (ISC), one path each; keyed by the category names in docs.ts
+	const grid =
+		'M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM15 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM15 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z';
+	const frame = 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z';
+	const icons: Record<string, string> = {
+		Aksi: 'M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z',
+		Isian:
+			'M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1M9 6v12',
+		Status: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8v4M12 16h.01',
+		'Tata letak': `${frame}M3 9h18M9 21V9`,
+		Brand: `${frame}M9 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21`
+	};
+	const search = 'M21 21l-4.34-4.34M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z';
 </script>
+
+{#snippet icon(d: string)}
+	<svg
+		class="size-5 shrink-0"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.6"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<path {d} />
+	</svg>
+{/snippet}
+
+{#snippet tab(name: string, label: string, d: string)}
+	<button
+		type="button"
+		class="grid min-h-9 cursor-pointer place-items-center rounded-sm text-(--nu-muted) hover:text-(--nu-ink) aria-pressed:bg-(--nu-stone) aria-pressed:text-(--nu-ink) aria-pressed:shadow-[inset_0_0_0_1px_var(--nu-line)]"
+		aria-label={label}
+		title={label}
+		aria-pressed={only === name}
+		onclick={() => (only = name)}
+	>
+		{@render icon(d)}
+	</button>
+{/snippet}
 
 {#snippet menu()}
 	<nav class="grid gap-6" aria-label="Dokumentasi">
+		<div class="grid gap-2">
+			<a
+				class="flex min-h-10 items-center gap-2 rounded-(--nu-radius-control) border border-(--nu-line-strong) bg-(--nu-canvas) px-3 text-sm font-medium text-(--nu-ink) no-underline"
+				href={resolve('/docs/components')}
+				aria-current={current(resolve('/docs/components'))}
+			>
+				<span class="text-(--nu-muted)">{@render icon(grid)}</span>
+				Semua komponen
+			</a>
+			<div
+				class="grid grid-cols-6 gap-1 rounded-(--nu-radius-control) border border-(--nu-line-strong) bg-(--nu-canvas) p-1"
+				role="group"
+				aria-label="Saring kategori"
+			>
+				{@render tab('', 'Semua kategori', grid)}
+				{#each categories as category (category.name)}
+					{@render tab(category.name, category.name, icons[category.name])}
+				{/each}
+			</div>
+			<div class="relative text-(--nu-muted)">
+				<span class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 [&_svg]:size-4">
+					{@render icon(search)}
+				</span>
+				<input
+					class="nu-input min-h-10 py-2 pl-9 text-sm"
+					type="search"
+					placeholder="Cari {docs.length} komponen"
+					aria-label="Cari komponen"
+					bind:value={filter}
+				/>
+			</div>
+		</div>
 		<div class="nu-nav">
 			<p class="nu-label-mono px-3 pb-1">Mulai</p>
 			<a href={resolve('/docs')} aria-current={current(resolve('/docs'))}>Pengantar</a>
-			<a href={resolve('/docs/components')} aria-current={current(resolve('/docs/components'))}>
-				Semua komponen
-			</a>
 			<a href={resolve('/llms.txt')} target="_blank" rel="noopener">llms.txt</a>
 		</div>
-		<input
-			class="nu-input min-h-10 py-2 text-sm"
-			type="search"
-			placeholder="Cari {docs.length} komponen"
-			aria-label="Cari komponen"
-			bind:value={filter}
-		/>
 		{#each shown as category (category.name)}
 			<div class="nu-nav">
 				<p class="nu-label-mono px-3 pb-1">{category.name}</p>
@@ -68,7 +135,7 @@
 		<div class="p-2">{@render menu()}</div>
 	</details>
 	<div
-		class="nu-card sticky top-20 mb-8 hidden max-h-[calc(100dvh-6rem)] [scrollbar-width:none] self-start overflow-y-auto p-3 lg:block"
+		class="sticky top-20 mb-8 hidden max-h-[calc(100dvh-6rem)] [scrollbar-width:none] self-start overflow-y-auto rounded-(--nu-radius-card) border border-(--nu-line) bg-(--nu-stone) p-3 shadow-[0_8px_24px_rgb(10_10_10/0.08)] lg:block [&_.nu-nav_a:hover]:bg-(--nu-line)! [&_.nu-nav_a[aria-current=page]]:bg-(--nu-canvas)! [&_.nu-nav_a[aria-current=page]]:text-(--nu-ink)! [&_.nu-nav_a[aria-current=page]]:shadow-[inset_0_0_0_1px_var(--nu-line)]"
 	>
 		{@render menu()}
 	</div>
