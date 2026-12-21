@@ -85,7 +85,6 @@
 				<li>Ukuran mark paling kecil 16px.</li>
 				<li>Jangan diubah warnanya di luar empat varian di atas.</li>
 				<li>Jangan diberi gradient atau bayangan, diregangkan, atau diputar.</li>
-				<li>Ungu <code>#B211DE</code> hanya ada di logo, tidak dipakai di antarmuka.</li>
 			</ul>
 		</div>
 	</section>
