@@ -42,6 +42,7 @@
 		'Tata letak': `${frame}M3 9h18M9 21V9`,
 		Brand: `${frame}M9 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21`
 	};
+	const external = 'M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3';
 	const search = 'M21 21l-4.34-4.34M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z';
 </script>
 
@@ -110,7 +111,10 @@
 		<div class="nu-nav">
 			<p class="nu-label-mono px-3 pb-1">Mulai</p>
 			<a href={resolve('/docs')} aria-current={current(resolve('/docs'))}>Pengantar</a>
-			<a href={resolve('/llms.txt')} target="_blank" rel="noopener">llms.txt</a>
+			<a href={resolve('/llms.txt')} target="_blank" rel="noopener">
+				llms.txt
+				<span class="ml-auto opacity-60 [&_svg]:size-4 [&_svg]:[stroke-width:2.4]">{@render icon(external)}</span>
+			</a>
 		</div>
 		{#each shown as category (category.name)}
 			<div class="nu-nav">
