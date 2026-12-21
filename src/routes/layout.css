@@ -96,3 +96,94 @@ html {
 		transform: translateY(16px);
 	}
 }
+
+/* phone menu: the sheet drops out from under the header like a curtain, the bars turn into a cross
+   and each link rises out of its own line; the header itself never moves, so nothing jumps */
+.site-menu::backdrop {
+	background: transparent;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+	.site-menu {
+		--menu-in: cubic-bezier(0.16, 1, 0.3, 1);
+		--menu-out: cubic-bezier(0.7, 0, 0.84, 0);
+		clip-path: inset(0 0 calc(100% - 4rem) 0);
+		/* allow-discrete keeps the dialog painted until the curtain is back up */
+		transition:
+			clip-path 280ms var(--menu-out),
+			overlay 280ms allow-discrete,
+			display 280ms allow-discrete;
+	}
+	.site-menu[open] {
+		clip-path: inset(0);
+		transition-duration: 620ms;
+		transition-timing-function: var(--menu-in);
+	}
+	.menu-icon path {
+		transform-box: fill-box;
+		transform-origin: center;
+		transition: transform 280ms var(--menu-out);
+	}
+	.site-menu[open] .menu-icon path {
+		transition: transform 420ms var(--menu-in);
+	}
+	.site-menu[open] .menu-icon path:first-child {
+		transform: translateY(4px) rotate(45deg);
+	}
+	.site-menu[open] .menu-icon path:last-child {
+		transform: translateY(-4px) rotate(-45deg);
+	}
+	.site-menu nav a {
+		opacity: 0;
+		transition: opacity 140ms ease-in;
+	}
+	.site-menu[open] nav a {
+		opacity: 1;
+		transition: opacity 500ms var(--menu-in) calc(140ms + var(--i, 0) * 60ms);
+	}
+	.menu-label > span {
+		display: block;
+		transform: translateY(110%);
+		transition: transform 140ms ease-in;
+	}
+	.site-menu[open] .menu-label > span {
+		transform: none;
+		transition: transform 700ms var(--menu-in) calc(140ms + var(--i, 0) * 60ms);
+	}
+	@starting-style {
+		.site-menu[open] {
+			clip-path: inset(0 0 calc(100% - 4rem) 0);
+		}
+		/* :nth-child(n) only to match the specificity of the :first-child and :last-child rules above */
+		.site-menu[open] .menu-icon path:nth-child(n) {
+			transform: none;
+		}
+		.site-menu[open] nav a {
+			opacity: 0;
+		}
+		.site-menu[open] .menu-label > span {
+			transform: translateY(110%);
+		}
+	}
+	/* leaving for another page: the page cross-fade takes over, a curtain would only fight it */
+	.site-menu[data-instant],
+	.site-menu[data-instant] * {
+		transition: none !important;
+	}
+}
+@media screen and (prefers-reduced-motion: reduce) {
+	.site-menu {
+		opacity: 0;
+		transition:
+			opacity 150ms ease-out,
+			overlay 150ms allow-discrete,
+			display 150ms allow-discrete;
+	}
+	.site-menu[open] {
+		opacity: 1;
+	}
+	@starting-style {
+		.site-menu[open] {
+			opacity: 0;
+		}
+	}
+}

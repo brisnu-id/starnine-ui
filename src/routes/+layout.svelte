@@ -12,7 +12,9 @@
 	let { children }: LayoutProps = $props();
 
 	let menuOpen = $state(false);
-	afterNavigate(() => {
+	let closeInstantly = $state(false);
+	afterNavigate(({ from, to }) => {
+		closeInstantly = from?.url.pathname !== to?.url.pathname;
 		menuOpen = false;
 		revealOnScroll();
 	});
@@ -89,18 +91,22 @@
 				type="button"
 				class="nu-btn nu-btn-ghost -mr-3 px-3 md:hidden"
 				aria-label="Buka menu"
-				onclick={() => (menuOpen = true)}
+				onclick={() => {
+					closeInstantly = false;
+					menuOpen = true;
+				}}
 			>
 				<svg
 					viewBox="0 0 24 24"
-					class="size-5"
+					class="menu-icon size-5"
 					fill="none"
 					stroke="currentColor"
 					stroke-width="1.6"
 					stroke-linecap="round"
 					aria-hidden="true"
 				>
-					<path d="M4 8h16M4 16h16" />
+					<path d="M4 8h16" />
+					<path d="M4 16h16" />
 				</svg>
 			</button>
 		</div>
@@ -108,8 +114,9 @@
 
 	<!-- phones: a full-page sheet; the native dialog brings the focus trap and Escape -->
 	<dialog
-		class="m-0 h-dvh max-h-none w-full max-w-none bg-(--nu-canvas) text-(--nu-ink)"
+		class="site-menu m-0 h-dvh max-h-none w-full max-w-none bg-(--nu-canvas) text-(--nu-ink)"
 		aria-label="Menu"
+		data-instant={closeInstantly || undefined}
 		onclose={() => (menuOpen = false)}
 		{@attach (dialog: HTMLDialogElement) => {
 			if (menuOpen) dialog.showModal();
@@ -126,14 +133,15 @@
 			>
 				<svg
 					viewBox="0 0 24 24"
-					class="size-5"
+					class="menu-icon size-5"
 					fill="none"
 					stroke="currentColor"
 					stroke-width="1.6"
 					stroke-linecap="round"
 					aria-hidden="true"
 				>
-					<path d="M6 6l12 12M18 6 6 18" />
+					<path d="M4 8h16" />
+					<path d="M4 16h16" />
 				</svg>
 			</button>
 		</div>
@@ -142,12 +150,14 @@
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
 				<a
 					class="flex items-center gap-4 py-5"
+					style:--i={index}
 					href={link.href}
 					aria-current={link.active ? 'page' : undefined}
-					onclick={() => (menuOpen = false)}
 				>
 					<span class="font-mono text-xs text-(--nu-faint)">0{index + 1}</span>
-					<span class="nu-heading text-2xl">{link.label}</span>
+					<span class="menu-label -my-1 overflow-hidden py-1">
+						<span class="nu-heading text-2xl">{link.label}</span>
+					</span>
 				</a>
 			{/each}
 		</nav>
