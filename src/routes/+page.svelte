@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { Alert, Badge, Button, Card, Dialog, Field, Logo } from '#lib';
 	import Alerts from './docs/examples/alert.svelte';
 	import Empty from './docs/examples/empty-state.svelte';
@@ -27,8 +27,8 @@
 
 	const questions = [
 		[
-			'Apakah harus pakai Svelte?',
-			'Tidak. Komponen Svelte 5 adalah versi terlengkap, tapi setiap komponen punya contoh React, Vue, dan HTML yang memakai class CSS yang sama.'
+			'Apakah harus pakai React?',
+			'Tidak. Setiap komponen punya contoh React, Swift, dan Kotlin yang memakai token desain yang sama.'
 		],
 		[
 			'Apakah butuh Tailwind?',
@@ -54,14 +54,11 @@
 		data-reveal
 		class="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-5 py-16 text-center lg:py-20"
 	>
-		<h1
-			class="nu-heading m-0 text-[clamp(1.5rem,4vw,3rem)] leading-[1.05] whitespace-nowrap"
-		>
+		<h1 class="nu-heading m-0 text-[clamp(1.5rem,4vw,3rem)] leading-[1.05] whitespace-nowrap">
 			Landasan untuk <span class="text-(--nu-link)">design system</span>
 		</h1>
 		<p class="m-0 max-w-xl text-lg leading-relaxed text-(--nu-muted)">
-			Komponen yang mudah dirangkai dan ramah akses. Salin kodenya, sesuaikan, dan jadikan
-			milikmu.
+			Komponen yang mudah dirangkai dan ramah akses. Salin kodenya, sesuaikan, dan jadikan milikmu.
 		</p>
 		<div class="nu-actions mt-3 justify-center gap-3">
 			<a class="nu-btn nu-btn-primary px-6 py-3.5 text-base" href={resolve('/docs')}>Mulai pakai</a>
@@ -69,9 +66,13 @@
 				Lihat komponen
 			</a>
 		</div>
-		<p class="nu-label-mono">
-			{docs.length} komponen · Svelte · React · Vue · HTML
-		</p>
+		<ul class="nu-label-mono m-0 flex list-none items-center gap-6 p-0">
+			{#each [['React', asset('logos/react.svg')], ['Swift', asset('logos/swift.svg')], ['Kotlin', asset('logos/kotlin.svg')]] as [name, src] (name)}
+				<li class="flex items-center gap-2">
+					<img {src} alt="" class="size-5" />{name}
+				</li>
+			{/each}
+		</ul>
 	</section>
 
 	<section
