@@ -6,26 +6,26 @@
 	import { Logo, PageHeader } from '#lib';
 
 	const logos = [
-		{ color: 'brand', label: 'Utama', file: markColor, name: 'nu-id-mark.svg', bg: '#ffffff' },
+		{ color: 'brand', label: 'Utama', file: markColor, name: 'ds9-mark.svg', bg: '#ffffff' },
 		{
 			color: 'white',
 			label: 'Di atas hijau',
 			file: markWhite,
-			name: 'nu-id-mark-white.svg',
+			name: 'ds9-mark-white.svg',
 			bg: '#19b378'
 		},
 		{
 			color: 'green',
 			label: 'Satu warna hijau',
 			file: markGreen,
-			name: 'nu-id-mark-green.svg',
+			name: 'ds9-mark-green.svg',
 			bg: '#ffffff'
 		},
 		{
 			color: 'ink',
 			label: 'Satu warna gelap',
 			file: markInk,
-			name: 'nu-id-mark-ink.svg',
+			name: 'ds9-mark-ink.svg',
 			bg: '#ffffff'
 		}
 	] as const;
@@ -46,13 +46,13 @@
 </script>
 
 <svelte:head>
-	<title>Brand kit NU UI Library</title>
+	<title>Brand kit Design System 9</title>
 </svelte:head>
 
 <main data-reveal class="nu-container grid grid-cols-1 gap-12 py-10">
 	<PageHeader
 		eyebrow="Brand kit"
-		title="NU UI Library"
+		title="Design System 9"
 		description="Satu Akun untuk Seluruh Ekosistem Digital NU. Nama pendek: NU.ID."
 	/>
 
@@ -77,7 +77,7 @@
 			{/each}
 		</div>
 		<p class="nu-page-description">
-			File unduhan hanya berisi tanda (mark). Tulisan "NU UI Library" di layar memakai font Sora,
+			File unduhan hanya berisi tanda (mark). Tulisan "Design System 9" di layar memakai font Sora,
 			belum ada versi outline.
 		</p>
 		<div class="nu-card nu-card-body text-sm leading-relaxed">
@@ -129,7 +129,7 @@
 			</div>
 			<div>
 				<p class="nu-label-mono">Geist 400 dan 500, isi dan kontrol</p>
-				<p>Satu akun untuk seluruh layanan digital Nahdlatul Ulama.</p>
+				<p>Satu akun untuk seluruh layanan digital.</p>
 			</div>
 			<div>
 				<p class="nu-label-mono">Geist Mono 400, label kecil</p>

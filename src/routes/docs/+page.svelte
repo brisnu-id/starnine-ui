@@ -10,7 +10,7 @@
 </script>
 
 <svelte:head>
-	<title>Pengantar · NU UI Kit</title>
+	<title>Pengantar · Design System 9</title>
 </svelte:head>
 
 <div class="grid min-w-0 grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_10rem]">

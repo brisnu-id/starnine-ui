@@ -58,7 +58,7 @@
 </script>
 
 <svelte:head>
-	<title>{doc.title} · NU UI Kit</title>
+	<title>{doc.title} · Design System 9</title>
 </svelte:head>
 
 {#snippet toggle(

@@ -3,7 +3,7 @@
 	import { padlockShut, qrTile, settleLogo } from './illustrations.js';
 
 	const figures = {
-		identity: [settleLogo, 'Ubin layanan mengelilingi logo NU UI Library'],
+		identity: [settleLogo, 'Ubin layanan mengelilingi logo Design System 9'],
 		padlock: [padlockShut, 'Gembok terkunci'],
 		plug: [plug, 'Steker dan stopkontak'],
 		lockers: [lockers, 'Deretan loker dengan satu pintu terbuka'],

@@ -4,7 +4,7 @@ import { laptop, lockers, plug } from '@lucasmarkes/hairline';
 import { padlockShut, qrTile, settleLogo } from './lib/nu-ui/components/illustrations.js';
 
 const illustrations = [
-	{ mount: settleLogo, label: 'Logo NU UI Library' },
+	{ mount: settleLogo, label: 'Logo Design System 9' },
 	{ mount: padlockShut, label: 'Gembok' },
 	{ mount: plug, label: 'Steker' },
 	{ mount: lockers, label: 'Loker' },

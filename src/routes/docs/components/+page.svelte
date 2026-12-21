@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-	<title>Komponen · NU UI Kit</title>
+	<title>Komponen · Design System 9</title>
 </svelte:head>
 
 <main data-reveal class="grid min-w-0 content-start gap-10">

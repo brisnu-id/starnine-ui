@@ -784,7 +784,7 @@ input.nu-switch:disabled {
 .nu-logo {
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
-	font: 600 18px/1 var(--nu-font-heading);
+	gap: 8px;
+	font: 600 15px/1 var(--nu-font-heading);
 	letter-spacing: -0.025em;
 }

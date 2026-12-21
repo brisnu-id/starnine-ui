@@ -27,7 +27,7 @@ function Illustration({ name, label }: { name: keyof typeof figures; label: stri
 export function Example() {
 	return (
 		<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-			<Illustration name="identity" label="Logo NU UI Library" />
+			<Illustration name="identity" label="Logo Design System 9" />
 			<Illustration name="padlock" label="Gembok" />
 			<Illustration name="plug" label="Steker" />
 			<Illustration name="lockers" label="Loker" />

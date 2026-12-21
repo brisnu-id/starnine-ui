@@ -7,7 +7,7 @@ test('has expected h1', async ({ page }) => {
 
 test('brand kit offers the four logo downloads', async ({ page }) => {
 	await page.goto('/brand');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('NU UI Library');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Design System 9');
 	await expect(page.getByRole('link', { name: 'Unduh SVG' })).toHaveCount(4);
 });
 

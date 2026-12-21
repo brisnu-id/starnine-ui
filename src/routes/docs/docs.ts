@@ -159,7 +159,7 @@ export function llms(origin: string) {
 	return [
 		'# NU UI',
 		'',
-		'> NU UI Library, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Komponen Svelte 5 dan class CSS biasa untuk React, Vue, atau HTML. File sumber disalin ke proyekmu lewat CLI shadcn.',
+		'> Design System 9, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Komponen Svelte 5 dan class CSS biasa untuk React, Vue, atau HTML. File sumber disalin ke proyekmu lewat CLI shadcn.',
 		'',
 		'Baca Aturan sebelum menulis UI.',
 		'',

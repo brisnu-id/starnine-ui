@@ -4,7 +4,7 @@
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import favicon from '#lib/assets/brand/mark.svg';
+	import favicon from '#lib/assets/brand/favicon.svg';
 	import { Logo } from '#lib';
 	import { fadeBetweenPages, revealOnScroll } from './reveal';
 	import type { LayoutProps } from './$types';
@@ -72,14 +72,14 @@
 	<link rel="icon" href={favicon} />
 	<meta name="description" content={description} />
 	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content="NU UI Kit" />
-	<meta property="og:title" content="NU UI Kit" />
+	<meta property="og:site_name" content="Design System 9" />
+	<meta property="og:title" content="Design System 9" />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={page.url.origin + page.url.pathname} />
 	<meta property="og:image" content="{page.url.origin}/og.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="NU UI Library: satu fondasi untuk UI ekosistem NU" />
+	<meta property="og:image:alt" content="Design System 9: satu fondasi untuk UI" />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
@@ -184,9 +184,7 @@
 			<div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
 				<div>
 					<a class="inline-block" href={resolve('/')}><Logo /></a>
-					<p class="nu-page-description max-w-xs">
-						Komponen antarmuka untuk ekosistem digital Nahdlatul Ulama.
-					</p>
+					<p class="nu-page-description max-w-xs">Komponen antarmuka untuk ekosistem digital.</p>
 				</div>
 				{#each footer as column (column.title)}
 					<div>
@@ -214,7 +212,7 @@
 			<div
 				class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-(--nu-line) pt-6 font-mono text-xs text-(--nu-muted) sm:flex-row"
 			>
-				<p class="m-0">NU UI Kit</p>
+				<p class="m-0">Design System 9</p>
 				<p class="m-0">Visi <span class="text-(--nu-link)">Satu Data NU</span></p>
 			</div>
 		</div>

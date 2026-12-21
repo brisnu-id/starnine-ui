@@ -66,7 +66,7 @@ export const components: Record<string, [string, string]> = {
 	'empty-state': ['EmptyState', 'Keadaan kosong dengan ajakan bertindak.'],
 	field: ['Field', 'Label, petunjuk, dan pesan salah untuk input, select, atau textarea.'],
 	illustration: ['Illustration', 'Enam ilustrasi garis isometrik yang bergerak mengikuti pointer.'],
-	logo: ['Logo', 'Logo NU UI Library dalam empat varian warna.'],
+	logo: ['Logo', 'Logo Design System 9 dalam empat varian warna.'],
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
 const component = (name: string) => lib(`components/${name}.svelte`);

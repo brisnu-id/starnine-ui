@@ -134,7 +134,7 @@ export const playgrounds: Record<string, Playground> = {
 				max: 96,
 				step: 2,
 				unit: 'px',
-				omit: 26
+				omit: 20
 			}
 		],
 		{ color: 'brand', wordmark: true, size: 40 }
