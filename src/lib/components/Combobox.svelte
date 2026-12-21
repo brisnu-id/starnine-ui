@@ -5,6 +5,8 @@
 	interface Option {
 		value: string;
 		label: string;
+		/** Options with the same group are listed together under its name. */
+		group?: string;
 	}
 
 	interface Props extends Omit<HTMLButtonAttributes, 'value' | 'type'> {
@@ -38,14 +40,21 @@
 	let list = $state<HTMLUListElement>();
 
 	const selected = $derived(options.find((option) => option.value === value));
-	const shown = $derived(
-		options.filter((option) => option.label.toLowerCase().includes(query.trim().toLowerCase()))
-	);
+	/** Matching options by group, in the order each group first appears; the search also matches group names. */
+	const groups = $derived.by(() => {
+		const words = query.trim().toLowerCase();
+		const matching = options.filter((option) =>
+			`${option.label} ${option.group ?? ''}`.toLowerCase().includes(words)
+		);
+		return [...Map.groupBy(matching, (option) => option.group)];
+	});
+	/** The same options flat, in screen order, for the keyboard. */
+	const shown = $derived(groups.flatMap(([, items]) => items));
 
 	function show() {
 		query = '';
 		open = true;
-		active = Math.max(0, options.indexOf(selected!));
+		active = Math.max(0, shown.indexOf(selected!));
 		void tick().then(() => move(active));
 	}
 
@@ -62,7 +71,7 @@
 	function move(index: number) {
 		active = Math.min(Math.max(index, 0), shown.length - 1);
 		// scroll only the list: scrollIntoView would also move the page
-		const item = list?.children[active] as HTMLElement | undefined;
+		const item = document.getElementById(`${id}-${active}`);
 		if (list && item) {
 			if (item.offsetTop < list.scrollTop) list.scrollTop = item.offsetTop - 4;
 			else if (item.offsetTop + item.offsetHeight > list.scrollTop + list.clientHeight)
@@ -85,6 +94,25 @@
 		keys[event.key]();
 	}
 </script>
+
+{#snippet item(option: Option)}
+	{@const index = shown.indexOf(option)}
+	<li
+		class="nu-combobox-option"
+		id="{id}-{index}"
+		role="option"
+		aria-selected={option.value === value}
+		data-active={index === active || undefined}
+		onmousedown={(event) => {
+			// mousedown, not click, so focus stays in the search box; the keys are handled there
+			event.preventDefault();
+			choose(option);
+		}}
+		onmousemove={() => (active = index)}
+	>
+		{option.label}
+	</li>
+{/snippet}
 
 <div
 	class="nu-combobox"
@@ -133,22 +161,17 @@
 				{@attach (input: HTMLInputElement) => input.focus()}
 			/>
 			<ul class="nu-combobox-list" id="{id}-list" role="listbox" bind:this={list}>
-				{#each shown as option, index (option.value)}
-					<li
-						class="nu-combobox-option"
-						id="{id}-{index}"
-						role="option"
-						aria-selected={option.value === value}
-						data-active={index === active || undefined}
-						onmousedown={(event) => {
-							// mousedown, not click, so focus stays in the search box; the keys are handled there
-							event.preventDefault();
-							choose(option);
-						}}
-						onmousemove={() => (active = index)}
-					>
-						{option.label}
-					</li>
+				{#each groups as [group, items], g (group)}
+					{#if group}
+						<li role="presentation">
+							<ul role="group" aria-labelledby="{id}-group-{g}">
+								<li class="nu-combobox-group" id="{id}-group-{g}" role="presentation">{group}</li>
+								{#each items as option (option.value)}{@render item(option)}{/each}
+							</ul>
+						</li>
+					{:else}
+						{#each items as option (option.value)}{@render item(option)}{/each}
+					{/if}
 				{:else}
 					<li class="nu-combobox-empty">{empty}</li>
 				{/each}

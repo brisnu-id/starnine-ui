@@ -50,6 +50,30 @@ describe('Combobox', () => {
 		);
 	});
 
+	it('lists options under their group, and searches group names too', async () => {
+		const grouped = [
+			{ value: 'aceh', label: 'Aceh', group: 'Sumatera' },
+			{ value: 'bali', label: 'Bali' },
+			{ value: 'riau', label: 'Riau', group: 'Sumatera' },
+			{ value: 'banten', label: 'Banten', group: 'Jawa' }
+		];
+		await render(Combobox, { options: grouped, 'aria-label': 'Wilayah' });
+		await page.getByRole('button', { name: 'Wilayah' }).click();
+		const sumatera = page.getByRole('group', { name: 'Sumatera' });
+		await expect.element(sumatera).toBeVisible();
+		expect(
+			sumatera
+				.getByRole('option')
+				.elements()
+				.map((option) => option.textContent?.trim())
+		).toEqual(['Aceh', 'Riau']);
+		await page.getByRole('combobox').fill('sumatera');
+		await expect.poll(() => page.getByRole('option').elements().length).toBe(2);
+		// the keyboard follows the screen order: Aceh, Riau
+		await userEvent.keyboard('{ArrowDown}{Enter}');
+		await expect.element(page.getByRole('button', { name: 'Wilayah' })).toHaveTextContent('Riau');
+	});
+
 	it('says so when nothing matches, and Escape keeps the choice', async () => {
 		await render(Combobox, { options, value: 'jawa barat', 'aria-label': 'Wilayah' });
 		const trigger = page.getByRole('button', { name: 'Wilayah' });

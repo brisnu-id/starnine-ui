@@ -279,9 +279,12 @@ select.nu-input,
 	box-sizing: border-box;
 	position: absolute;
 	top: calc(100% + 6px);
-	right: 0;
 	left: 0;
 	z-index: 10;
+	/* as wide as the trigger, wider when the options need it */
+	width: max-content;
+	min-width: 100%;
+	max-width: min(24rem, 90vw);
 	overflow: hidden;
 	border: 1px solid var(--nu-line-strong);
 	border-radius: var(--nu-radius-control);
@@ -318,11 +321,28 @@ select.nu-input,
 	color: var(--nu-faint);
 }
 .nu-combobox-list {
+	/* offsetTop of the options is measured from here, to scroll the active one into view */
+	position: relative;
 	max-height: 248px;
 	margin: 0;
 	padding: 4px;
 	overflow-y: auto;
 	list-style: none;
+}
+.nu-combobox-list ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.nu-combobox-list > li + li > ul {
+	margin-top: 4px;
+	padding-top: 4px;
+	border-top: 1px solid var(--nu-line);
+}
+.nu-combobox-group {
+	padding: 8px 12px 4px;
+	color: var(--nu-muted);
+	font: 500 12px/16px var(--nu-font-sans);
 }
 .nu-combobox-option,
 .nu-combobox-empty {

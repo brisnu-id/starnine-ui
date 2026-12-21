@@ -2,27 +2,21 @@
 	import Combobox from '#lib/components/Combobox.svelte';
 	import Field from '#lib/components/Field.svelte';
 
-	const regions = [
-		'Aceh',
-		'Sumatera Utara',
-		'Sumatera Barat',
-		'Riau',
-		'Jambi',
-		'Sumatera Selatan',
-		'Lampung',
-		'DKI Jakarta',
-		'Jawa Barat',
-		'Jawa Tengah',
-		'DI Yogyakarta',
-		'Jawa Timur',
-		'Banten',
-		'Bali',
-		'Nusa Tenggara Barat',
-		'Kalimantan Barat',
-		'Kalimantan Selatan',
-		'Sulawesi Selatan',
-		'Papua'
-	].map((name) => ({ value: name.toLowerCase().replaceAll(' ', '-'), label: `PWNU ${name}` }));
+	const islands: Record<string, string[]> = {
+		Sumatera: ['Aceh', 'Sumatera Utara', 'Sumatera Barat', 'Riau', 'Sumatera Selatan', 'Lampung'],
+		Jawa: ['DKI Jakarta', 'Jawa Barat', 'Jawa Tengah', 'DI Yogyakarta', 'Jawa Timur', 'Banten'],
+		'Bali dan Nusa Tenggara': ['Bali', 'Nusa Tenggara Barat', 'Nusa Tenggara Timur'],
+		Kalimantan: ['Kalimantan Barat', 'Kalimantan Selatan', 'Kalimantan Timur'],
+		Sulawesi: ['Sulawesi Selatan', 'Sulawesi Tengah', 'Gorontalo'],
+		Papua: ['Papua', 'Papua Barat']
+	};
+	const regions = Object.entries(islands).flatMap(([group, names]) =>
+		names.map((name) => ({
+			value: name.toLowerCase().replaceAll(' ', '-'),
+			label: `PWNU ${name}`,
+			group
+		}))
+	);
 
 	let region = $state('jawa-timur');
 </script>
