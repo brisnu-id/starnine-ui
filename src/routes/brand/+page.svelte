@@ -34,6 +34,8 @@
 		{ name: 'Brand 500', hex: '#19B378', use: 'Warna utama: tombol, aksen, menu aktif' },
 		{ name: 'Brand 600', hex: '#149E69', use: 'Hover dan tautan' },
 		{ name: 'Brand 50', hex: '#E9FBF3', use: 'Latar terpilih' },
+		{ name: 'Accent 500', hex: '#7C4DFC', use: 'Aksen ungu: tombol kedua, sorotan, badge "Baru"' },
+		{ name: 'Accent 50', hex: '#F3EEFF', use: 'Latar badge aksen' },
 		{ name: 'Ink', hex: '#0A0A0A', use: 'Teks utama' },
 		{ name: 'Muted', hex: '#737373', use: 'Teks sekunder' },
 		{ name: 'Stone', hex: '#F4F4F4', use: 'Latar halus' },
@@ -102,14 +104,16 @@
 				</li>
 			{/each}
 		</ul>
-		<div data-reveal class="grid grid-cols-5 gap-1 sm:grid-cols-10">
-			{#each scale as step (step)}
-				<div class="text-center">
-					<div class="h-10 rounded-sm" style:background="var(--nu-brand-{step})"></div>
-					<span class="nu-label-mono">{step}</span>
-				</div>
-			{/each}
-		</div>
+		{#each ['brand', 'accent'] as palette (palette)}
+			<div data-reveal class="grid grid-cols-5 gap-1 sm:grid-cols-10">
+				{#each scale as step (step)}
+					<div class="text-center">
+						<div class="h-10 rounded-sm" style:background="var(--nu-{palette}-{step})"></div>
+						<span class="nu-label-mono">{step}</span>
+					</div>
+				{/each}
+			</div>
+		{/each}
 		<p class="nu-page-description">
 			Teks putih di atas Brand 500 berkontras 2,71:1, di bawah WCAG AA (4,5:1). Ini mengikuti nu.id
 			sekarang. Untuk teks kecil yang penting, pakai Ink di atas putih.

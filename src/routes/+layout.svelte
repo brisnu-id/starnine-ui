@@ -34,7 +34,7 @@
 
 	interface FooterColumn {
 		title: string;
-		items: { label: string; href: string; file?: boolean }[];
+		items: { label: string; href: string; file?: boolean; newTab?: boolean }[];
 	}
 
 	const footer: FooterColumn[] = [
@@ -49,7 +49,7 @@
 		{
 			title: 'Untuk AI agent',
 			items: [
-				{ label: 'llms.txt', href: resolve('/llms.txt'), file: true },
+				{ label: 'llms.txt', href: resolve('/llms.txt'), file: true, newTab: true },
 				{ label: 'Aturan', href: resolve('/docs/rules.md'), file: true }
 			]
 		},
@@ -175,6 +175,8 @@
 										class="text-sm text-(--nu-muted) hover:text-(--nu-link)"
 										href={item.href}
 										data-sveltekit-reload={item.file}
+										target={item.newTab ? '_blank' : undefined}
+										rel={item.newTab ? 'noopener' : undefined}
 									>
 										{item.label}
 									</a>

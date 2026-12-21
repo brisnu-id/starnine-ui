@@ -1,6 +1,6 @@
 # NU UI
 
-UI library dan brand kit NU Identity: hijau dan putih, tanpa gradient. Mengikuti tampilan nu.id.
+UI library dan brand kit NU Identity: hijau dan putih dengan aksen ungu, tanpa gradient. Mengikuti tampilan nu.id.
 
 ## Pasang di proyek lain
 

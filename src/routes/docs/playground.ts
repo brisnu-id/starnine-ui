@@ -70,7 +70,7 @@ export const playgrounds: Record<string, Playground> = {
 				prop: 'variant',
 				label: 'Varian',
 				type: 'select',
-				options: ['primary', 'outline', 'ghost', 'danger'],
+				options: ['primary', 'accent', 'outline', 'ghost', 'danger'],
 				omit: 'primary'
 			},
 			text('text', 'Teks'),
@@ -86,7 +86,7 @@ export const playgrounds: Record<string, Playground> = {
 				prop: 'tone',
 				label: 'Nada',
 				type: 'select',
-				options: ['neutral', 'cyan', ...tones],
+				options: ['neutral', 'cyan', ...tones, 'accent'],
 				omit: 'neutral'
 			},
 			text('text', 'Teks')

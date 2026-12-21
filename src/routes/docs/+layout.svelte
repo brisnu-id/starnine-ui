@@ -36,7 +36,7 @@
 			<a href={resolve('/docs/components')} aria-current={current(resolve('/docs/components'))}>
 				Semua komponen
 			</a>
-			<a href={resolve('/llms.txt')} data-sveltekit-reload>llms.txt</a>
+			<a href={resolve('/llms.txt')} target="_blank" rel="noopener">llms.txt</a>
 		</div>
 		<input
 			class="nu-input min-h-10 py-2 text-sm"

@@ -2,7 +2,7 @@
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
 	interface Props extends HTMLButtonAttributes {
-		variant?: 'primary' | 'outline' | 'ghost' | 'danger';
+		variant?: 'primary' | 'accent' | 'outline' | 'ghost' | 'danger';
 		loading?: boolean;
 	}
 

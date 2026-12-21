@@ -9,4 +9,5 @@
 	<Badge tone="info">Dikerjakan</Badge>
 	<Badge tone="success">Selesai</Badge>
 	<Badge tone="danger">Ditutup</Badge>
+	<Badge tone="accent">Baru</Badge>
 </div>

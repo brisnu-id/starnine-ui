@@ -39,7 +39,7 @@
 		],
 		[
 			'Bagaimana kalau warnanya ingin diubah?',
-			'Timpa token seperti --nu-primary di stylesheet aplikasimu. Ungu dan gradient tetap tidak dipakai, sesuai aturan brand.'
+			'Timpa token seperti --nu-primary di stylesheet aplikasimu. Gradient tetap tidak dipakai, sesuai aturan brand.'
 		],
 		[
 			'Bisa dipakai oleh AI agent?',
@@ -54,7 +54,7 @@
 
 <main data-reveal class="nu-container">
 	<section data-reveal class="grid justify-items-center gap-5 py-16 text-center lg:py-20">
-		<a class="nu-badge nu-badge-success" href={resolve('/llms.txt')} data-sveltekit-reload>
+		<a class="nu-badge nu-badge-success" href={resolve('/llms.txt')} target="_blank" rel="noopener">
 			Baru: llms.txt untuk AI agent →
 		</a>
 		<h1
@@ -63,8 +63,8 @@
 			Satu fondasi untuk UI <span class="text-(--nu-link)">ekosistem NU</span>
 		</h1>
 		<p class="m-0 max-w-xl text-lg leading-relaxed text-(--nu-muted)">
-			Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih, tanpa gradient. Salin
-			kodenya, ubah, jadikan milikmu.
+			Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa
+			gradient. Salin kodenya, ubah, jadikan milikmu.
 		</p>
 		<div class="nu-actions mt-3 justify-center gap-3">
 			<a class="nu-btn nu-btn-primary px-6 py-3.5 text-base" href={resolve('/docs')}>Mulai pakai</a>

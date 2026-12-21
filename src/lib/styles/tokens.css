@@ -1,6 +1,6 @@
 /*
  * NU design tokens, copied from nu.id (tailwind.config + globals.css) as it looks today.
- * The purple accent and all gradients are left out on purpose.
+ * Green leads, purple is the supporting accent, as on nu.id. Gradients are left out on purpose.
  */
 :root {
 	--nu-brand-50: #e9fbf3;
@@ -14,11 +14,26 @@
 	--nu-brand-800: #0c6e49;
 	--nu-brand-900: #0a5539;
 
+	/* Purple accent from nu.id. Supports the green, never replaces it. */
+	--nu-accent-50: #f3eeff;
+	--nu-accent-100: #e7dcff;
+	--nu-accent-200: #cfb9ff;
+	--nu-accent-300: #b392ff;
+	--nu-accent-400: #976bfc;
+	--nu-accent-500: #7c4dfc;
+	--nu-accent-600: #6a35ee;
+	--nu-accent-700: #5a28ce;
+	--nu-accent-800: #4a22a6;
+	--nu-accent-900: #3c1d83;
+
 	/* Roles. Override these in your own stylesheet to restyle every button, link and focus ring. */
 	--nu-primary: var(--nu-brand-500);
 	--nu-primary-hover: var(--nu-brand-600);
 	--nu-on-primary: #ffffff;
 	--nu-link: var(--nu-brand-600);
+	--nu-accent: var(--nu-accent-500);
+	--nu-accent-hover: var(--nu-accent-600);
+	--nu-on-accent: #ffffff;
 
 	--nu-ink: #0a0a0a;
 	--nu-ink-soft: #404040;
@@ -45,6 +60,9 @@
 	--nu-danger-bg: #fef2f2;
 	--nu-danger-line: #fecaca;
 	--nu-danger-text: #b91c1c;
+	--nu-accent-bg: var(--nu-accent-50);
+	--nu-accent-line: var(--nu-accent-100);
+	--nu-accent-text: var(--nu-accent-800);
 
 	/* next/font users: point these at var(--font-geist-sans) and friends. */
 	--nu-font-sans: 'Geist Variable', 'Geist', system-ui, sans-serif;

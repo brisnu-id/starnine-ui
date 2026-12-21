@@ -17,7 +17,8 @@ Sesuaikan path dengan letak file kamu. Pasang `class="nu-root"` pada pembungkus 
 
 1. **Hijau dan putih.** Warna diambil dari token (`var(--nu-primary)`, `var(--nu-ink)`, dan lainnya),
    jangan menulis hex langsung di komponen.
-2. **Tanpa ungu** di antarmuka. Satu-satunya ungu ada di logo, dan logo tidak diubah warnanya di luar
+2. **Ungu hanya aksen**, seperti di nu.id: `var(--nu-accent)`, tombol `accent`, badge `accent`.
+   Satu aksen ungu per tampilan; aksi utama tetap hijau. Logo tidak diubah warnanya di luar
    varian `brand`, `white`, `green`, `ink`.
 3. **Tanpa gradient**, tanpa glow, tanpa bayangan tebal.
 4. **Radius** 8px untuk kontrol (`--nu-radius-control`), 6px untuk kartu (`--nu-radius-card`).
@@ -42,17 +43,17 @@ Sesuaikan path dengan letak file kamu. Pasang `class="nu-root"` pada pembungkus 
 
 Bisa dipakai di React, Svelte, atau HTML biasa:
 
-| Kebutuhan     | Class                                                                        |
-| ------------- | ---------------------------------------------------------------------------- |
-| Lebar halaman | `nu-container` (84rem, jarak tepi 20–48px) untuk header, isi, dan footer     |
-| Tombol        | `nu-btn` + `nu-btn-primary` / `-outline` / `-ghost` / `-danger`              |
-| Isian         | `nu-field`, `nu-label`, `nu-input`, `nu-hint`, `nu-error`                    |
-| Pilihan       | `nu-choice`, `nu-choice-card`                                                |
-| Status        | `nu-badge` + `nu-badge-success` / `-info` / `-cyan` / `-warning` / `-danger` |
-| Pemberitahuan | `nu-alert` + `nu-alert-success` / `-info` / `-warning` / `-danger`           |
-| Kartu         | `nu-card`, `nu-card-header`, `nu-card-title`, `nu-card-body`                 |
-| Tabel         | `nu-card nu-table-wrap` > `nu-table`                                         |
-| Menu samping  | `nu-nav` (tautan aktif: `aria-current="page"`)                               |
+| Kebutuhan     | Class                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| Lebar halaman | `nu-container` (84rem, jarak tepi 20–48px) untuk header, isi, dan footer                 |
+| Tombol        | `nu-btn` + `nu-btn-primary` / `-accent` / `-outline` / `-ghost` / `-danger`              |
+| Isian         | `nu-field`, `nu-label`, `nu-input`, `nu-hint`, `nu-error`                                |
+| Pilihan       | `nu-choice`, `nu-choice-card`                                                            |
+| Status        | `nu-badge` + `nu-badge-success` / `-info` / `-cyan` / `-warning` / `-danger` / `-accent` |
+| Pemberitahuan | `nu-alert` + `nu-alert-success` / `-info` / `-warning` / `-danger`                       |
+| Kartu         | `nu-card`, `nu-card-header`, `nu-card-title`, `nu-card-body`                             |
+| Tabel         | `nu-card nu-table-wrap` > `nu-table`                                                     |
+| Menu samping  | `nu-nav` (tautan aktif: `aria-current="page"`)                                           |
 
 ## Catatan
 

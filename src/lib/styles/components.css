@@ -90,6 +90,17 @@ a.nu-btn-outline:hover {
 a.nu-btn-ghost:hover {
 	background: var(--nu-stone);
 }
+.nu-btn-accent {
+	background: var(--nu-accent);
+	color: var(--nu-on-accent);
+}
+.nu-btn-accent:focus-visible {
+	outline-color: var(--nu-accent);
+}
+.nu-btn-accent:hover:enabled,
+a.nu-btn-accent:hover {
+	background: var(--nu-accent-hover);
+}
 .nu-btn-danger {
 	background: #dc2626;
 	color: #ffffff;
@@ -246,6 +257,12 @@ select.nu-input {
 	border-color: var(--nu-danger-line);
 	background: var(--nu-danger-bg);
 	color: var(--nu-danger-text);
+}
+
+.nu-badge-accent {
+	border-color: var(--nu-accent-line);
+	background: var(--nu-accent-bg);
+	color: var(--nu-accent-text);
 }
 
 /* Alert */

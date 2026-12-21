@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 
 	interface Props {
-		tone?: 'neutral' | 'success' | 'info' | 'cyan' | 'warning' | 'danger';
+		tone?: 'neutral' | 'success' | 'info' | 'cyan' | 'warning' | 'danger' | 'accent';
 		children: Snippet;
 	}
 

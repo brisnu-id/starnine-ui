@@ -59,8 +59,8 @@
 		<section data-reveal class="flex flex-col gap-3" id="ai">
 			<h2 class="nu-heading text-xl">Untuk AI agent</h2>
 			<p class="nu-page-description">
-				<a class="nu-link" href={resolve('/llms.txt')} data-sveltekit-reload>llms.txt</a> berisi
-				daftar halaman dalam Markdown. Aturan pemakaian ada di
+				<a class="nu-link" href={resolve('/llms.txt')} target="_blank" rel="noopener">llms.txt</a>
+				berisi daftar halaman dalam Markdown. Aturan pemakaian ada di
 				<a class="nu-link" href={resolve('/docs/rules.md')} data-sveltekit-reload>rules.md</a> dan
 				ikut terpasang sebagai <code>NU-UI-RULES.md</code>.
 			</p>
