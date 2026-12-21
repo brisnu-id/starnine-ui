@@ -29,6 +29,8 @@
 			.filter((category) => category.docs.length)
 	);
 
+	const activeTab = $derived(only ? categories.findIndex((c) => c.name === only) + 1 : 0);
+
 	const current = (path: string) => (page.url.pathname === path ? 'page' : undefined);
 
 	// Lucide outlines (ISC), one path each; keyed by the category names in docs.ts
@@ -65,7 +67,7 @@
 {#snippet tab(name: string, label: string, d: string)}
 	<button
 		type="button"
-		class="grid min-h-9 cursor-pointer place-items-center rounded-sm text-(--nu-muted) hover:text-(--nu-ink) aria-pressed:bg-(--nu-stone) aria-pressed:text-(--nu-ink) aria-pressed:shadow-[inset_0_0_0_1px_var(--nu-line)]"
+		class="grid min-h-9 cursor-pointer place-items-center relative z-10 rounded-sm text-(--nu-muted) transition-colors duration-200 hover:text-(--nu-ink) aria-pressed:text-(--nu-ink)"
 		aria-label={label}
 		title={label}
 		aria-pressed={only === name}
@@ -89,10 +91,16 @@
 				Semua komponen
 			</a>
 			<div
-				class="grid grid-cols-6 gap-1 rounded-(--nu-radius-control) border border-(--nu-line-strong) bg-(--nu-canvas) p-1"
+				class="relative grid grid-cols-6 gap-1 rounded-(--nu-radius-control) border border-(--nu-line-strong) bg-(--nu-canvas) p-1"
 				role="group"
 				aria-label="Saring kategori"
 			>
+				<!-- slides under the active tab; 6 equal cells, 4px gap -->
+				<span
+					class="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-1.75rem)/6)] rounded-sm bg-(--nu-stone) shadow-[inset_0_0_0_1px_var(--nu-line)] transition-transform duration-300 ease-out motion-reduce:transition-none"
+					style:transform="translateX(calc({activeTab} * (100% + 0.25rem)))"
+					aria-hidden="true"
+				></span>
 				{@render tab('', 'Semua kategori', grid)}
 				{#each categories as category (category.name)}
 					{@render tab(category.name, category.name, icons[category.name])}
