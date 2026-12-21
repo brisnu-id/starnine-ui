@@ -136,7 +136,7 @@
 				aria-labelledby="tab-preview"
 				hidden={tab !== 'preview'}
 			>
-				<div class="nu-card relative grid min-h-80 place-items-center overflow-hidden px-6 py-14">
+				<div class="nu-card relative grid min-h-80 place-items-center overflow-x-clip px-6 py-14">
 					<button
 						type="button"
 						class="nu-btn nu-btn-ghost absolute top-2 right-2 min-h-9 px-3 py-1.5"

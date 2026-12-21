@@ -1,6 +1,12 @@
 <script lang="ts">
 	import Button from '#lib/components/Button.svelte';
 	import Field from '#lib/components/Field.svelte';
+
+	// Digits only, no leading 0, in groups of four: 8125 1234 3242.
+	function formatPhone(input: HTMLInputElement) {
+		const digits = input.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 13);
+		input.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+	}
 </script>
 
 <form class="nu-form" onsubmit={(event) => event.preventDefault()}>
@@ -8,14 +14,22 @@
 		<legend class="nu-legend">Data diri</legend>
 		<Field label="Nama lengkap">
 			{#snippet children(control)}
-				<input class="nu-input" name="nama" required {...control} />
+				<input class="nu-input" name="nama" placeholder="Sesuai KTP" required {...control} />
 			{/snippet}
 		</Field>
 		<Field label="Nomor WhatsApp">
 			{#snippet children(control)}
 				<div class="nu-input-group">
 					<span class="nu-input-addon">+62</span>
-					<input class="nu-input" type="tel" name="telepon" {...control} />
+					<input
+						class="nu-input"
+						type="tel"
+						name="telepon"
+						inputmode="numeric"
+						placeholder="8125 1234 3242"
+						oninput={(event) => formatPhone(event.currentTarget)}
+						{...control}
+					/>
 				</div>
 			{/snippet}
 		</Field>

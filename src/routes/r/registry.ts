@@ -60,6 +60,7 @@ export const components: Record<string, [string, string]> = {
 	alert: ['Alert', 'Pemberitahuan di dalam halaman: sukses, info, peringatan, atau gagal.'],
 	badge: ['Badge', 'Label status kecil, selalu dengan teks.'],
 	button: ['Button', 'Tombol dengan empat varian dan keadaan memuat.'],
+	combobox: ['Combobox', 'Select dengan kotak cari, untuk daftar pilihan yang panjang.'],
 	card: ['Card', 'Kotak bergaris dengan judul dan aksi.'],
 	dialog: ['Dialog', 'Dialog modal dari elemen dialog bawaan browser.'],
 	'empty-state': ['EmptyState', 'Keadaan kosong dengan ajakan bertindak.'],

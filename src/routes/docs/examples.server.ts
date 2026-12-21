@@ -41,6 +41,7 @@ const toJsx = (html: string) =>
 		.replace(/<!--(.*?)-->/g, '{/*$1*/}')
 		.replace(/(\s)class=/g, '$1className=')
 		.replace(/(\s)for=/g, '$1htmlFor=')
+		.replace(/(\s)inputmode=/g, '$1inputMode=')
 		.replace(/(\s)checked(?=[\s/>])/g, '$1defaultChecked');
 
 async function build(doc: Doc): Promise<Example[]> {

@@ -1,7 +1,8 @@
 import { createRawSnippet } from 'svelte';
 import { describe, expect, it } from 'vitest';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
+import Combobox from './Combobox.svelte';
 import Dialog from './Dialog.svelte';
 import Field from './Field.svelte';
 import Illustration from './Illustration.svelte';
@@ -22,6 +23,42 @@ describe('Field', () => {
 		const box = page.getByLabelText('Email');
 		await expect.element(box).toHaveAttribute('aria-invalid', 'true');
 		await expect.element(box).toHaveAccessibleDescription('Wajib diisi');
+	});
+});
+
+describe('Combobox', () => {
+	const options = ['Jawa Barat', 'Jawa Tengah', 'Jawa Timur'].map((label) => ({
+		value: label.toLowerCase(),
+		label
+	}));
+
+	it('opens a search box, filters, and picks with the keyboard', async () => {
+		await render(Combobox, { options, 'aria-label': 'Wilayah', name: 'wilayah' });
+		const trigger = page.getByRole('button', { name: 'Wilayah' });
+		await expect.element(trigger).toHaveTextContent('Pilih');
+		await trigger.click();
+		const search = page.getByRole('combobox', { name: 'Cari…' });
+		await expect.element(search).toHaveFocus();
+		await search.fill('jawa t');
+		await expect.poll(() => page.getByRole('option').elements().length).toBe(2);
+		await userEvent.keyboard('{ArrowDown}{Enter}');
+		await expect.element(trigger).toHaveTextContent('Jawa Timur');
+		await expect.element(trigger).toHaveFocus();
+		await expect.element(page.getByRole('listbox')).not.toBeInTheDocument();
+		expect(document.querySelector<HTMLInputElement>('input[name="wilayah"]')!.value).toBe(
+			'jawa timur'
+		);
+	});
+
+	it('says so when nothing matches, and Escape keeps the choice', async () => {
+		await render(Combobox, { options, value: 'jawa barat', 'aria-label': 'Wilayah' });
+		const trigger = page.getByRole('button', { name: 'Wilayah' });
+		await trigger.click();
+		await page.getByRole('combobox').fill('xyz');
+		await expect.element(page.getByText('Tidak ditemukan')).toBeVisible();
+		await userEvent.keyboard('{Escape}');
+		await expect.element(page.getByRole('listbox')).not.toBeInTheDocument();
+		await expect.element(trigger).toHaveTextContent('Jawa Barat');
 	});
 });
 

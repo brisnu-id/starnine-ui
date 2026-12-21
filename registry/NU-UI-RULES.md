@@ -49,6 +49,7 @@ Bisa dipakai di React, Svelte, atau HTML biasa:
 | Tombol        | `nu-btn` + `nu-btn-primary` / `-accent` / `-outline` / `-ghost` / `-danger`              |
 | Isian         | `nu-field`, `nu-label`, `nu-input`, `nu-hint`, `nu-error`                                |
 | Pilihan       | `nu-choice`, `nu-choice-card`                                                            |
+| Select + cari | Svelte `Combobox`; tanpa Svelte `nu-input` + `<datalist>`                                |
 | Saklar        | `nu-choice` > `input.nu-switch` (`type="checkbox" role="switch"`)                        |
 | Input + teks  | `nu-input-group` > `nu-input-addon` / `nu-input` / `nu-btn`                              |
 | Berkas        | `nu-input nu-file` pada `input type="file"`                                              |

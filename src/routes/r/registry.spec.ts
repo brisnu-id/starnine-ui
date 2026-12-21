@@ -20,7 +20,7 @@ describe('registry', () => {
 				expect(file.target, file.path).toMatch(/^~\/(src\/lib\/nu-ui\/|NU-UI-RULES\.md$)/);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(19);
+		expect(items.all.files).toHaveLength(20);
 		expect(items.illustration.files.map((file) => file.target)).toContain(
 			'~/src/lib/nu-ui/components/illustrations.js'
 		);

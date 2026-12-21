@@ -216,7 +216,8 @@ textarea.nu-input {
 	min-height: 96px;
 	resize: vertical;
 }
-select.nu-input {
+select.nu-input,
+.nu-combobox > .nu-input {
 	appearance: none;
 	padding-right: 40px;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -250,6 +251,100 @@ select.nu-input {
 .nu-choice-card:has(input:checked) {
 	border-color: var(--nu-primary);
 	background: var(--nu-brand-50);
+}
+
+/* Searchable select, the Svelte Combobox: a .nu-combobox-trigger button opens a .nu-combobox-panel
+   with a .nu-combobox-search box and a .nu-combobox-list of .nu-combobox-option */
+.nu-combobox {
+	position: relative;
+}
+.nu-combobox-trigger {
+	display: block;
+	text-align: left;
+}
+.nu-combobox-trigger > span {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.nu-combobox-trigger[aria-expanded='true'] {
+	border-color: var(--nu-brand-400);
+	box-shadow: 0 0 0 4px var(--nu-brand-100);
+}
+.nu-combobox-placeholder {
+	color: var(--nu-faint);
+}
+.nu-combobox-panel {
+	box-sizing: border-box;
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	left: 0;
+	z-index: 10;
+	overflow: hidden;
+	border: 1px solid var(--nu-line-strong);
+	border-radius: var(--nu-radius-control);
+	background: var(--nu-canvas);
+	box-shadow: 0 8px 24px rgb(10 10 10 / 0.08);
+	animation: nu-combobox-in 0.12s ease-out;
+}
+@keyframes nu-combobox-in {
+	from {
+		opacity: 0;
+		translate: 0 -4px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.nu-combobox-panel {
+		animation: none;
+	}
+}
+.nu-combobox-search {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 12px 14px 12px 40px;
+	border: 0;
+	border-bottom: 1px solid var(--nu-line);
+	outline: none;
+	background: var(--nu-canvas)
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")
+		no-repeat left 14px center / 16px;
+	color: var(--nu-ink);
+	/* 16px stops iOS from zooming on focus */
+	font: 400 16px/24px var(--nu-font-sans);
+}
+.nu-combobox-search::placeholder {
+	color: var(--nu-faint);
+}
+.nu-combobox-list {
+	max-height: 248px;
+	margin: 0;
+	padding: 4px;
+	overflow-y: auto;
+	list-style: none;
+}
+.nu-combobox-option,
+.nu-combobox-empty {
+	padding: 9px 36px 9px 12px;
+	border-radius: calc(var(--nu-radius-control) - 2px);
+	font: 400 14px/20px var(--nu-font-sans);
+}
+.nu-combobox-option[data-active] {
+	background: var(--nu-stone);
+}
+.nu-combobox-option[aria-selected='true'] {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c6e49' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+	background-position: right 12px center;
+	background-repeat: no-repeat;
+	background-size: 16px;
+	color: var(--nu-brand-800);
+	font-weight: 500;
+}
+.nu-combobox-empty {
+	padding: 20px 12px;
+	color: var(--nu-muted);
+	text-align: center;
 }
 
 /* Switch: <label class="nu-choice"><input type="checkbox" role="switch" class="nu-switch"> Text</label> */
