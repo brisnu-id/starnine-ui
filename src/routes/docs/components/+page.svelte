@@ -24,7 +24,7 @@
 	{#each categories as category (category.name)}
 		<section data-reveal class="grid gap-4">
 			<h2 class="nu-heading text-xl">{category.name}</h2>
-			<ul data-reveal class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+			<ul data-reveal class="grid gap-4 sm:grid-cols-2">
 				{#each category.docs as doc (doc.name)}
 					{@const Preview = previews[`../examples/${doc.name}.svelte`]}
 					<li class="nu-card group relative grid overflow-hidden hover:border-(--nu-brand-500)">

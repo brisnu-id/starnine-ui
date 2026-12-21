@@ -13,7 +13,7 @@
 	<title>Pengantar · Design System 9</title>
 </svelte:head>
 
-<div class="grid min-w-0 grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_10rem]">
+<div class="min-w-0">
 	<main data-reveal class="flex min-w-0 flex-col gap-10">
 		<PageHeader
 			eyebrow="Dokumentasi"

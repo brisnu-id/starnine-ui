@@ -59,13 +59,18 @@
 	</nav>
 {/snippet}
 
-<div class="nu-container grid grid-cols-1 gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+<!-- full width with the header's gutter; the right column is kept free for Toc, so content is centred on the screen -->
+<div
+	class="grid grid-cols-1 gap-8 px-[clamp(20px,5vw,48px)] lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[16rem_minmax(0,1fr)_16rem]"
+>
 	<details class="nu-card mt-8 lg:hidden" bind:open>
 		<summary class="nu-label cursor-pointer p-3">Menu dokumentasi</summary>
 		<div class="p-2">{@render menu()}</div>
 	</details>
-	<div class="sticky top-16 hidden h-[calc(100dvh-4rem)] overflow-y-auto py-8 pr-2 lg:block">
+	<div
+		class="nu-card sticky top-20 mb-8 hidden max-h-[calc(100dvh-6rem)] [scrollbar-width:none] self-start overflow-y-auto p-3 lg:block"
+	>
 		{@render menu()}
 	</div>
-	<div class="min-w-0 py-8">{@render children()}</div>
+	<div class="mx-auto w-full max-w-3xl min-w-0 py-8">{@render children()}</div>
 </div>
