@@ -6,6 +6,7 @@
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/brand/favicon.svg';
 	import { Logo } from '#lib';
+	import Footer from './Footer.svelte';
 	import { fadeBetweenPages, revealOnScroll } from './reveal';
 	import type { LayoutProps } from './$types';
 
@@ -154,15 +155,6 @@
 
 	<div class="flex-1">{@render children()}</div>
 
-	<footer class="py-12 text-center text-sm text-(--nu-muted)">
-		<p class="m-0">
-			Dibuat oleh Design System 9. Kode sumbernya ada di
-			<a
-				class="underline underline-offset-4 hover:text-(--nu-ink)"
-				href="https://github.com/pradityaaldi/nuix"
-			>
-				GitHub
-			</a>.
-		</p>
-	</footer>
+	<!-- the docs pages render it inside their content column -->
+	{#if !page.url.pathname.startsWith('/docs')}<Footer />{/if}
 </div>

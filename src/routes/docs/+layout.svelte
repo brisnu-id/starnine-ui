@@ -2,6 +2,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import Footer from '../Footer.svelte';
 	import { categories, docs } from './docs';
 	import type { LayoutProps } from './$types';
 
@@ -76,7 +77,9 @@
 
 {#snippet menu()}
 	<nav class="grid gap-6" aria-label="Dokumentasi">
-		<div class="grid gap-2">
+		<div
+			class="grid gap-2 lg:sticky lg:-top-3 lg:z-10 lg:-mx-3 lg:-mt-3 lg:bg-(--nu-stone) lg:px-3 lg:pt-3 lg:pb-3"
+		>
 			<a
 				class="flex min-h-10 items-center gap-2 rounded-(--nu-radius-control) border border-(--nu-line-strong) bg-(--nu-canvas) px-3 text-sm font-medium text-(--nu-ink) no-underline"
 				href={resolve('/docs/components')}
@@ -139,9 +142,12 @@
 		<div class="p-2">{@render menu()}</div>
 	</details>
 	<div
-		class="sticky top-20 mb-8 hidden max-h-[calc(100dvh-6rem)] [scrollbar-width:none] self-start overflow-y-auto rounded-(--nu-radius-card) border border-(--nu-line) bg-(--nu-stone) p-3 shadow-[0_8px_24px_rgb(10_10_10/0.08)] lg:block [&_.nu-nav_a:hover]:bg-(--nu-line)! [&_.nu-nav_a[aria-current=page]]:bg-(--nu-canvas)! [&_.nu-nav_a[aria-current=page]]:text-(--nu-ink)! [&_.nu-nav_a[aria-current=page]]:shadow-[inset_0_0_0_1px_var(--nu-line)]"
+		class="sticky top-20 mb-8 hidden h-[calc(100dvh-6rem)] [scrollbar-width:none] self-start overflow-y-auto rounded-(--nu-radius-card) border border-(--nu-line) bg-(--nu-stone) p-3 shadow-[0_8px_24px_rgb(10_10_10/0.08)] lg:block [&_.nu-nav_a:hover]:bg-(--nu-line)! [&_.nu-nav_a[aria-current=page]]:bg-(--nu-canvas)! [&_.nu-nav_a[aria-current=page]]:text-(--nu-ink)! [&_.nu-nav_a[aria-current=page]]:shadow-[inset_0_0_0_1px_var(--nu-line)]"
 	>
 		{@render menu()}
 	</div>
-	<div class="mx-auto w-full max-w-3xl min-w-0 py-8">{@render children()}</div>
+	<div class="mx-auto w-full max-w-3xl min-w-0 py-8">
+		{@render children()}
+		<Footer />
+	</div>
 </div>
