@@ -36,36 +36,6 @@
 			{ href: resolve('/brand'), label: 'Brand kit', active: path === resolve('/brand') }
 		];
 	});
-
-	interface FooterColumn {
-		title: string;
-		items: { label: string; href: string; file?: boolean; newTab?: boolean }[];
-	}
-
-	const footer: FooterColumn[] = [
-		{
-			title: 'Dokumentasi',
-			items: [
-				{ label: 'Pengantar', href: resolve('/docs') },
-				{ label: 'Komponen', href: resolve('/docs/components') },
-				{ label: 'Brand kit', href: resolve('/brand') }
-			]
-		},
-		{
-			title: 'Untuk AI agent',
-			items: [
-				{ label: 'llms.txt', href: resolve('/llms.txt'), file: true, newTab: true },
-				{ label: 'Aturan', href: resolve('/docs/rules.md'), file: true }
-			]
-		},
-		{
-			title: 'NU.ID',
-			items: [
-				{ label: 'nu.id', href: 'https://nu.id' },
-				{ label: 'doc.nu.id', href: 'https://doc.nu.id/docs/intro' }
-			]
-		}
-	];
 </script>
 
 <svelte:head>
@@ -85,7 +55,7 @@
 
 <div class="nu-root flex min-h-screen flex-col">
 	<header class="sticky top-0 z-50 bg-(--nu-canvas)/80 backdrop-blur-xl">
-		<div class="nu-container flex h-16 items-center justify-between">
+		<div class="flex h-16 items-center justify-between px-[clamp(20px,5vw,48px)]">
 			<a class="flex" href={resolve('/')}><Logo /></a>
 			<nav class="hidden gap-6 md:flex" aria-label="Utama">
 				{#each links as link (link.href)}
@@ -177,42 +147,15 @@
 
 	<div class="flex-1">{@render children()}</div>
 
-	<footer class="border-t border-(--nu-line) bg-(--nu-stone)/40">
-		<div class="nu-container py-14">
-			<div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
-				<div>
-					<a class="inline-block" href={resolve('/')}><Logo /></a>
-					<p class="nu-page-description max-w-xs">Komponen antarmuka untuk ekosistem digital.</p>
-				</div>
-				{#each footer as column (column.title)}
-					<div>
-						<h2 class="nu-label-mono">{column.title}</h2>
-						<ul class="mt-4 grid gap-3">
-							{#each column.items as item (item.href)}
-								<li>
-									<!-- eslint-disable svelte/no-navigation-without-resolve -- resolved above, or external -->
-									<a
-										class="text-sm text-(--nu-muted) hover:text-(--nu-link)"
-										href={item.href}
-										data-sveltekit-reload={item.file}
-										target={item.newTab ? '_blank' : undefined}
-										rel={item.newTab ? 'noopener' : undefined}
-									>
-										{item.label}
-									</a>
-									<!-- eslint-enable svelte/no-navigation-without-resolve -->
-								</li>
-							{/each}
-						</ul>
-					</div>
-				{/each}
-			</div>
-			<div
-				class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-(--nu-line) pt-6 font-mono text-xs text-(--nu-muted) sm:flex-row"
+	<footer class="py-12 text-center text-sm text-(--nu-muted)">
+		<p class="m-0">
+			Dibuat oleh Design System 9. Kode sumbernya ada di
+			<a
+				class="underline underline-offset-4 hover:text-(--nu-ink)"
+				href="https://github.com/pradityaaldi/nuix"
 			>
-				<p class="m-0">Design System 9</p>
-				<p class="m-0">Visi <span class="text-(--nu-link)">Satu Data NU</span></p>
-			</div>
-		</div>
+				GitHub
+			</a>.
+		</p>
 	</footer>
 </div>
