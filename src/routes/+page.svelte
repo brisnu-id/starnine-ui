@@ -1,13 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
 	import { Alert, Badge, Button, Card, Dialog, Field, Logo } from '#lib';
 	import Alerts from './docs/examples/alert.svelte';
 	import Empty from './docs/examples/empty-state.svelte';
 	import Menu from './docs/examples/nav.svelte';
 	import Tickets from './docs/examples/table.svelte';
-	import Code from './docs/Code.svelte';
-	import { categories, docs, installCommand } from './docs/docs';
+	import { categories, docs } from './docs/docs';
 
 	// Sample numbers for the chart example.
 	const months = [
@@ -20,11 +18,10 @@
 	const most = Math.max(...months.map((month) => month.total));
 
 	let open = $state(false);
-	const install = $derived(installCommand(page.url.origin, 'button'));
 
 	const steps = [
 		['Pilih', 'Buka komponennya, atur props di panel Atur, dan lihat hasilnya langsung.'],
-		['Pasang', 'Satu perintah shadcn menyalin file komponen dan gaya NU ke proyekmu.'],
+		['Pasang', 'Satu perintah shadcn menyalin file komponen dan gayanya ke proyekmu.'],
 		['Ubah', 'Kodenya milikmu. Ganti teks, tambah varian, atau timpa token warnanya.']
 	];
 
@@ -35,7 +32,7 @@
 		],
 		[
 			'Apakah butuh Tailwind?',
-			'Tidak. Gaya NU UI adalah CSS biasa. Tailwind hanya dipakai untuk menata letak contoh di situs ini.'
+			'Tidak. Gayanya adalah CSS biasa. Tailwind hanya dipakai untuk menata letak contoh di situs ini.'
 		],
 		[
 			'Bagaimana kalau warnanya ingin diubah?',
@@ -49,7 +46,7 @@
 </script>
 
 <svelte:head>
-	<title>NU UI Kit</title>
+	<title>Design System 9</title>
 </svelte:head>
 
 <main data-reveal class="nu-container">
@@ -57,17 +54,14 @@
 		data-reveal
 		class="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-5 py-16 text-center lg:py-20"
 	>
-		<a class="nu-badge nu-badge-success" href={resolve('/llms.txt')} target="_blank" rel="noopener">
-			Baru: llms.txt untuk AI agent →
-		</a>
 		<h1
-			class="nu-heading m-0 max-w-3xl text-4xl leading-[1.05] text-balance sm:text-5xl lg:text-[3.6rem]"
+			class="nu-heading m-0 text-[clamp(1.5rem,4vw,3rem)] leading-[1.05] whitespace-nowrap"
 		>
-			Satu fondasi untuk UI <span class="text-(--nu-link)">ekosistem NU</span>
+			Landasan untuk <span class="text-(--nu-link)">design system</span>
 		</h1>
 		<p class="m-0 max-w-xl text-lg leading-relaxed text-(--nu-muted)">
-			Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa
-			gradient. Salin kodenya, ubah, jadikan milikmu.
+			Komponen yang mudah dirangkai dan ramah akses. Salin kodenya, sesuaikan, dan jadikan
+			milikmu.
 		</p>
 		<div class="nu-actions mt-3 justify-center gap-3">
 			<a class="nu-btn nu-btn-primary px-6 py-3.5 text-base" href={resolve('/docs')}>Mulai pakai</a>
@@ -75,7 +69,6 @@
 				Lihat komponen
 			</a>
 		</div>
-		<div class="mt-2 w-full max-w-2xl text-left"><Code code={install} /></div>
 		<p class="nu-label-mono">
 			{docs.length} komponen · Svelte · React · Vue · HTML
 		</p>
@@ -89,10 +82,10 @@
 		<div class="nu-card nu-card-body grid justify-items-center gap-4 text-center">
 			<Logo wordmark={false} size={48} />
 			<div>
-				<p class="nu-heading m-0 text-lg">Masuk dengan NU.ID</p>
-				<p class="nu-page-description">Satu akun untuk seluruh layanan digital NU.</p>
+				<p class="nu-heading m-0 text-lg">Masuk dengan akun</p>
+				<p class="nu-page-description">Satu akun untuk seluruh layanan digital.</p>
 			</div>
-			<input class="nu-input" type="email" placeholder="nama@mail.nu.id" aria-label="Email NU.ID" />
+			<input class="nu-input" type="email" placeholder="nama@contoh.com" aria-label="Email" />
 			<Button class="w-full">Lanjutkan</Button>
 		</div>
 
@@ -190,7 +183,7 @@
 	>
 		<div class="grid gap-2">
 			<p class="nu-label-mono">Koleksi</p>
-			<h2 class="nu-heading m-0 text-3xl" id="kategori">Semua yang dibutuhkan layanan NU</h2>
+			<h2 class="nu-heading m-0 text-3xl" id="kategori">Semua yang dibutuhkan layanan digital</h2>
 		</div>
 		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
 			{#each categories as category (category.name)}
@@ -253,7 +246,7 @@
 		class="mb-20 grid justify-items-center gap-5 rounded-(--nu-radius-card) bg-(--nu-brand-900) px-6 py-16 text-center text-white"
 	>
 		<h2 class="nu-heading m-0 max-w-2xl text-3xl text-balance">
-			Mulai bangun layanan NU berikutnya
+			Mulai bangun layanan digital berikutnya
 		</h2>
 		<p class="m-0 max-w-lg text-white/75">Pasang semuanya sekaligus, atau satu per satu.</p>
 		<div class="nu-actions justify-center gap-3">
