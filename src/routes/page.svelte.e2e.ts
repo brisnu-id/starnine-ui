@@ -15,19 +15,50 @@ test('component page shows a working preview next to its code', async ({ page })
 	await page.goto('/docs/components/dialog');
 	await page.getByRole('button', { name: 'Tutup aduan' }).click();
 	await expect(page.getByRole('dialog', { name: 'Tutup aduan?' })).toBeVisible();
-	await expect(page.locator('pre').first()).toContainText('#lib/nu-ui/components/Dialog.svelte');
+	await page.getByRole('button', { name: 'Batal' }).click();
+	await page.getByRole('tab', { name: 'Kode' }).click();
+	await expect(page.getByRole('tabpanel').locator('pre').nth(1)).toContainText(
+		'#lib/nu-ui/components/Dialog.svelte'
+	);
+});
+
+test('the controls change the preview and its code', async ({ page }) => {
+	await page.goto('/docs/components/button');
+	await page.getByLabel('Varian').selectOption('outline');
+	await page.getByLabel('Teks').fill('Kirim');
+	const panel = page.getByRole('tabpanel');
+	await expect(panel.getByRole('button', { name: 'Kirim' })).toHaveClass(/nu-btn-outline/);
+	await expect(panel.locator('pre').first()).toContainText(
+		'<Button variant="outline">Kirim</Button>'
+	);
+	await page.getByRole('button', { name: 'Kembalikan' }).click();
+	await expect(panel.getByRole('button', { name: 'Simpan', exact: true })).toBeVisible();
 });
 
 test('picking a framework switches the code and the install command', async ({ page }) => {
 	await page.goto('/docs/components/button');
-	const code = page.locator('pre');
-	await expect(code.first()).toContainText('Button.svelte');
+	await page.getByRole('tab', { name: 'Kode' }).press('ArrowRight');
+	await expect(page.getByRole('tab', { name: 'Kode' })).toHaveAttribute('aria-selected', 'true');
+	const code = page.getByRole('tabpanel').locator('pre');
+	await expect(code.nth(1)).toContainText('Button.svelte');
 	await page.getByRole('button', { name: 'React', exact: true }).click();
-	await expect(code.first()).toContainText('className="nu-btn nu-btn-primary"');
-	await expect(code.nth(1)).toContainText('/r/styles.json');
-	await expect(page.getByRole('heading', { name: 'Props' })).toBeHidden();
-	await page.getByRole('link', { name: 'Card', exact: true }).click();
-	await expect(code.first()).toContainText('className="nu-card"');
+	await expect(code.nth(1)).toContainText('className="nu-btn nu-btn-primary"');
+	await expect(code.first()).toContainText('npx shadcn@latest add');
+	await expect(code.first()).toContainText('/r/styles.json');
+	await page.getByRole('button', { name: 'bunx --bun', exact: true }).click();
+	await expect(code.first()).toContainText('bunx --bun shadcn@latest add');
+	await page.getByRole('link', { name: 'Card', exact: true }).first().click();
+	await expect(page.getByRole('tabpanel').locator('pre').nth(1)).toContainText(
+		'className="nu-card"'
+	);
+});
+
+test('the sidebar filter narrows the list', async ({ page }) => {
+	await page.goto('/docs/components');
+	const sidebar = page.getByRole('navigation', { name: 'Dokumentasi' }).last();
+	await sidebar.getByRole('searchbox').fill('dia');
+	await expect(sidebar.getByRole('link', { name: 'Dialog' })).toBeVisible();
+	await expect(sidebar.getByRole('link', { name: 'Button' })).toBeHidden();
 });
 
 test('every link in llms.txt answers, and unknown components do not', async ({ request }) => {

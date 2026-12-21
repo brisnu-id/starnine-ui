@@ -4,6 +4,7 @@ import { items } from '../r/registry';
 import { examplesFor } from './examples.server';
 import { highlight } from './highlight.server';
 import { componentDocs, docs, llms, markdown } from './docs';
+import { playgrounds } from './playground';
 
 const origin = 'https://ui.example';
 
@@ -67,5 +68,30 @@ describe('docs', () => {
 		for (const doc of docs) expect(text).toContain(`${origin}/docs/components/${doc.name}.md)`);
 		for (const name of Object.keys(items)) expect(text).toContain(`${origin}/r/${name}.json)`);
 		expect(text).not.toMatch(/\]\((?!https:\/\/ui\.example\/)/);
+	});
+});
+
+describe('playground', () => {
+	it('belongs to a component page and starts from its own values', () => {
+		for (const [name, { controls, values }] of Object.entries(playgrounds)) {
+			expect(componentDocs.map((doc) => doc.name)).toContain(name);
+			for (const { prop } of controls) expect(values, name).toHaveProperty(prop);
+		}
+	});
+
+	it('writes only the props that differ from the component defaults', () => {
+		const { code, values } = playgrounds.button;
+		expect(code(values)).toContain("import Button from '#lib/nu-ui/components/Button.svelte';");
+		expect(code(values)).toContain('<Button>Simpan</Button>');
+		expect(code({ ...values, variant: 'outline', loading: true })).toContain(
+			'<Button variant="outline" loading>Simpan</Button>'
+		);
+		const logo = playgrounds.logo;
+		expect(logo.code({ ...logo.values, wordmark: false })).toContain(
+			'<Logo wordmark={false} size={40} />'
+		);
+		expect(playgrounds.card.code({ title: 'Kata "kunci"', text: 'Isi' })).toContain(
+			'title="Kata &quot;kunci&quot;"'
+		);
 	});
 });

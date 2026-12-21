@@ -1,8 +1,12 @@
 import { error } from '@sveltejs/kit';
+import { items } from '../../../r/registry';
 import { docs, installCommand, markdown } from '../../docs';
 import { examplesFor } from '../../examples.server';
 import { highlight } from '../../highlight.server';
 import type { PageServerLoad } from './$types';
+
+/** The same command for each package manager, in the order of the picker. */
+const runners = ['npx', 'pnpm dlx', 'bunx --bun', 'yarn dlx'];
 
 export const load: PageServerLoad = async ({ params, url }) => {
 	const index = docs.findIndex((doc) => doc.name === params.name);
@@ -15,10 +19,14 @@ export const load: PageServerLoad = async ({ params, url }) => {
 		next: docs[index + 1],
 		markdown: markdown(doc, examples, url.origin),
 		props: doc.props ? highlight(doc.props, 'tsx') : undefined,
+		dependencies: [...new Set(doc.install.flatMap((name) => items[name].dependencies ?? []))],
+		runners,
 		examples: examples.map(({ framework, language, code, install }) => ({
 			framework,
 			example: highlight(code, language),
-			install: highlight(installCommand(url.origin, ...install), 'bash')
+			install: runners.map((runner) =>
+				highlight(installCommand(url.origin, ...install).replace(/^npx/, runner), 'bash')
+			)
 		}))
 	};
 };

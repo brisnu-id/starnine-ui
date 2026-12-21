@@ -49,7 +49,7 @@ export interface Example {
 }
 
 // Where `#lib/...` ends up after installing from the registry.
-const installed = `${FOLDER.replace('~/src/lib', '#lib')}/`;
+export const installed = `${FOLDER.replace('~/src/lib', '#lib')}/`;
 
 // What the React, Vue and HTML versions need when the styles alone are not enough.
 const classInstalls: Record<string, string[]> = {
@@ -94,7 +94,24 @@ export const patternDocs = [
 	doc('nav', 'Sidebar Nav', 'Menu samping dengan penanda halaman aktif.')
 ];
 
-export const docs = [...componentDocs, ...patternDocs];
+const groups: [string, string[]][] = [
+	['Aksi', ['button', 'dialog']],
+	['Isian', ['field', 'choice']],
+	['Status', ['alert', 'badge', 'empty-state']],
+	['Tata letak', ['card', 'page-header', 'table', 'nav']],
+	['Brand', ['logo', 'illustration']]
+];
+const all = [...componentDocs, ...patternDocs];
+
+/** The sidebar and the gallery, in reading order. */
+export const categories = groups.map(([name, names]) => ({
+	name,
+	docs: names.map((item) => all.find((doc) => doc.name === item)!)
+}));
+
+/** Every page, in sidebar order, so previous and next follow the sidebar. */
+export const docs = categories.flatMap((category) => category.docs);
+if (docs.length !== all.length) throw new Error('docs: a page has no category');
 
 export const installCommand = (origin: string, ...names: string[]) =>
 	`npx shadcn@latest add ${names.map((name) => `${origin}/r/${name}.json`).join(' ')}`;

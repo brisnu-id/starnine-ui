@@ -1,12 +1,13 @@
 <script lang="ts">
+	import type { Component } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { PageHeader } from '#lib';
-	import { componentDocs, patternDocs } from '../docs';
+	import { categories, docs } from '../docs';
 
-	const groups = [
-		['Komponen Svelte', componentDocs],
-		['Pola class CSS', patternDocs]
-	] as const;
+	const previews = import.meta.glob<Component>('../examples/*.svelte', {
+		import: 'default',
+		eager: true
+	});
 </script>
 
 <svelte:head>
@@ -17,22 +18,35 @@
 	<PageHeader
 		eyebrow="Dokumentasi"
 		title="Komponen"
-		description="Semua yang ada di NU UI. Tiap halaman berisi contoh, kode, dan perintah pasang."
+		description="{docs.length} komponen dan pola NU UI. Buka satu untuk mengatur props-nya, lalu salin kodenya."
 	/>
 
-	{#each groups as [label, list] (label)}
+	{#each categories as category (category.name)}
 		<section data-reveal class="grid gap-4">
-			<h2 class="nu-heading text-xl">{label}</h2>
-			<ul data-reveal class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-				{#each list as doc (doc.name)}
-					<li class="grid">
-						<a
-							class="nu-card p-4 hover:border-(--nu-brand-500)"
-							href={resolve('/docs/components/[name]', { name: doc.name })}
+			<h2 class="nu-heading text-xl">{category.name}</h2>
+			<ul data-reveal class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+				{#each category.docs as doc (doc.name)}
+					{@const Preview = previews[`../examples/${doc.name}.svelte`]}
+					<li class="nu-card group relative grid overflow-hidden hover:border-(--nu-brand-500)">
+						<!-- a picture of the component: not focusable, not read out, clicks go to the link -->
+						<div
+							class="pointer-events-none grid h-44 place-items-center overflow-hidden border-b border-(--nu-line) bg-(--nu-stone)/50"
+							inert
+							aria-hidden="true"
 						>
-							<span class="nu-heading block">{doc.title}</span>
+							<div class="w-[150%] origin-center scale-[0.6] p-4">
+								<Preview />
+							</div>
+						</div>
+						<div class="p-4">
+							<a
+								class="nu-heading block after:absolute after:inset-0"
+								href={resolve('/docs/components/[name]', { name: doc.name })}
+							>
+								{doc.title}
+							</a>
 							<span class="mt-1 block text-sm text-(--nu-muted)">{doc.description}</span>
-						</a>
+						</div>
 					</li>
 				{/each}
 			</ul>

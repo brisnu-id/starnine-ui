@@ -1,10 +1,13 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { Alert, Badge, Button, Card, Dialog, Field, Logo } from '#lib';
 	import Alerts from './docs/examples/alert.svelte';
 	import Empty from './docs/examples/empty-state.svelte';
 	import Menu from './docs/examples/nav.svelte';
 	import Tickets from './docs/examples/table.svelte';
+	import Code from './docs/Code.svelte';
+	import { categories, docs, installCommand } from './docs/docs';
 
 	// Sample numbers for the chart example.
 	const months = [
@@ -17,6 +20,32 @@
 	const most = Math.max(...months.map((month) => month.total));
 
 	let open = $state(false);
+	const install = $derived(installCommand(page.url.origin, 'button'));
+
+	const steps = [
+		['Pilih', 'Buka komponennya, atur props di panel Atur, dan lihat hasilnya langsung.'],
+		['Pasang', 'Satu perintah shadcn menyalin file komponen dan gaya NU ke proyekmu.'],
+		['Ubah', 'Kodenya milikmu. Ganti teks, tambah varian, atau timpa token warnanya.']
+	];
+
+	const questions = [
+		[
+			'Apakah harus pakai Svelte?',
+			'Tidak. Komponen Svelte 5 adalah versi terlengkap, tapi setiap komponen punya contoh React, Vue, dan HTML yang memakai class CSS yang sama.'
+		],
+		[
+			'Apakah butuh Tailwind?',
+			'Tidak. Gaya NU UI adalah CSS biasa. Tailwind hanya dipakai untuk menata letak contoh di situs ini.'
+		],
+		[
+			'Bagaimana kalau warnanya ingin diubah?',
+			'Timpa token seperti --nu-primary di stylesheet aplikasimu. Ungu dan gradient tetap tidak dipakai, sesuai aturan brand.'
+		],
+		[
+			'Bisa dipakai oleh AI agent?',
+			'Bisa. llms.txt mendaftar semua halaman dalam Markdown, dan NU-UI-RULES.md ikut terpasang bersama komponen.'
+		]
+	];
 </script>
 
 <svelte:head>
@@ -43,6 +72,10 @@
 				Lihat komponen
 			</a>
 		</div>
+		<div class="mt-2 w-full max-w-2xl text-left"><Code code={install} /></div>
+		<p class="nu-label-mono">
+			{docs.length} komponen · Svelte · React · Vue · HTML
+		</p>
 	</section>
 
 	<section
@@ -144,6 +177,90 @@
 
 		<div>
 			<Alert tone="info" title="Butuh bantuan?">Tim support membalas di hari kerja.</Alert>
+		</div>
+	</section>
+
+	<section
+		data-reveal
+		class="grid gap-8 border-t border-(--nu-line) py-20"
+		aria-labelledby="kategori"
+	>
+		<div class="grid gap-2">
+			<p class="nu-label-mono">Koleksi</p>
+			<h2 class="nu-heading m-0 text-3xl" id="kategori">Semua yang dibutuhkan layanan NU</h2>
+		</div>
+		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+			{#each categories as category (category.name)}
+				<li class="nu-card nu-card-body grid content-start gap-3">
+					<p class="nu-heading m-0 text-lg">{category.name}</p>
+					<ul class="grid gap-1.5 text-sm">
+						{#each category.docs as doc (doc.name)}
+							<li>
+								<a class="nu-link" href={resolve('/docs/components/[name]', { name: doc.name })}>
+									{doc.title}
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</li>
+			{/each}
+		</ul>
+	</section>
+
+	<section data-reveal class="grid gap-8 border-t border-(--nu-line) py-20" aria-labelledby="cara">
+		<div class="grid gap-2">
+			<p class="nu-label-mono">Cara kerja</p>
+			<h2 class="nu-heading m-0 text-3xl" id="cara">Atur, pasang, jadikan milikmu</h2>
+		</div>
+		<ol class="grid gap-4 md:grid-cols-3">
+			{#each steps as [title, text], index (title)}
+				<li class="nu-card nu-card-body grid content-start gap-2">
+					<span class="font-mono text-sm text-(--nu-link)">0{index + 1}</span>
+					<p class="nu-heading m-0 text-lg">{title}</p>
+					<p class="nu-page-description m-0">{text}</p>
+				</li>
+			{/each}
+		</ol>
+	</section>
+
+	<section
+		data-reveal
+		class="grid gap-8 border-t border-(--nu-line) py-20 lg:grid-cols-[1fr_2fr]"
+		aria-labelledby="tanya"
+	>
+		<div class="grid content-start gap-2">
+			<p class="nu-label-mono">Tanya jawab</p>
+			<h2 class="nu-heading m-0 text-3xl" id="tanya">Yang sering ditanyakan</h2>
+		</div>
+		<div class="divide-y divide-(--nu-line) border-y border-(--nu-line)">
+			{#each questions as [question, answer] (question)}
+				<details class="group py-4">
+					<summary class="nu-heading flex cursor-pointer list-none justify-between gap-4">
+						{question}
+						<span class="text-(--nu-muted) group-open:rotate-45" aria-hidden="true">+</span>
+					</summary>
+					<p class="nu-page-description mt-3">{answer}</p>
+				</details>
+			{/each}
+		</div>
+	</section>
+
+	<section
+		data-reveal
+		class="mb-20 grid justify-items-center gap-5 rounded-(--nu-radius-card) bg-(--nu-brand-900) px-6 py-16 text-center text-white"
+	>
+		<h2 class="nu-heading m-0 max-w-2xl text-3xl text-balance">
+			Mulai bangun layanan NU berikutnya
+		</h2>
+		<p class="m-0 max-w-lg text-white/75">Pasang semuanya sekaligus, atau satu per satu.</p>
+		<div class="nu-actions justify-center gap-3">
+			<a class="nu-btn nu-btn-primary px-6 py-3.5 text-base" href={resolve('/docs')}>Mulai pakai</a>
+			<a
+				class="nu-btn nu-btn-outline border-white/30 bg-transparent px-6 py-3.5 text-base text-white"
+				href={resolve('/docs/components')}
+			>
+				Lihat komponen
+			</a>
 		</div>
 	</section>
 </main>
