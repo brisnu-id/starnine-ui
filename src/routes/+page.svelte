@@ -29,15 +29,15 @@
 		class="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-3 py-14 text-center lg:py-20"
 	>
 		<h1 class="nu-heading m-0 text-[clamp(1.5rem,4vw,3rem)] leading-[1.05] whitespace-nowrap">
-			Landasan Untuk <span class="text-(--nu-link)">Design System</span>
+			Landasan Untuk Design System
 		</h1>
 		<p class="m-0 max-w-xl text-lg leading-relaxed text-(--nu-muted)">
 			Komponen yang mudah dirangkai dan ramah akses. Salin kodenya, sesuaikan, dan jadikan milikmu.
 		</p>
 		<div class="nu-actions mt-2 justify-center gap-2">
-			<a class="nu-btn nu-btn-primary px-5 py-2.5 text-base" href={resolve('/docs')}>Mulai pakai</a>
+			<a class="nu-btn nu-btn-primary px-5 py-2.5 text-base" href={resolve('/docs')}>Install</a>
 			<a class="nu-btn nu-btn-outline px-5 py-2.5 text-base" href={resolve('/docs/components')}>
-				Lihat komponen
+				Lihat Komponen
 			</a>
 		</div>
 		<ul class="nu-label-mono m-0 mt-2 flex list-none items-center gap-4 p-0">

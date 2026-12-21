@@ -14,6 +14,7 @@
 	const description =
 		'Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa gradient. Salin kodenya, ubah, jadikan milikmu.';
 
+	let scrollY = $state(0);
 	let menuOpen = $state(false);
 	let closeInstantly = $state(false);
 	afterNavigate(({ from, to }) => {
@@ -53,8 +54,14 @@
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
+<svelte:window bind:scrollY />
+
 <div class="nu-root flex min-h-screen flex-col">
-	<header class="sticky top-0 z-50 bg-(--nu-canvas)/80 backdrop-blur-xl">
+	<header
+		class="sticky top-0 z-50 transition-[background-color,backdrop-filter] duration-200 {scrollY > 0
+			? 'bg-(--nu-canvas)/80 backdrop-blur-xl'
+			: 'bg-transparent'}"
+	>
 		<div class="flex h-16 items-center justify-between px-[clamp(20px,5vw,48px)]">
 			<a class="flex" href={resolve('/')}><Logo /></a>
 			<nav class="hidden gap-6 md:flex" aria-label="Utama">
