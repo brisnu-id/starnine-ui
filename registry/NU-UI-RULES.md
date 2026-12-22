@@ -69,4 +69,6 @@ Bisa dipakai di React, Svelte, atau HTML biasa:
   Kalau perlu lolos AA, timpa di stylesheet aplikasimu yang dimuat setelah `tokens.css`:
   `:root { --nu-primary: var(--nu-brand-800); --nu-primary-hover: var(--nu-brand-900); }`
 - Jangan mengedit file di `nu-ui/`. File yang sudah diubah ditanyakan lagi setiap kali memasang komponen.
+- Efek di `effects/` boleh memakai gradient dan cahaya. Pakai untuk halaman muka dan pemasaran, bukan
+  untuk layar kerja aplikasi; warna bawaannya sudah hijau NU.
 - Komponen Svelte butuh Svelte 5.29 atau lebih baru. Untuk React belum ada komponen: pakai class di atas.

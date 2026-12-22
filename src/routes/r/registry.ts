@@ -1,9 +1,12 @@
+import { effects } from './effects';
+
 // shadcn "universal" registry items, built from the files in src/lib so there is no second copy.
 // Every file has an explicit target, so `shadcn add <url>` works without components.json.
 const sources = import.meta.glob<string>(
 	[
 		'/src/lib/components/*.svelte',
 		'/src/lib/components/illustrations.js',
+		'/src/lib/effects/*.svelte',
 		'/src/lib/styles/*.css',
 		'/src/lib/assets/brand/*.svg',
 		'/registry/NU-UI-RULES.md'
@@ -78,6 +81,21 @@ const extras: Record<string, { files: RegistryFile[]; dependencies: string[] }> 
 	}
 };
 
+/** npm packages a file imports; subpaths (gsap/ScrollTrigger) count as their package. */
+const packages = (content: string) => [
+	...new Set(
+		[...content.matchAll(/from '(@[^/']+\/[^/']+|[^@./'][^/']*)/g)]
+			.map((match) => match[1])
+			.filter((name) => name !== 'svelte')
+	)
+];
+
+/** The effects whose file is in place: slug, Svelte file name, category, description. */
+export const ported = Object.entries(effects)
+	.filter(([, [svelte]]) => sources[`/src/lib/effects/${svelte}.svelte`])
+	.map(([name, [svelte, category, description]]) => ({ name, svelte, category, description }));
+const effectFile = (svelte: string) => lib(`effects/${svelte}.svelte`);
+
 const docs =
 	'Baca NU-UI-RULES.md. Import styles/tokens.css lalu styles/components.css sekali di layout.';
 
@@ -118,6 +136,19 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			[component(svelte), ...(extras[name]?.files ?? []), ...styles],
 			extras[name]?.dependencies
 		)
+	),
+	...ported.map(({ name, svelte, description }) => {
+		const own = effectFile(svelte);
+		const dependencies = packages(own.content);
+		return item(name, svelte, description, [own, ...styles], dependencies.length ? dependencies : undefined);
+	}),
+	// kept out of `all`: together they pull in three, gsap, ogl, motion and matter-js
+	item(
+		'effects',
+		'Semua efek',
+		'Seluruh efek dan animasi Svelte. Butuh three, gsap, ogl, motion, matter-js, dan vgpu.',
+		[...ported.map(({ svelte }) => effectFile(svelte)), ...styles],
+		[...new Set(ported.flatMap(({ svelte }) => packages(effectFile(svelte).content)))]
 	),
 	item(
 		'all',

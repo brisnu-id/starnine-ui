@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
+	import { browser } from '$app/env';
 	import { resolve } from '$app/paths';
 	import { PageHeader } from '#lib';
 	import Code from '../../Code.svelte';
@@ -22,6 +23,8 @@
 		import: 'default',
 		eager: true
 	});
+	// lazy: effects pull in three, gsap and friends, and only run in the browser
+	const effects = import.meta.glob<Component>('../../effects/*.svelte', { import: 'default' });
 
 	// one set of values per component, so they survive moving between pages
 	const settings = $state(
@@ -136,17 +139,29 @@
 				aria-labelledby="tab-preview"
 				hidden={tab !== 'preview'}
 			>
-				<div class="nu-card relative grid min-h-80 place-items-center overflow-x-clip px-6 py-14">
+				<div
+					class={[
+						'nu-card relative grid min-h-80 place-items-center',
+						doc.effect ? 'overflow-hidden' : 'overflow-x-clip px-6 py-14'
+					]}
+				>
 					<button
 						type="button"
-						class="nu-btn nu-btn-ghost absolute top-2 right-2 min-h-9 px-3 py-1.5"
+						class="nu-btn nu-btn-ghost absolute top-2 right-2 z-10 min-h-9 px-3 py-1.5"
 						onclick={() => replay++}
 					>
 						Ulangi
 					</button>
 					{#key replay}
 						<div class="switch-in flex w-full justify-center">
-							{#if playground}
+							{#if doc.effect}
+								<!-- not on the server: the import would load the effect's libraries there -->
+								{#if browser}
+									{#await effects[`../../effects/${doc.name}.svelte`]() then Effect}
+										<Effect />
+									{/await}
+								{/if}
+							{:else if playground}
 								<Playground name={doc.name} values={settings[doc.name]} />
 							{:else}
 								<Preview />
@@ -215,11 +230,13 @@
 					<p class="nu-page-description">{tailwindNote}</p>
 				</section>
 
-				<section class="flex flex-col gap-3" id="class">
-					<h2 class="nu-heading text-xl">Class CSS</h2>
-					<p class="nu-page-description">Untuk React, Vue, dan HTML biasa.</p>
-					<p class="m-0 font-mono text-sm leading-relaxed">{doc.classes}</p>
-				</section>
+				{#if doc.classes}
+					<section class="flex flex-col gap-3" id="class">
+						<h2 class="nu-heading text-xl">Class CSS</h2>
+						<p class="nu-page-description">Untuk React, Vue, dan HTML biasa.</p>
+						<p class="m-0 font-mono text-sm leading-relaxed">{doc.classes}</p>
+					</section>
+				{/if}
 			</div>
 		</div>
 

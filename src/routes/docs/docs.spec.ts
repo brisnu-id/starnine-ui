@@ -3,20 +3,30 @@ import { describe, expect, it } from 'vitest';
 import { items } from '../r/registry';
 import { examplesFor } from './examples.server';
 import { highlight } from './highlight.server';
-import { componentDocs, docs, llms, markdown } from './docs';
+import { componentDocs, docs, effectDocs, llms, markdown } from './docs';
+import { effects } from '../r/effects';
 import { playgrounds } from './playground';
 
 const origin = 'https://ui.example';
+// effects are Svelte only: no classes, no React, Vue or HTML versions
+const kit = docs.filter((doc) => !doc.effect);
 
 describe('docs', () => {
 	it('documents every registry component, with installable code', () => {
 		expect(componentDocs.map((doc) => doc.title)).toContain('Button');
+		for (const doc of kit) expect(doc.classes, doc.name).toContain('nu-');
 		for (const doc of docs) {
-			expect(doc.classes, doc.name).toContain('nu-');
 			// consumers have no `#lib` barrel, only the installed folder
 			expect(doc.code, doc.name).not.toMatch(/from '#lib(?!\/nu-ui\/)/);
 		}
-		for (const doc of componentDocs) expect(doc.props, doc.name).toContain('interface Props');
+		for (const doc of [...componentDocs, ...effectDocs])
+			expect(doc.props, doc.name).toContain('interface Props');
+	});
+
+	it('documents every effect with an example that uses it', () => {
+		expect(effectDocs.map((doc) => doc.name).sort()).toEqual(Object.keys(effects).sort());
+		for (const doc of effectDocs)
+			expect(doc.code, doc.name).toContain(`#lib/nu-ui/effects/${effects[doc.name][0]}.svelte'`);
 	});
 
 	it('installs every file its example imports', () => {
@@ -39,7 +49,7 @@ describe('docs', () => {
 	});
 
 	it('has every example for React, Vue and HTML, without Svelte leftovers', async () => {
-		for (const doc of docs) {
+		for (const doc of kit) {
 			const [, react, vue, html] = await examplesFor(doc);
 			const { diagnostics } = ts.transpileModule(react.code, {
 				fileName: 'example.tsx',

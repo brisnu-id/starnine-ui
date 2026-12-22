@@ -1,8 +1,13 @@
 // The docs pages, the .md pages and llms.txt are all built from this list.
 import type { Language } from './highlight.server';
-import { FOLDER, components, items } from '../r/registry';
+import { FOLDER, components, items, ported } from '../r/registry';
 
 const examples = import.meta.glob<string>('./examples/*.svelte', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+});
+const effectExamples = import.meta.glob<string>('./effects/*.svelte', {
 	query: '?raw',
 	import: 'default',
 	eager: true
@@ -22,6 +27,8 @@ export interface Doc {
 	classes: string;
 	/** TypeScript interfaces taken from the component source, empty for CSS-only patterns. */
 	props: string;
+	/** A ported effect: Svelte only, no classes, previewed on the client. */
+	effect?: boolean;
 }
 
 const classes: Record<string, string> = {
@@ -94,6 +101,21 @@ export const componentDocs = Object.entries(components).map(([name, [title, desc
 	doc(name, title, description)
 );
 
+/** Effects whose component and example are both in place. */
+export const effectDocs: Doc[] = ported
+	.filter(({ name }) => effectExamples[`./effects/${name}.svelte`])
+	.map(({ name, svelte, description }) => ({
+		name,
+		title: svelte.replace(/(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, ' '),
+		description,
+		install: [name],
+		installClasses: [],
+		code: effectExamples[`./effects/${name}.svelte`].trim().replaceAll('#lib/', installed),
+		classes: '',
+		props: interfaces(items[name].files[0].content),
+		effect: true
+	}));
+
 /** CSS classes without a Svelte component. */
 export const patternDocs = [
 	doc('choice', 'Checkbox & Radio', 'Pilihan ganda dan tunggal dari input bawaan.'),
@@ -111,14 +133,20 @@ const groups: [string, string[]][] = [
 	['Isian', ['form', 'field', 'combobox', 'input-group', 'choice', 'switch', 'file', 'range']],
 	['Status', ['alert', 'badge', 'empty-state']],
 	['Tata letak', ['card', 'page-header', 'table', 'nav']],
-	['Brand', ['logo', 'illustration']]
+	['Brand', ['logo', 'illustration']],
+	...['Teks bergerak', 'Animasi', 'Latar', 'Interaktif', 'Mikro'].map(
+		(category): [string, string[]] => [
+			category,
+			ported.filter((effect) => effect.category === category).map(({ name }) => name)
+		]
+	)
 ];
-const all = [...componentDocs, ...patternDocs];
+const all = [...componentDocs, ...patternDocs, ...effectDocs];
 
 /** The sidebar and the gallery, in reading order. */
 export const categories = groups.map(([name, names]) => ({
 	name,
-	docs: names.map((item) => all.find((doc) => doc.name === item)!)
+	docs: names.map((item) => all.find((doc) => doc.name === item)!).filter(Boolean)
 }));
 
 /** Every page, in sidebar order, so previous and next follow the sidebar. */
@@ -145,8 +173,7 @@ export function markdown(doc: Doc, examples: Example[], origin: string) {
 			fence(language, code)
 		]),
 		...(doc.props ? ['## Props (Svelte)', fence('ts', doc.props)] : []),
-		'## Class untuk React, Vue, dan HTML',
-		`\`${doc.classes}\``,
+		...(doc.classes ? ['## Class untuk React, Vue, dan HTML', `\`${doc.classes}\``] : []),
 		''
 	].join('\n\n');
 }
@@ -176,6 +203,10 @@ export function llms(origin: string) {
 		'## Pola class CSS',
 		'',
 		...patternDocs.map(page),
+		'',
+		'## Efek dan animasi (Svelte)',
+		'',
+		...effectDocs.map(page),
 		'',
 		'## Registry',
 		'',

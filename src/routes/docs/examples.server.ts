@@ -45,6 +45,14 @@ const toJsx = (html: string) =>
 		.replace(/(\s)checked(?=[\s/>])/g, '$1defaultChecked');
 
 async function build(doc: Doc): Promise<Example[]> {
+	const svelte: Example = {
+		framework: 'Svelte',
+		language: 'svelte',
+		code: doc.code,
+		install: doc.install
+	};
+	// effects run on the client only, so there is no static markup to derive the others from
+	if (doc.effect) return [svelte];
 	const own = (extension: string) => written[`/registry/examples/${doc.name}.${extension}`]?.trim();
 	const html =
 		own('html') ?? (await pretty(toHtml(components[`./examples/${doc.name}.svelte`]), 'html'));
@@ -53,7 +61,7 @@ async function build(doc: Doc): Promise<Example[]> {
 	const vue = own('vue') ?? `<template>\n${html.replace(/^(?=.)/gm, '\t')}\n</template>`;
 
 	return [
-		{ framework: 'Svelte', language: 'svelte', code: doc.code, install: doc.install },
+		svelte,
 		{ framework: 'React', language: 'tsx', code: react, install: doc.installClasses },
 		{ framework: 'Vue', language: 'vue', code: vue, install: doc.installClasses },
 		{ framework: 'HTML', language: 'html', code: html, install: doc.installClasses }

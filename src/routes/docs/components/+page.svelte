@@ -29,6 +29,8 @@
 					{@const Preview = previews[`../examples/${doc.name}.svelte`]}
 					<li class="nu-card group relative grid overflow-hidden hover:border-(--nu-brand-500)">
 						<!-- a picture of the component: not focusable, not read out, clicks go to the link -->
+						<!-- effects have no picture: hundreds of live canvases would stall the page -->
+						{#if Preview}
 						<div
 							class="pointer-events-none grid h-44 place-items-center overflow-hidden border-b border-(--nu-line) bg-(--nu-stone)/50"
 							inert
@@ -38,6 +40,7 @@
 								<Preview />
 							</div>
 						</div>
+						{/if}
 						<div class="p-4">
 							<a
 								class="nu-heading block after:absolute after:inset-0"

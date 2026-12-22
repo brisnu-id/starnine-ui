@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import index from '../../lib/index.ts?raw';
-import { items } from './registry';
+import pkg from '../../../package.json';
+import { effects } from './effects';
+import { items, ported } from './registry';
 
 const exported = [...index.matchAll(/default as (\w+)/g)].map((match) => match[1]);
 
@@ -26,5 +28,13 @@ describe('registry', () => {
 		);
 		expect(items.illustration.dependencies).toEqual(['@lucasmarkes/hairline']);
 		expect(items.all.dependencies).toContain('@lucasmarkes/hairline');
+	});
+
+	it('ships every ported effect with the packages it imports', () => {
+		expect(ported.map(({ name }) => name).sort()).toEqual(Object.keys(effects).sort());
+		for (const { name } of ported)
+			for (const dependency of items[name].dependencies ?? [])
+				expect(Object.keys(pkg.dependencies), name).toContain(dependency);
+		expect(items.all.dependencies).not.toContain('three');
 	});
 });

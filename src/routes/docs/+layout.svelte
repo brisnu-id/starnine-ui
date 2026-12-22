@@ -43,7 +43,14 @@
 			'M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1M9 6v12',
 		Status: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8v4M12 16h.01',
 		'Tata letak': `${frame}M3 9h18M9 21V9`,
-		Brand: `${frame}M9 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21`
+		Brand: `${frame}M9 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21`,
+		'Teks bergerak': 'M4 7V4h16v3M9 20h6M12 4v16',
+		Animasi:
+			'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z',
+		Latar: 'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+		Interaktif:
+			'M22 14a8 8 0 0 1-8 8M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15',
+		Mikro: 'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z'
 	};
 	const external = 'M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3';
 	const search = 'M21 21l-4.34-4.34M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z';
@@ -67,7 +74,7 @@
 {#snippet tab(name: string, label: string, d: string)}
 	<button
 		type="button"
-		class="grid min-h-9 cursor-pointer place-items-center relative z-10 rounded-sm text-(--nu-muted) transition-colors duration-200 hover:text-(--nu-ink) aria-pressed:text-(--nu-ink)"
+		class="grid h-9 cursor-pointer place-items-center relative z-10 rounded-sm text-(--nu-muted) transition-colors duration-200 hover:text-(--nu-ink) aria-pressed:text-(--nu-ink)"
 		aria-label={label}
 		title={label}
 		aria-pressed={only === name}
@@ -95,10 +102,12 @@
 				role="group"
 				aria-label="Saring kategori"
 			>
-				<!-- slides under the active tab; 6 equal cells, 4px gap -->
+				<!-- slides under the active tab; 6 equal cells a row, 4px gap, rows as tall as the h-9 tabs -->
 				<span
-					class="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-1.75rem)/6)] rounded-sm bg-(--nu-stone) shadow-[inset_0_0_0_1px_var(--nu-line)] transition-transform duration-300 ease-out motion-reduce:transition-none"
-					style:transform="translateX(calc({activeTab} * (100% + 0.25rem)))"
+					class="pointer-events-none absolute top-1 left-1 h-9 w-[calc((100%-1.75rem)/6)] rounded-sm bg-(--nu-stone) shadow-[inset_0_0_0_1px_var(--nu-line)] transition-transform duration-300 ease-out motion-reduce:transition-none"
+					style:transform="translate(calc({activeTab % 6} * (100% + 0.25rem)), calc({Math.floor(
+						activeTab / 6
+					)} * (100% + 0.25rem)))"
 					aria-hidden="true"
 				></span>
 				{@render tab('', 'Semua kategori', grid)}
