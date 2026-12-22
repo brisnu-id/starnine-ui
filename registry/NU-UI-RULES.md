@@ -4,7 +4,7 @@ File ini ikut terpasang bersama NU UI. Berlaku untuk developer dan AI agent: bac
 
 ## Pasang
 
-Import sekali di layout utama, urutannya penting:
+Di React dan Svelte, import sekali di layout utama, urutannya penting:
 
 ```js
 import './lib/nu-ui/styles/tokens.css';
@@ -51,7 +51,7 @@ Bisa dipakai di React, Svelte, atau HTML biasa:
 | Tombol        | `nu-btn` + `nu-btn-primary` / `-accent` / `-outline` / `-ghost` / `-danger`              |
 | Isian         | `nu-field`, `nu-label`, `nu-input`, `nu-hint`, `nu-error`                                |
 | Pilihan       | `nu-choice`, `nu-choice-card`                                                            |
-| Select + cari | Svelte `Combobox`; tanpa Svelte `nu-input` + `<datalist>`                                |
+| Select + cari | `Combobox` (Svelte, React, SwiftUI, Compose); HTML: `nu-input` + `<datalist>`            |
 | Saklar        | `nu-choice` > `input.nu-switch` (`type="checkbox" role="switch"`)                        |
 | Input + teks  | `nu-input-group` > `nu-input-addon` / `nu-input` / `nu-btn`                              |
 | Berkas        | `nu-input nu-file` pada `input type="file"`                                              |
@@ -71,4 +71,6 @@ Bisa dipakai di React, Svelte, atau HTML biasa:
 - Jangan mengedit file di `nu-ui/`. File yang sudah diubah ditanyakan lagi setiap kali memasang komponen.
 - Efek di `effects/` boleh memakai gradient dan cahaya. Pakai untuk halaman muka dan pemasaran, bukan
   untuk layar kerja aplikasi; warna bawaannya sudah hijau NU.
-- Komponen Svelte butuh Svelte 5.29 atau lebih baru. Untuk React belum ada komponen: pakai class di atas.
+- Komponen Svelte butuh Svelte 5.29 atau lebih baru. Komponen React ada di `components/*.tsx`.
+- SwiftUI dan Compose tidak memakai class CSS: ambil warna dari `Nu` (`NuTokens`), jangan menulis hex,
+  dan pakai komponen `Nu…`. Aturan di atas tetap berlaku.

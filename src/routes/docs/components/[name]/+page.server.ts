@@ -19,7 +19,9 @@ export const load: PageServerLoad = async ({ params, url }) => {
 		next: docs[index + 1],
 		markdown: markdown(doc, examples, url.origin),
 		props: doc.props ? highlight(doc.props, 'tsx') : undefined,
-		dependencies: [...new Set(doc.install.flatMap((name) => items[name].dependencies ?? []))],
+		dependencies: [
+			...new Set(examples[0].install.flatMap((name) => items[name].dependencies ?? []))
+		],
 		runners,
 		examples: examples.map(({ framework, language, code, install }) => ({
 			framework,

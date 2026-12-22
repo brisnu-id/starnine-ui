@@ -8,9 +8,10 @@ Cara kerjanya seperti shadcn: file sumber disalin ke proyekmu dan jadi milikmu. 
 proyek. Tidak perlu `components.json` atau Tailwind. `<URL>` adalah alamat tempat repo ini di-host.
 
 ```bash
-npx shadcn@latest add <URL>/r/all.json      # seluruh library
-npx shadcn@latest add <URL>/r/button.json   # satu komponen
-npx shadcn@latest add <URL>/r/styles.json   # gaya dan aturan saja (React, HTML)
+npx shadcn@latest add <URL>/r/all-react.json      # semua komponen React (juga all-swift, all-kotlin)
+npx shadcn@latest add <URL>/r/button-react.json   # satu komponen (juga button-swift, button-kotlin)
+npx shadcn@latest add <URL>/r/all.json            # seluruh library Svelte
+npx shadcn@latest add <URL>/r/styles.json         # gaya dan aturan saja (HTML)
 ```
 
 | Item                                                                                                        | Isi                                      |
@@ -28,7 +29,11 @@ npx shadcn@latest add <URL>/r/styles.json   # gaya dan aturan saja (React, HTML)
 - File masuk ke `src/lib/nu-ui/`, aturan ke `NU-UI-RULES.md` di root proyek.
 - Folder lain: tambahkan `--path web/nu-ui` (semua file masuk ke satu folder itu, tanpa subfolder).
 - File yang sama dilewati. File yang sudah kamu ubah ditanyakan dulu sebelum ditimpa.
-- Komponen hanya untuk Svelte 5.29+. React (nu.id, helpdesk) memakai `styles` dan class CSS-nya.
+- React: `.tsx` di `src/lib/nu-ui/components/`, memakai class CSS kit. Import `tokens.css` dan
+  `components.css` sekali di layout.
+- SwiftUI (iOS 16+, macOS 13+): file masuk ke `NuUI/`. Jetpack Compose (Material 3): ke `nu-ui/`,
+  package `id.nu.ui`. Keduanya memakai font sistem, dan `Illustration` tidak tersedia.
+- Komponen Svelte (`all`, `button`, dan lainnya) butuh Svelte 5.29+ dan dipakai situs ini sendiri.
 
 ## Aturan
 
@@ -54,7 +59,8 @@ ORIGIN=https://alamat-kamu node build   # tanpa ORIGIN, perintah pasang di halam
 | `adapters`        | [penyesuaian untuk helpdesk dan form.nu.id](adapters/README.md) |
 | `docs`            | [hasil riset](docs/riset-ui-kit.md)                             |
 
-Komponen baru: taruh di `src/lib/components`, ekspor di `src/lib/index.ts`, daftarkan di
+Komponen baru: taruh di `src/lib/components` (`.svelte` dan `.tsx`), `src/lib/swift/Nu<Nama>.swift`, dan
+`src/lib/kotlin/Nu<Nama>.kt`, ekspor di `src/lib/index.ts`, daftarkan di
 `src/routes/r/registry.ts`, beri class CSS-nya di `src/routes/docs/docs.ts`, dan buat contohnya di
 `src/routes/docs/examples/<nama>.svelte`. Halaman docs, versi `.md`, dan `llms.txt` ikut terisi.
 
@@ -65,5 +71,5 @@ untuk Svelte dan dimuat di browser saja.
 Efek di `src/lib/effects` diporting dari [svelte-bits](https://github.com/DavidHDev/svelte-bits) karya
 David Haz, dengan izin pembuatnya.
 
-Contoh React, Vue, dan HTML dibuat otomatis dari contoh Svelte. Kalau contohnya butuh skrip atau aset
-sendiri (seperti dialog), tulis versinya di `registry/examples/<nama>.tsx`, `.vue`, atau `.html`.
+Contoh di docs ditulis di `registry/examples/<nama>.tsx`, `.swift`, dan `.kt`. Pola yang hanya class
+CSS tidak perlu `.tsx`: contoh React-nya dibuat otomatis dari contoh Svelte.

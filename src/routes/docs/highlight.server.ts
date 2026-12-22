@@ -3,18 +3,19 @@ import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import bash from 'shiki/langs/bash.mjs';
 import css from 'shiki/langs/css.mjs';
 import html from 'shiki/langs/html.mjs';
+import kotlin from 'shiki/langs/kotlin.mjs';
 import svelte from 'shiki/langs/svelte.mjs';
+import swift from 'shiki/langs/swift.mjs';
 import tsx from 'shiki/langs/tsx.mjs';
-import vue from 'shiki/langs/vue.mjs';
 
 // the colors are --shiki-* variables, set in routes/layout.css
 const highlighter = await createHighlighterCore({
 	themes: [createCssVariablesTheme()],
-	langs: [bash, css, html, svelte, tsx, vue],
+	langs: [bash, css, html, kotlin, svelte, swift, tsx],
 	engine: createJavaScriptRegexEngine()
 });
 
-export type Language = 'bash' | 'css' | 'html' | 'svelte' | 'tsx' | 'vue';
+export type Language = 'bash' | 'css' | 'html' | 'kotlin' | 'svelte' | 'swift' | 'tsx';
 
 export interface Block {
 	code: string;

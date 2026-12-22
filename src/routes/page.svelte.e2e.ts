@@ -20,14 +20,14 @@ test('component page shows a working preview next to its code', async ({ page })
 	await page.getByRole('button', { name: 'Batal' }).click();
 	await page.getByRole('tab', { name: 'Kode' }).click();
 	await expect(page.getByRole('tabpanel').locator('pre').nth(1)).toContainText(
-		'#lib/nu-ui/components/Dialog.svelte'
+		'@/lib/nu-ui/components/Dialog'
 	);
 });
 
 test('the controls change the preview and its code', async ({ page }) => {
-	await page.goto('/docs/components/button');
+	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
 	await page.getByLabel('Varian').selectOption('outline');
-	await page.getByLabel('Teks').fill('Kirim');
+	await page.getByLabel('Teks', { exact: true }).fill('Kirim');
 	const panel = page.getByRole('tabpanel');
 	await expect(panel.getByRole('button', { name: 'Kirim' })).toHaveClass(/nu-btn-outline/);
 	await expect(panel.locator('pre').first()).toContainText(
@@ -38,20 +38,29 @@ test('the controls change the preview and its code', async ({ page }) => {
 });
 
 test('picking a framework switches the code and the install command', async ({ page }) => {
-	await page.goto('/docs/components/button');
-	await page.getByRole('tab', { name: 'Kode' }).press('ArrowRight');
+	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
+	// arrow keys move between the two tabs
+	await page.getByRole('tab', { name: 'Pratinjau' }).press('ArrowRight');
 	await expect(page.getByRole('tab', { name: 'Kode' })).toHaveAttribute('aria-selected', 'true');
 	const code = page.getByRole('tabpanel').locator('pre');
-	await expect(code.nth(1)).toContainText('Button.svelte');
+	// React is the default
+	await expect(code.nth(1)).toContainText('<Button>Simpan</Button>');
+	await expect(code.first()).toContainText('/r/button-react.json');
+	for (const [framework, platform, text] of [
+		['Swift', 'swift', 'NuButton("Simpan")'],
+		['Kotlin', 'kotlin', 'NuButton("Simpan", onClick']
+	]) {
+		await page.getByRole('button', { name: framework, exact: true }).click();
+		await expect(code.nth(1)).toContainText(text);
+		await expect(code.first()).toContainText(`/r/button-${platform}.json`);
+	}
 	await page.getByRole('button', { name: 'React', exact: true }).click();
-	await expect(code.nth(1)).toContainText('className="nu-btn nu-btn-primary"');
 	await expect(code.first()).toContainText('npx shadcn@latest add');
-	await expect(code.first()).toContainText('/r/styles.json');
 	await page.getByRole('button', { name: 'bunx --bun', exact: true }).click();
 	await expect(code.first()).toContainText('bunx --bun shadcn@latest add');
 	await page.getByRole('link', { name: 'Card', exact: true }).first().click();
 	await expect(page.getByRole('tabpanel').locator('pre').nth(1)).toContainText(
-		'className="nu-card"'
+		'<Card title="Aduan saya"'
 	);
 });
 

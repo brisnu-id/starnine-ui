@@ -17,15 +17,13 @@ export interface Doc {
 	name: string;
 	title: string;
 	description: string;
-	/** Registry items the example needs. */
+	/** Registry items the Svelte example needs. */
 	install: string[];
-	/** Registry items for the class-based versions. */
-	installClasses: string[];
-	/** Usage as it reads in a consumer project. */
+	/** The Svelte usage as it reads in a consumer project; shown for effects only. */
 	code: string;
-	/** For React, Vue and plain HTML. */
+	/** For React and plain HTML. */
 	classes: string;
-	/** TypeScript interfaces taken from the component source, empty for CSS-only patterns. */
+	/** TypeScript interfaces from the React source (Svelte for effects), empty for CSS-only patterns. */
 	props: string;
 	/** A ported effect: Svelte only, no classes, previewed on the client. */
 	effect?: boolean;
@@ -36,7 +34,7 @@ const classes: Record<string, string> = {
 	badge: 'nu-badge + nu-badge-success | -info | -cyan | -warning | -danger',
 	button: 'nu-btn + nu-btn-primary | -outline | -ghost | -danger',
 	combobox:
-		'nu-combobox, nu-combobox-list, nu-combobox-option (tanpa Svelte: nu-input + <datalist>)',
+		'nu-combobox, nu-combobox-list, nu-combobox-option (di HTML biasa: nu-input + <datalist>)',
 	card: 'nu-card, nu-card-header, nu-card-title, nu-card-body',
 	dialog: 'nu-dialog, nu-dialog-title, di elemen <dialog>',
 	'empty-state': 'nu-empty, nu-empty-title, nu-empty-description',
@@ -65,15 +63,38 @@ export interface Example {
 // Where `#lib/...` ends up after installing from the registry.
 export const installed = `${FOLDER.replace('~/src/lib', '#lib')}/`;
 
-// What the React, Vue and HTML versions need when the styles alone are not enough.
-const classInstalls: Record<string, string[]> = {
-	illustration: ['illustration'],
-	logo: ['styles', 'brand']
+/** Component name to what an example mentions when it uses the native version. */
+const symbols: Record<string, RegExp> = {
+	alert: /\bNuAlert\b/,
+	badge: /\bNuBadge\b/,
+	button: /\bNuButton(Style|Variant)?\b/,
+	combobox: /\bNu(Combobox|Option)\b/,
+	card: /\bNuCard\b/,
+	dialog: /\b[Nn]uDialog\b/,
+	'empty-state': /\bNuEmptyState\b/,
+	field: /\b(NuField|NuTextField|nuInput)\b/,
+	logo: /\bNuLogo(Color)?\b/,
+	'page-header': /\bNuPageHeader\b/
 };
 
+export function reactInstalls(code: string) {
+	const used = Object.keys(components).filter((name) =>
+		code.includes(`/components/${components[name][0]}'`)
+	);
+	return used.length ? used.map((name) => `${name}-react`) : ['styles'];
+}
+
+export function nativeInstalls(code: string, platform: 'swift' | 'kotlin') {
+	const used = Object.keys(symbols).filter((name) => symbols[name].test(code));
+	return used.length ? used.map((name) => `${name}-${platform}`) : [`tokens-${platform}`];
+}
+
+// keeps the indentation of the fields; Svelte scripts are indented one level more
 function interfaces(source: string) {
-	const blocks = source.match(/^(\t\/\*\*.*\*\/\n)?\tinterface [\s\S]*?^\t\}/gm) ?? [];
-	return blocks.join('\n\n').replace(/^\t/gm, '');
+	const blocks = source.match(/^(\t?\/\*\*.*\*\/\n)?\t?interface [\s\S]*?^\t?\}/gm) ?? [];
+	return blocks
+		.map((block) => (/^\t/.test(block) ? block.replace(/^\t/gm, '') : block))
+		.join('\n\n');
 }
 
 function doc(name: string, title: string, description: string): Doc {
@@ -90,10 +111,9 @@ function doc(name: string, title: string, description: string): Doc {
 		title,
 		description,
 		install: install.length ? install : ['styles'],
-		installClasses: classInstalls[name] ?? ['styles'],
 		code: example.trim().replaceAll('#lib/', installed),
 		classes: classes[name],
-		props: isComponent ? interfaces(items[name].files[0].content) : ''
+		props: isComponent ? interfaces(items[`${name}-react`].files[0].content) : ''
 	};
 }
 
@@ -109,7 +129,6 @@ export const effectDocs: Doc[] = ported
 		title: svelte.replace(/(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, ' '),
 		description,
 		install: [name],
-		installClasses: [],
 		code: effectExamples[`./effects/${name}.svelte`].trim().replaceAll('#lib/', installed),
 		classes: '',
 		props: interfaces(items[name].files[0].content),
@@ -166,14 +185,14 @@ export function markdown(doc: Doc, examples: Example[], origin: string) {
 	return [
 		`# ${doc.title}`,
 		doc.description,
-		tailwindNote,
 		...examples.flatMap(({ framework, language, code, install }) => [
 			`## ${framework}`,
+			...(language === 'swift' || language === 'kotlin' ? [] : [tailwindNote]),
 			fence('bash', installCommand(origin, ...install)),
 			fence(language, code)
 		]),
-		...(doc.props ? ['## Props (Svelte)', fence('ts', doc.props)] : []),
-		...(doc.classes ? ['## Class untuk React, Vue, dan HTML', `\`${doc.classes}\``] : []),
+		...(doc.props ? [`## Props (${doc.effect ? 'Svelte' : 'React'})`, fence('ts', doc.props)] : []),
+		...(doc.classes ? ['## Class CSS (React atau HTML)', `\`${doc.classes}\``] : []),
 		''
 	].join('\n\n');
 }
@@ -186,7 +205,7 @@ export function llms(origin: string) {
 	return [
 		'# NU UI',
 		'',
-		'> Design System 9, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Komponen Svelte 5 dan class CSS biasa untuk React, Vue, atau HTML. File sumber disalin ke proyekmu lewat CLI shadcn.',
+		'> Design System 9, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Komponen React, SwiftUI, dan Jetpack Compose, plus efek Svelte. File sumber disalin ke proyekmu lewat CLI shadcn.',
 		'',
 		'Baca Aturan sebelum menulis UI.',
 		'',
@@ -196,7 +215,7 @@ export function llms(origin: string) {
 		link('/docs', 'Pengantar', 'Cara pasang dan ganti tema.'),
 		link('/brand', 'Brand kit', 'Aturan pakai logo, warna, tipografi, dan bentuk.'),
 		'',
-		'## Komponen Svelte',
+		'## Komponen (React, Swift, Kotlin)',
 		'',
 		...componentDocs.map(page),
 		'',

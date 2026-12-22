@@ -1,32 +1,35 @@
 'use client';
 
-import { useRef } from 'react';
+import { useState } from 'react';
+import Button from '@/lib/nu-ui/components/Button';
+import Dialog from '@/lib/nu-ui/components/Dialog';
 
 export function Example() {
-	const dialog = useRef<HTMLDialogElement>(null);
+	const [open, setOpen] = useState(false);
+	const close = () => setOpen(false);
 
 	return (
 		<>
-			<button
-				type="button"
-				className="nu-btn nu-btn-outline"
-				onClick={() => dialog.current?.showModal()}
-			>
+			<Button variant="outline" onClick={() => setOpen(true)}>
 				Tutup aduan
-			</button>
-
-			<dialog ref={dialog} className="nu-dialog" aria-labelledby="tutup-aduan-title">
-				<h2 className="nu-dialog-title" id="tutup-aduan-title">
-					Tutup aduan?
-				</h2>
+			</Button>
+			<Dialog
+				open={open}
+				onClose={close}
+				title="Tutup aduan?"
+				actions={
+					<>
+						<Button variant="outline" onClick={close}>
+							Batal
+						</Button>
+						<Button variant="danger" onClick={close}>
+							Tutup aduan
+						</Button>
+					</>
+				}
+			>
 				<p>Aduan yang ditutup tidak dikerjakan lagi.</p>
-				<form method="dialog" className="nu-actions">
-					<button className="nu-btn nu-btn-outline">Batal</button>
-					<button className="nu-btn nu-btn-danger" value="tutup">
-						Tutup aduan
-					</button>
-				</form>
-			</dialog>
+			</Dialog>
 		</>
 	);
 }

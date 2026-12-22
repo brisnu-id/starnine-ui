@@ -11,8 +11,9 @@ const theme = `:root {
 }`;
 
 export const load: PageServerLoad = ({ url }) => ({
-	all: highlight(installCommand(url.origin, 'all'), 'bash'),
-	styles: highlight(installCommand(url.origin, 'styles'), 'bash'),
+	react: highlight(installCommand(url.origin, 'all-react'), 'bash'),
+	swift: highlight(installCommand(url.origin, 'all-swift'), 'bash'),
+	kotlin: highlight(installCommand(url.origin, 'all-kotlin'), 'bash'),
 	imports: highlight(imports, 'tsx'),
 	theme: highlight(theme, 'css'),
 	llms: highlight(`${url.origin}${resolve('/llms.txt')}`, 'bash')

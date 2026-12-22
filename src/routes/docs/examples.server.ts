@@ -1,12 +1,12 @@
-// The React, Vue and HTML versions of an example come from what its Svelte version renders.
-// Examples that need their own script or assets have a hand-written file in /registry/examples.
+// Each example in React, SwiftUI and Compose, hand-written in /registry/examples. The CSS-only
+// patterns have no React file there: theirs comes from what the Svelte preview renders.
 import type { Component } from 'svelte';
 import { render } from 'svelte/server';
 import * as babel from 'prettier/plugins/babel';
 import * as estree from 'prettier/plugins/estree';
 import * as htmlPlugin from 'prettier/plugins/html';
 import { format } from 'prettier/standalone';
-import type { Doc, Example } from './docs';
+import { nativeInstalls, reactInstalls, type Doc, type Example } from './docs';
 
 const components = import.meta.glob<Component>('./examples/*.svelte', {
 	import: 'default',
@@ -45,27 +45,26 @@ const toJsx = (html: string) =>
 		.replace(/(\s)checked(?=[\s/>])/g, '$1defaultChecked');
 
 async function build(doc: Doc): Promise<Example[]> {
-	const svelte: Example = {
-		framework: 'Svelte',
-		language: 'svelte',
-		code: doc.code,
-		install: doc.install
-	};
-	// effects run on the client only, so there is no static markup to derive the others from
-	if (doc.effect) return [svelte];
+	// effects are Svelte only
+	if (doc.effect)
+		return [{ framework: 'Svelte', language: 'svelte', code: doc.code, install: doc.install }];
 	const own = (extension: string) => written[`/registry/examples/${doc.name}.${extension}`]?.trim();
-	const html =
-		own('html') ?? (await pretty(toHtml(components[`./examples/${doc.name}.svelte`]), 'html'));
-	const react =
-		own('tsx') ?? (await pretty(`export function Example() { return (${toJsx(html)}); }`, 'babel'));
-	const vue = own('vue') ?? `<template>\n${html.replace(/^(?=.)/gm, '\t')}\n</template>`;
-
-	return [
-		svelte,
-		{ framework: 'React', language: 'tsx', code: react, install: doc.installClasses },
-		{ framework: 'Vue', language: 'vue', code: vue, install: doc.installClasses },
-		{ framework: 'HTML', language: 'html', code: html, install: doc.installClasses }
+	let react = own('tsx');
+	if (!react) {
+		const html = await pretty(toHtml(components[`./examples/${doc.name}.svelte`]), 'html');
+		react = await pretty(`export function Example() { return (${toJsx(html)}); }`, 'babel');
+	}
+	const examples: Example[] = [
+		{ framework: 'React', language: 'tsx', code: react, install: reactInstalls(react) }
 	];
+	for (const [framework, language, extension] of [
+		['Swift', 'swift', 'swift'],
+		['Kotlin', 'kotlin', 'kt']
+	] as const) {
+		const code = own(extension);
+		if (code) examples.push({ framework, language, code, install: nativeInstalls(code, language) });
+	}
+	return examples;
 }
 
 const cache = new Map<string, Promise<Example[]>>();

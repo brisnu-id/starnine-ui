@@ -379,8 +379,8 @@
 				<strong>Halaman kosong.</strong> <code>EmptyState</code> dengan satu kalimat dan satu aksi.
 			</li>
 			<li>
-				<strong>Pakai yang sudah ada</strong> sebelum membuat komponen atau class baru. Tanpa
-				Svelte, class <code>nu-*</code> yang sama bisa dipakai di React atau HTML biasa.
+				<strong>Pakai yang sudah ada</strong> sebelum membuat komponen atau class baru. Komponennya
+				ada untuk React, SwiftUI, dan Jetpack Compose; di HTML biasa pakai class <code>nu-*</code>.
 			</li>
 		</ul>
 		<a class="nu-link text-sm" href={resolve('/docs/components')}>Lihat semua komponen</a>

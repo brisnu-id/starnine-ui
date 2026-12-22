@@ -42,10 +42,13 @@
 
 	// kept while moving between components: the page itself stays mounted
 	let tab = $state<'preview' | 'code'>('preview');
-	let framework = $state('Svelte');
+	let framework = $state('React');
 	let runner = $state(0);
 	let replay = $state(0);
-	const current = $derived(data.examples.find((item) => item.framework === framework)!);
+	// not every page has every framework (effects are Svelte only, Illustration is React only)
+	const current = $derived(
+		data.examples.find((item) => item.framework === framework) ?? data.examples[0]
+	);
 
 	const tabs = [
 		['preview', 'Pratinjau'],
@@ -224,16 +227,18 @@
 					{#if playground}
 						<div class="nu-card p-6"><Preview /></div>
 					{/if}
-					{#key framework}
+					{#key current.framework}
 						<div class="switch-in"><Code {...current.example} /></div>
 					{/key}
-					<p class="nu-page-description">{tailwindNote}</p>
+					{#if current.framework === 'React' || current.framework === 'Svelte'}
+						<p class="nu-page-description">{tailwindNote}</p>
+					{/if}
 				</section>
 
 				{#if doc.classes}
 					<section class="flex flex-col gap-3" id="class">
 						<h2 class="nu-heading text-xl">Class CSS</h2>
-						<p class="nu-page-description">Untuk React, Vue, dan HTML biasa.</p>
+						<p class="nu-page-description">Untuk React dan HTML biasa.</p>
 						<p class="m-0 font-mono text-sm leading-relaxed">{doc.classes}</p>
 					</section>
 				{/if}

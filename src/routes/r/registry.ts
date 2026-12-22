@@ -5,7 +5,10 @@ import { effects } from './effects';
 const sources = import.meta.glob<string>(
 	[
 		'/src/lib/components/*.svelte',
+		'/src/lib/components/*.tsx',
 		'/src/lib/components/illustrations.js',
+		'/src/lib/swift/*.swift',
+		'/src/lib/kotlin/*.kt',
 		'/src/lib/effects/*.svelte',
 		'/src/lib/styles/*.css',
 		'/src/lib/assets/brand/*.svg',
@@ -121,7 +124,71 @@ function item(
 	];
 }
 
+// Native projects have no src/lib, so their files go into a folder of their own.
+const natives = [
+	{ platform: 'swift', title: 'SwiftUI', folder: '~/NuUI', extension: 'swift' },
+	{ platform: 'kotlin', title: 'Jetpack Compose', folder: '~/nu-ui', extension: 'kt' }
+] as const;
+const native = ({ platform, folder, extension }: (typeof natives)[number], name: string) =>
+	file(`/src/lib/${platform}/${name}.${extension}`, `${folder}/${name}.${extension}`);
+
+/** Components with a SwiftUI and Compose version: Illustration draws into the DOM, so it is web only. */
+export const nativeComponents = Object.keys(components).filter((name) => name !== 'illustration');
+
+const platformItems = [
+	...Object.entries(components).map(([name, [svelte, description]]) =>
+		item(
+			`${name}-react`,
+			`${svelte} (React)`,
+			description,
+			[lib(`components/${svelte}.tsx`), ...(extras[name]?.files ?? []), ...styles],
+			extras[name]?.dependencies
+		)
+	),
+	item(
+		'all-react',
+		'Semua (React)',
+		'Semua komponen React, gaya, font, logo, dan aturan.',
+		[
+			...Object.values(components).map(([svelte]) => lib(`components/${svelte}.tsx`)),
+			...Object.values(extras).flatMap((extra) => extra.files),
+			...styles,
+			...fonts.files,
+			...brand
+		],
+		[...fonts.dependencies, ...Object.values(extras).flatMap((extra) => extra.dependencies)]
+	),
+	...natives.flatMap((target) => {
+		const { platform, title } = target;
+		const base = [native(target, 'NuTokens'), ...rules];
+		const source = (name: string) => native(target, `Nu${components[name][0]}`);
+		return [
+			item(`tokens-${platform}`, `Token (${title})`, `Warna dan radius untuk ${title}.`, base),
+			...nativeComponents.map((name) =>
+				item(`${name}-${platform}`, `${components[name][0]} (${title})`, components[name][1], [
+					source(name),
+					...base
+				])
+			),
+			item(`all-${platform}`, `Semua (${title})`, `Semua komponen ${title} dan token.`, [
+				...nativeComponents.map(source),
+				...base
+			])
+		];
+	})
+];
+
+// the web instructions about CSS imports do not apply to the native files
+const nativeDocs: Record<string, string> = {
+	swift: 'Baca NU-UI-RULES.md. Tambahkan folder NuUI ke target aplikasimu di Xcode.',
+	kotlin:
+		'Baca NU-UI-RULES.md. Pindahkan folder nu-ui ke source set aplikasimu (package id.nu.ui), butuh Material 3.'
+};
+for (const [name, entry] of platformItems)
+	entry.docs = nativeDocs[name.split('-').pop()!] ?? entry.docs;
+
 export const items: Record<string, RegistryItem> = Object.fromEntries([
+	...platformItems,
 	item('styles', 'Gaya dasar', 'Token, class komponen, dan aturan. Untuk React atau HTML.', styles),
 	item('rules', 'Aturan', 'Aturan pemakaian NU UI.', rules),
 	item('fonts', 'Font', 'Sora, Geist, dan Geist Mono yang di-host sendiri.', fonts.files, [
@@ -140,7 +207,13 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 	...ported.map(({ name, svelte, description }) => {
 		const own = effectFile(svelte);
 		const dependencies = packages(own.content);
-		return item(name, svelte, description, [own, ...styles], dependencies.length ? dependencies : undefined);
+		return item(
+			name,
+			svelte,
+			description,
+			[own, ...styles],
+			dependencies.length ? dependencies : undefined
+		);
 	}),
 	// kept out of `all`: together they pull in three, gsap, ogl, motion and matter-js
 	item(

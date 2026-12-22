@@ -18,7 +18,7 @@
 		<PageHeader
 			eyebrow="Dokumentasi"
 			title="Pengantar"
-			description="NU UI disalin ke proyekmu dan jadi milikmu, seperti shadcn. Komponen Svelte 5, plus class CSS biasa untuk React, Vue, atau HTML."
+			description="NU UI disalin ke proyekmu dan jadi milikmu, seperti shadcn. Komponen untuk React, SwiftUI, dan Jetpack Compose."
 		/>
 
 		<section data-reveal class="flex flex-col gap-3" id="pasang">
@@ -26,24 +26,33 @@
 			<p class="nu-page-description">
 				Jalankan di folder proyekmu. Tidak perlu <code>components.json</code> atau Tailwind.
 			</p>
-			<Code {...data.all} />
+			<p class="nu-page-description">React:</p>
+			<Code {...data.react} />
 			<p class="nu-page-description">
-				Untuk React, Vue, atau HTML, pasang gaya dan aturannya saja:
+				SwiftUI (iOS 16+, macOS 13+). File masuk ke <code>NuUI/</code>, tambahkan ke target di
+				Xcode:
 			</p>
-			<Code {...data.styles} />
+			<Code {...data.swift} />
+			<p class="nu-page-description">
+				Jetpack Compose (Material 3). File masuk ke <code>nu-ui/</code>, pindahkan ke source set
+				aplikasi:
+			</p>
+			<Code {...data.kotlin} />
 		</section>
 
 		<section data-reveal class="flex flex-col gap-3" id="pakai">
 			<h2 class="nu-heading text-xl">Pakai</h2>
 			<p class="nu-page-description">
-				Import sekali di layout utama, urutannya penting. Lalu pasang <code>class="nu-root"</code>
+				Di React, import sekali di layout utama, urutannya penting. Lalu pasang <code>
+					class="nu-root"
+				</code>
 				di pembungkus halaman.
 			</p>
 			<Code {...data.imports} />
 			<p class="nu-page-description">{tailwindNote}</p>
 			<p class="nu-page-description">
-				Contoh kode memakai alias <code>#lib</code> (SvelteKit 3). Di SvelteKit 2 ganti dengan
-				<code>$lib</code>, tanpa SvelteKit pakai path relatif.
+				Contoh React memakai alias <code>@/</code> yang menunjuk ke <code>src/</code>. Tanpa alias,
+				pakai path relatif.
 			</p>
 		</section>
 

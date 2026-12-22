@@ -1,6 +1,4 @@
 // Live controls for a component page. Kept apart from examples/*.svelte: those files are shown as code.
-import { installed } from './docs';
-
 export type Value = string | number | boolean;
 export type Values = Record<string, Value>;
 
@@ -19,7 +17,7 @@ export type Control = {
 export interface Playground {
 	controls: Control[];
 	values: Values;
-	/** Svelte usage for the current values. */
+	/** React usage for the current values. */
 	code: (values: Values) => string;
 }
 
@@ -38,9 +36,9 @@ function attributes(controls: Control[], values: Values, skip: string[] = []) {
 		.join('');
 }
 
-const script = (lines: string[]) =>
-	`<script lang="ts">\n${lines.map((line) => `\t${line}`).join('\n')}\n</script>`;
-const use = (name: string) => `import ${name} from '${installed}components/${name}.svelte';`;
+const use = (name: string) => `import ${name} from '@/lib/nu-ui/components/${name}';`;
+/** Text between JSX tags; characters JSX would read as syntax go in a string. */
+const child = (value: string) => (/[<>{}]/.test(value) ? `{${JSON.stringify(value)}}` : value);
 
 /** A component whose text sits between its tags, in the `text` value. */
 function simple(name: string, controls: Control[], values: Values): Playground {
@@ -49,8 +47,9 @@ function simple(name: string, controls: Control[], values: Values): Playground {
 		values,
 		code: (current) => {
 			const open = `<${name}${attributes(controls, current, ['text'])}`;
-			const tag = 'text' in current ? `${open}>${current.text}</${name}>` : `${open} />`;
-			return `${script([use(name)])}\n\n${tag}`;
+			const tag =
+				'text' in current ? `${open}>${child(String(current.text))}</${name}>` : `${open} />`;
+			return `${use(name)}\n\n${tag}`;
 		}
 	};
 }
@@ -159,27 +158,34 @@ export const playgrounds: Record<string, Playground> = {
 			action: 'Tutup aduan'
 		},
 		code: ({ title, text, action }) =>
-			`${script([use('Button'), use('Dialog'), '', 'let open = $state(false);'])}
+			`${use('Button')}
+${use('Dialog')}
 
-<Button variant="outline" onclick={() => (open = true)}>${action}</Button>
+const [open, setOpen] = useState(false);
 
-<Dialog bind:open title="${quote(String(title))}">
-	<p>${text}</p>
-	{#snippet actions()}
-		<Button variant="outline" onclick={() => (open = false)}>Batal</Button>
-		<Button variant="danger" onclick={() => (open = false)}>${action}</Button>
-	{/snippet}
+<Button variant="outline" onClick={() => setOpen(true)}>${child(String(action))}</Button>
+
+<Dialog
+	open={open}
+	onClose={() => setOpen(false)}
+	title="${quote(String(title))}"
+	actions={
+		<>
+			<Button variant="outline" onClick={() => setOpen(false)}>Batal</Button>
+			<Button variant="danger" onClick={() => setOpen(false)}>${child(String(action))}</Button>
+		</>
+	}
+>
+	<p>${child(String(text))}</p>
 </Dialog>`
 	},
 	field: {
 		controls: fieldControls,
 		values: { label: 'Email', hint: 'Gunakan email yang terdaftar.', error: '' },
-		code: (values) => `${script([use('Field')])}
+		code: (values) => `${use('Field')}
 
 <Field${attributes(fieldControls, values)}>
-	{#snippet children(control)}
-		<input class="nu-input" type="email" {...control} />
-	{/snippet}
+	{(control) => <input className="nu-input" type="email" {...control} />}
 </Field>`
 	}
 };

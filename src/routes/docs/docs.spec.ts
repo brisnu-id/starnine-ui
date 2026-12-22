@@ -8,7 +8,7 @@ import { effects } from '../r/effects';
 import { playgrounds } from './playground';
 
 const origin = 'https://ui.example';
-// effects are Svelte only: no classes, no React, Vue or HTML versions
+// effects are Svelte only: no classes, no React, Swift or Kotlin versions
 const kit = docs.filter((doc) => !doc.effect);
 
 describe('docs', () => {
@@ -40,31 +40,42 @@ describe('docs', () => {
 	it('writes a markdown page with code, install command and props', async () => {
 		const doc = docs.find((doc) => doc.name === 'button')!;
 		const button = markdown(doc, await examplesFor(doc), origin);
-		expect(button).toContain(`npx shadcn@latest add ${origin}/r/styles.json`);
-		expect(button).toContain('className="nu-btn nu-btn-primary"');
-		expect(button).toContain(`npx shadcn@latest add ${origin}/r/button.json`);
-		expect(button).toContain("import Button from '#lib/nu-ui/components/Button.svelte';");
+		expect(button).toContain('<Button>Simpan</Button>');
+		for (const platform of ['react', 'swift', 'kotlin'])
+			expect(button).toContain(`${origin}/r/button-${platform}.json`);
+		expect(button).toContain("import Button from '@/lib/nu-ui/components/Button';");
 		expect(button).toContain('variant?:');
 		expect(button).toContain('adalah Tailwind');
 	});
 
-	it('has every example for React, Vue and HTML, without Svelte leftovers', async () => {
+	it('has every example for React, Swift and Kotlin, without Svelte leftovers', async () => {
 		for (const doc of kit) {
-			const [, react, vue, html] = await examplesFor(doc);
-			const { diagnostics } = ts.transpileModule(react.code, {
+			const examples = await examplesFor(doc);
+			expect(
+				examples.map((example) => example.framework),
+				doc.name
+			).toEqual(doc.name === 'illustration' ? ['React'] : ['React', 'Swift', 'Kotlin']);
+			const { diagnostics } = ts.transpileModule(examples[0].code, {
 				fileName: 'example.tsx',
 				reportDiagnostics: true,
 				compilerOptions: { jsx: ts.JsxEmit.ReactJSX }
 			});
 			expect(diagnostics, doc.name).toEqual([]);
-			expect(react.code, doc.name).not.toMatch(/\s(class|for|checked|style)(="|[\s/>])/);
-			expect(vue.code, doc.name).toContain('<template>');
-			for (const { code } of [react, vue, html]) {
-				expect(code, doc.name).toContain('nu-');
+			for (const { code, install } of examples) {
 				expect(code, doc.name).not.toMatch(/<!--(\[|\]|\$|-->)|\.svelte/);
+				for (const name of install) expect(items[name], name).toBeDefined();
 			}
-			for (const name of react.install) expect(items[name], name).toBeDefined();
 		}
+	});
+
+	it('installs every component a native example uses', async () => {
+		for (const doc of kit)
+			for (const { language, code, install } of await examplesFor(doc)) {
+				if (language !== 'swift' && language !== 'kotlin') continue;
+				const sources = install.flatMap((name) => items[name].files.map((f) => f.content));
+				for (const [symbol] of code.matchAll(/\bNu[A-Z]\w*/g))
+					expect(sources.join(), `${doc.name} ${language}`).toContain(symbol);
+			}
 	});
 
 	it('highlights code and escapes it', () => {
@@ -91,7 +102,7 @@ describe('playground', () => {
 
 	it('writes only the props that differ from the component defaults', () => {
 		const { code, values } = playgrounds.button;
-		expect(code(values)).toContain("import Button from '#lib/nu-ui/components/Button.svelte';");
+		expect(code(values)).toContain("import Button from '@/lib/nu-ui/components/Button';");
 		expect(code(values)).toContain('<Button>Simpan</Button>');
 		expect(code({ ...values, variant: 'outline', loading: true })).toContain(
 			'<Button variant="outline" loading>Simpan</Button>'
