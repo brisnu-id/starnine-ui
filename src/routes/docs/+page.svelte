@@ -10,7 +10,7 @@
 </script>
 
 <svelte:head>
-	<title>Pengantar · Design System 9</title>
+	<title>Pengantar · Star 9 UI</title>
 </svelte:head>
 
 <div class="min-w-0">
@@ -18,7 +18,7 @@
 		<PageHeader
 			eyebrow="Dokumentasi"
 			title="Pengantar"
-			description="NU UI disalin ke proyekmu dan jadi milikmu, seperti shadcn. Komponen untuk React, SwiftUI, dan Jetpack Compose."
+			description="Star 9 UI disalin ke proyekmu dan jadi milikmu, seperti shadcn. Komponen untuk React, SwiftUI, dan Jetpack Compose."
 		/>
 
 		<section data-reveal class="flex flex-col gap-3" id="pasang">

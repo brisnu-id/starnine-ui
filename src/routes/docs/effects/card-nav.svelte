@@ -34,7 +34,7 @@
 <div style="width: 100%; height: 340px; padding: 24px 16px; background: var(--nu-stone, #f4f4f4);">
 	<CardNav
 		logo="/effects/demo/nu-mark.svg"
-		logoAlt="NU"
+		logoAlt="Star 9 UI"
 		{items}
 		cta={{ label: 'Masuk', href: '#' }}
 		defaultOpen

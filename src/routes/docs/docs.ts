@@ -177,7 +177,7 @@ export const installCommand = (origin: string, ...names: string[]) =>
 
 /** The examples lay themselves out with utilities that the kit itself does not ship. */
 export const tailwindNote =
-	'Class tata letak di contoh (grid, gap, sm: dan sejenisnya) adalah Tailwind, bukan bagian NU UI. Tanpa Tailwind, ganti dengan CSS-mu sendiri.';
+	'Class tata letak di contoh (grid, gap, sm: dan sejenisnya) adalah Tailwind, bukan bagian Star 9 UI. Tanpa Tailwind, ganti dengan CSS-mu sendiri.';
 
 const fence = (language: string, code: string) => `\`\`\`${language}\n${code}\n\`\`\``;
 
@@ -203,9 +203,9 @@ export function llms(origin: string) {
 	const page = (doc: Doc) => link(`/docs/components/${doc.name}.md`, doc.title, doc.description);
 
 	return [
-		'# NU UI',
+		'# Star 9 UI',
 		'',
-		'> Design System 9, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Komponen React, SwiftUI, dan Jetpack Compose, plus efek Svelte. File sumber disalin ke proyekmu lewat CLI shadcn.',
+		'> Star 9 UI, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Komponen React, SwiftUI, dan Jetpack Compose, plus efek Svelte. File sumber disalin ke proyekmu lewat CLI shadcn.',
 		'',
 		'Baca Aturan sebelum menulis UI.',
 		'',

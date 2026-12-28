@@ -72,7 +72,7 @@ export const components: Record<string, [string, string]> = {
 	'empty-state': ['EmptyState', 'Keadaan kosong dengan ajakan bertindak.'],
 	field: ['Field', 'Label, petunjuk, dan pesan salah untuk input, select, atau textarea.'],
 	illustration: ['Illustration', 'Enam ilustrasi garis isometrik yang bergerak mengikuti pointer.'],
-	logo: ['Logo', 'Logo Design System 9 dalam empat varian warna.'],
+	logo: ['Logo', 'Logo Star 9 UI dalam empat varian warna.'],
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
 const component = (name: string) => lib(`components/${name}.svelte`);
@@ -190,7 +190,7 @@ for (const [name, entry] of platformItems)
 export const items: Record<string, RegistryItem> = Object.fromEntries([
 	...platformItems,
 	item('styles', 'Gaya dasar', 'Token, class komponen, dan aturan. Untuk React atau HTML.', styles),
-	item('rules', 'Aturan', 'Aturan pemakaian NU UI.', rules),
+	item('rules', 'Aturan', 'Aturan pemakaian Star 9 UI.', rules),
 	item('fonts', 'Font', 'Sora, Geist, dan Geist Mono yang di-host sendiri.', fonts.files, [
 		...fonts.dependencies
 	]),

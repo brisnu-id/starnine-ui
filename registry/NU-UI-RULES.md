@@ -1,6 +1,6 @@
-# Aturan NU UI
+# Aturan Star 9 UI
 
-File ini ikut terpasang bersama NU UI. Berlaku untuk developer dan AI agent: baca sebelum menulis UI.
+File ini ikut terpasang bersama Star 9 UI. Berlaku untuk developer dan AI agent: baca sebelum menulis UI.
 
 ## Pasang
 

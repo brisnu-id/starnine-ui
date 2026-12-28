@@ -64,7 +64,7 @@
 </script>
 
 <svelte:head>
-	<title>{doc.title} · Design System 9</title>
+	<title>{doc.title} · Star 9 UI</title>
 </svelte:head>
 
 {#snippet toggle(
@@ -200,7 +200,7 @@
 							{/each}
 						</ul>
 					{:else}
-						<p class="nu-page-description">Tidak ada. Cukup file komponen dan gaya NU UI.</p>
+						<p class="nu-page-description">Tidak ada. Cukup file komponen dan gaya Star 9 UI.</p>
 					{/if}
 				</section>
 			</div>

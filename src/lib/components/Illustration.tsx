@@ -5,7 +5,7 @@ import { laptop, lockers, plug } from '@lucasmarkes/hairline';
 import { padlockShut, qrTile, settleLogo } from './illustrations.js';
 
 const figures = {
-	identity: [settleLogo, 'Ubin layanan mengelilingi logo Design System 9'],
+	identity: [settleLogo, 'Ubin layanan mengelilingi logo Star 9 UI'],
 	padlock: [padlockShut, 'Gembok terkunci'],
 	plug: [plug, 'Steker dan stopkontak'],
 	lockers: [lockers, 'Deretan loker dengan satu pintu terbuka'],

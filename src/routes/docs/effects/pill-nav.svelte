@@ -14,9 +14,9 @@
 >
 	<PillNav
 		logo="/effects/demo/nu-mark.svg"
-		logoAlt="NU"
+		logoAlt="Star 9 UI"
 		{items}
 		defaultActiveIndex={0}
-		onItemClick={(_item, _index, event) => event.preventDefault()}
+		onItemClick={(_item, _index, event: MouseEvent) => event.preventDefault()}
 	/>
 </div>

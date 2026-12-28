@@ -1,6 +1,6 @@
-# NU UI
+# Star 9 UI
 
-Design System 9, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Mengikuti tampilan nu.id.
+Star 9 UI, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Mengikuti tampilan nu.id.
 
 ## Pasang di proyek lain
 

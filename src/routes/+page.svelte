@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head>
-	<title>Design System 9</title>
+	<title>Star 9 UI</title>
 </svelte:head>
 
 <main data-reveal class="nu-container">

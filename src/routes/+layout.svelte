@@ -45,14 +45,14 @@
 	<link rel="icon" href={favicon} />
 	<meta name="description" content={description} />
 	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content="Design System 9" />
-	<meta property="og:title" content="Design System 9" />
+	<meta property="og:site_name" content="Star 9 UI" />
+	<meta property="og:title" content="Star 9 UI" />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={page.url.origin + page.url.pathname} />
 	<meta property="og:image" content="{page.url.origin}/og.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="Design System 9: satu fondasi untuk UI" />
+	<meta property="og:image:alt" content="Star 9 UI: satu fondasi untuk UI" />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
@@ -65,7 +65,7 @@
 			: 'bg-transparent'}"
 	>
 		<div class="flex h-16 items-center justify-between px-[clamp(20px,5vw,48px)]">
-			<a class="flex" href={resolve('/')}><Logo /></a>
+			<a class="flex [&>.nu-logo]:text-lg" href={resolve('/')}><Logo size={40} /></a>
 			<nav class="hidden gap-6 md:flex" aria-label="Utama">
 				{#each links as link (link.href)}
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
@@ -117,8 +117,8 @@
 			else dialog.close();
 		}}
 	>
-		<div class="nu-container flex h-16 items-center justify-between">
-			<Logo />
+		<div class="nu-container flex h-16 items-center justify-between [&>.nu-logo]:text-lg">
+			<Logo size={40} />
 			<button
 				type="button"
 				class="nu-btn nu-btn-ghost -mr-3 px-3"

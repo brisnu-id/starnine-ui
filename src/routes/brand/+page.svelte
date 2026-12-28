@@ -1,28 +1,12 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { PageHeader } from '#lib';
+	import { Logo, PageHeader } from '#lib';
 
-	// where a project's own logo may sit; the square stands in for its mark
 	const logoGrounds = [
-		{
-			label: 'Di atas putih',
-			bg: 'var(--nu-canvas)',
-			fg: 'var(--nu-ink)',
-			mark: 'var(--nu-primary)'
-		},
-		{
-			label: 'Di atas latar halus',
-			bg: 'var(--nu-stone)',
-			fg: 'var(--nu-ink)',
-			mark: 'var(--nu-ink)'
-		},
-		{
-			label: 'Di atas hijau: versi putih',
-			bg: 'var(--nu-primary)',
-			fg: 'var(--nu-on-primary)',
-			mark: 'var(--nu-on-primary)'
-		}
-	];
+		{ label: 'Hitam di atas putih', bg: 'var(--nu-canvas)', color: 'brand' },
+		{ label: 'Hijau di atas latar halus', bg: 'var(--nu-stone)', color: 'green' },
+		{ label: 'Putih di atas hijau', bg: 'var(--nu-primary)', color: 'white' }
+	] as const;
 
 	const roles = [
 		{
@@ -116,7 +100,7 @@
 </script>
 
 <svelte:head>
-	<title>Brand kit · Design System 9</title>
+	<title>Brand kit · Star 9 UI</title>
 </svelte:head>
 
 <main data-reveal class="nu-container grid grid-cols-1 gap-12 py-10">
@@ -129,18 +113,14 @@
 	<section data-reveal class="grid gap-4">
 		<h2 class="nu-heading text-xl">Logo proyekmu</h2>
 		<p class="nu-page-description">
-			Tiap proyek membawa logonya sendiri; brand kit mengatur cara memasangnya. Kotak di bawah
-			mewakili mark proyekmu.
+			Pilih varian logo yang terlihat jelas di atas latar proyekmu. Contoh ini memakai logo Star 9
+			UI dengan bintang berujung sembilan.
 		</p>
 		<div data-reveal class="grid gap-4 sm:grid-cols-3">
 			{#each logoGrounds as ground (ground.label)}
 				<figure class="nu-card overflow-hidden">
 					<div class="grid h-32 place-items-center" style:background={ground.bg}>
-						<span class="nu-logo" style:color={ground.fg}>
-							<span class="size-5 rounded-sm" style:background={ground.mark} aria-hidden="true"
-							></span>
-							Nama Proyek
-						</span>
+						<Logo color={ground.color} wordmark={false} size={64} />
 					</div>
 					<figcaption class="border-t border-(--nu-line) p-3 text-sm">{ground.label}</figcaption>
 				</figure>

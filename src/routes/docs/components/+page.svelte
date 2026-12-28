@@ -11,14 +11,14 @@
 </script>
 
 <svelte:head>
-	<title>Komponen · Design System 9</title>
+	<title>Komponen · Star 9 UI</title>
 </svelte:head>
 
 <main data-reveal class="grid min-w-0 content-start gap-10">
 	<PageHeader
 		eyebrow="Dokumentasi"
 		title="Komponen"
-		description="{docs.length} komponen dan pola NU UI. Buka satu untuk mengatur props-nya, lalu salin kodenya."
+		description="{docs.length} komponen dan pola Star 9 UI. Buka satu untuk mengatur props-nya, lalu salin kodenya."
 	/>
 
 	{#each categories as category (category.name)}
