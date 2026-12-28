@@ -333,3 +333,67 @@ test('component guides keep the active section and support effect search', async
 	await page.getByRole('tab', { name: 'Kode' }).click();
 	await expect(page.locator('#pasang pre')).toContainText('/r/blur-text.json');
 });
+
+test('Hero Section keeps the selected layout in the preview, code and Markdown', async ({
+	page
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/docs/components', { waitUntil: 'networkidle' });
+	const catalog = page.getByRole('main');
+	await expect(catalog.locator('.nu-hero-split img')).toBeVisible();
+	await catalog.getByRole('link', { name: 'Hero Section', exact: true }).click();
+	const preview = page.locator('#pratinjau');
+	const gallery = page.locator('#pilihan');
+	await expect(gallery.getByRole('link')).toHaveCount(12);
+	await preview.getByText('Lihat rute').click();
+	await expect(preview.getByText(/Balai desa/)).toBeVisible();
+	await preview.getByRole('link', { name: 'Layout sebelumnya' }).click();
+	await expect(preview.locator('.nu-hero-banner')).toBeVisible();
+	await preview.getByRole('link', { name: 'Layout berikutnya' }).click();
+	await expect(preview.locator('.nu-hero-split')).toBeVisible();
+	await preview.getByRole('button', { name: 'Ponsel' }).click();
+	await expect(preview.locator('.nu-hero')).toHaveCSS('width', '375px');
+	await gallery.getByRole('link', { name: 'Ilustrasi kiri' }).click();
+	await expect(preview.getByRole('img', { name: 'Laptop terbuka' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Buka Markdown' })).toHaveAttribute(
+		'href',
+		/hero-section\.md\?layout=reverse$/
+	);
+	await preview.getByRole('link', { name: 'Lihat kode' }).click();
+	await expect(page.locator('#pasang pre')).toContainText('/r/illustration-react.json');
+	await expect(page.locator('#props pre')).toContainText('media?: ReactNode');
+	await expect(page.locator('#contoh pre')).toContainText('layout="reverse"');
+	await page.getByLabel('Framework').selectOption('Svelte');
+	await expect(page.locator('#pasang pre')).toContainText('/r/hero-section.json');
+	await expect(page.locator('#contoh pre')).toContainText('Illustration.svelte');
+	await expect(page.locator('#props pre')).toContainText('media?: Snippet');
+	await page.getByLabel('Layout hero').selectOption('search');
+	await expect(page.locator('#contoh pre')).toContainText('layout="search"');
+	await expect(page.locator('#pasang pre')).not.toContainText('/r/illustration.json');
+	await page.getByRole('tab', { name: 'Penggunaan' }).click();
+	await expect(page).toHaveURL(/hero-section\?layout=search$/);
+	await preview.getByRole('searchbox').fill('email');
+	await expect(preview.getByRole('status')).toContainText('Mengganti alamat email');
+	await expect(preview.getByRole('status')).not.toContainText('Mengubah kata sandi');
+});
+
+test('Hero Section opens a shared layout on a phone and validates the example form', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 360, height: 800 });
+	await page.goto('/docs/components/hero-section?layout=form', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const email = preview.getByLabel('Alamat email');
+	const submit = preview.getByRole('button', { name: 'Berlangganan' });
+	await email.fill('email');
+	await submit.click();
+	await expect(email).toBeFocused();
+	await email.fill('contoh@example.org');
+	await submit.click();
+	await expect(preview.getByRole('status')).toContainText('tidak disimpan');
+	await preview.getByRole('button', { name: 'Coba lagi' }).click();
+	await expect(email).toHaveValue('');
+	await page.locator('#pilihan').getByRole('link', { name: 'Galeri' }).click();
+	await expect(preview.getByRole('img')).toHaveCount(3);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});

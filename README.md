@@ -17,6 +17,7 @@ npx shadcn@latest add <URL>/r/styles.json         # gaya dan aturan saja (HTML)
 | Item                                                                                                        | Isi                                      |
 | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | `all`                                                                                                       | semua di bawah ini                       |
+| `hero-section`                                                                                              | hero dengan 12 layout web                |
 | `alert`, `badge`, `button`, `card`, `dialog`, `empty-state`, `field`, `illustration`, `logo`, `page-header` | komponen Svelte, beserta gaya dan aturan |
 | `styles`                                                                                                    | `tokens.css`, `components.css`, aturan   |
 | `fonts`                                                                                                     | Sora, Geist, Geist Mono                  |
@@ -34,6 +35,16 @@ npx shadcn@latest add <URL>/r/styles.json         # gaya dan aturan saja (HTML)
 - SwiftUI (iOS 16+, macOS 13+): file masuk ke `NuUI/`. Jetpack Compose (Material 3): ke `nu-ui/`,
   package `id.nu.ui`. Keduanya memakai font sistem, dan `Illustration` tidak tersedia.
 - Komponen Svelte (`all`, `button`, dan lainnya) butuh Svelte 5.29+ dan dipakai situs ini sendiri.
+
+## Hero Section
+
+Buka `/docs/components/hero-section` untuk memilih layout, mencoba tampilan ponsel, dan
+menyalin kode React atau Svelte. Tautan seperti `/docs/components/hero-section?layout=gallery`
+langsung membuka contoh yang dipilih. SwiftUI dan Compose menyediakan `centered`, `split`,
+`reverse`, `showcase`, dan `banner`.
+
+Ganti gambar, tautan, dan data contoh sesuai kebutuhan. Formulir buletin hanya menyimulasikan
+pengiriman. Lihat [catatan aset hero](docs/aset-hero.md) untuk asal gambar.
 
 ## Aturan
 

@@ -2,6 +2,7 @@
 	import type { Component } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { PageHeader } from '#lib';
+	import HeroThumbnail from './HeroThumbnail.svelte';
 	import { categories, docs } from '../docs';
 
 	const previews = import.meta.glob<Component>('../examples/*.svelte', {
@@ -31,15 +32,21 @@
 						<!-- a picture of the component: not focusable, not read out, clicks go to the link -->
 						<!-- effects have no picture: hundreds of live canvases would stall the page -->
 						{#if Preview}
-						<div
-							class="pointer-events-none grid h-44 place-items-center overflow-hidden border-b border-(--nu-line) bg-(--nu-stone)/50"
-							inert
-							aria-hidden="true"
-						>
-							<div class="w-[150%] origin-center scale-[0.6] p-4">
-								<Preview />
+							<div
+								class="pointer-events-none grid h-44 place-items-center overflow-hidden border-b border-(--nu-line) bg-(--nu-stone)/50"
+								inert
+								aria-hidden="true"
+							>
+								{#if doc.name === 'hero-section'}
+									<div class="w-[90%] max-w-80">
+										<HeroThumbnail {Preview} />
+									</div>
+								{:else}
+									<div class="w-[150%] origin-center scale-[0.6] p-4">
+										<Preview />
+									</div>
+								{/if}
 							</div>
-						</div>
 						{/if}
 						<div class="p-4">
 							<a

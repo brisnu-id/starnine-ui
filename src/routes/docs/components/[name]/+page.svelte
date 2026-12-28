@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { afterNavigate, replaceState } from '$app/navigation';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { tick } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
@@ -35,6 +35,7 @@
 	const sections = $derived({
 		preview: [
 			['pratinjau', 'Pratinjau'],
+			...(data.layout ? [['pilihan', 'Pilihan layout']] : []),
 			...(isButton
 				? [
 						['varian', 'Varian tombol'],
@@ -70,7 +71,12 @@
 	function select(next: Tab, fromFooter = false) {
 		if (tab === next) return;
 		if (page.url.hash)
-			void replaceState(resolve('/docs/components/[name]', { name: data.doc.name }), page.state);
+			void goto(
+				data.layout
+					? resolve(`/docs/components/[name]?layout=${data.layout}`, { name: data.doc.name })
+					: resolve('/docs/components/[name]', { name: data.doc.name }),
+				{ state: page.state, shallow: true, replace: true }
+			);
 		tab = next;
 		const control = document.getElementById('tab-' + tab);
 		control?.focus({ preventScroll: true });
@@ -92,6 +98,7 @@
 	title={data.doc.title}
 	description={data.doc.description}
 	component={data.doc.name}
+	layout={data.layout}
 	eyebrow={[data.doc.effect ? 'Efek' : 'Komponen', category]}
 	sections={sections[tab]}
 >
@@ -149,6 +156,7 @@
 				{#if isButton}<ButtonUsage bind:values={settings.button} />
 				{:else if !data.doc.effect || tab === 'preview'}<ComponentUsage
 						doc={data.doc}
+						layout={data.layout}
 						{category}
 						bind:values={settings[data.doc.name]}
 					/>{/if}

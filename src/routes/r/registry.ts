@@ -71,6 +71,10 @@ export const components: Record<string, [string, string]> = {
 	dialog: ['Dialog', 'Dialog modal dari elemen dialog bawaan browser.'],
 	'empty-state': ['EmptyState', 'Keadaan kosong dengan ajakan bertindak.'],
 	field: ['Field', 'Label, petunjuk, dan pesan salah untuk input, select, atau textarea.'],
+	'hero-section': [
+		'HeroSection',
+		'Pilih dari 12 layout untuk halaman depan situsmu. Coba tiap contoh dan salin kodenya.'
+	],
 	illustration: ['Illustration', 'Enam ilustrasi garis isometrik yang bergerak mengikuti pointer.'],
 	logo: ['Logo', 'Logo Star 9 UI dalam empat varian warna.'],
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']

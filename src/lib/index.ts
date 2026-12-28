@@ -6,6 +6,7 @@ export { default as Combobox } from './components/Combobox.svelte';
 export { default as Dialog } from './components/Dialog.svelte';
 export { default as EmptyState } from './components/EmptyState.svelte';
 export { default as Field } from './components/Field.svelte';
+export { default as HeroSection } from './components/HeroSection.svelte';
 export { default as Illustration } from './components/Illustration.svelte';
 export { default as Logo } from './components/Logo.svelte';
 export { default as PageHeader } from './components/PageHeader.svelte';

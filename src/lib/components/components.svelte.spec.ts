@@ -5,6 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import Combobox from './Combobox.svelte';
 import Dialog from './Dialog.svelte';
 import Field from './Field.svelte';
+import HeroSection from './HeroSection.svelte';
 import Illustration from './Illustration.svelte';
 
 type Control = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: true };
@@ -97,6 +98,24 @@ describe('Dialog', () => {
 		expect(dialog().matches(':modal')).toBe(true);
 		await screen.rerender({ open: false });
 		await expect.poll(() => dialog().open).toBe(false);
+	});
+});
+
+describe('HeroSection', () => {
+	it('centers the main title by default and accepts actions and media in a split layout', async () => {
+		const hero = await render(HeroSection, { title: 'Wisata desa' });
+		await expect.element(page.getByRole('heading', { level: 1 })).toHaveTextContent('Wisata desa');
+		expect(document.querySelector('.nu-hero-centered')).not.toBeNull();
+		expect(document.querySelector('.nu-hero-media')).toBeNull();
+		await hero.rerender({
+			layout: 'split',
+			heading: 'h2',
+			actions: createRawSnippet(() => ({ render: () => '<button>Daftar</button>' })),
+			media: createRawSnippet(() => ({ render: () => '<p>Rute</p>' }))
+		});
+		await expect.element(page.getByRole('heading', { level: 2 })).toBeVisible();
+		await expect.element(page.getByRole('button', { name: 'Daftar' })).toBeVisible();
+		expect(document.querySelector('.nu-hero-split .nu-hero-media')?.textContent).toBe('Rute');
 	});
 });
 

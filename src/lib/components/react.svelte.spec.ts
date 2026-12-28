@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import Combobox from './Combobox';
 import Dialog from './Dialog';
+import HeroSection from './HeroSection';
 
 function mount(node: React.ReactNode) {
 	const container = document.body.appendChild(document.createElement('div'));
@@ -16,6 +17,22 @@ function mount(node: React.ReactNode) {
 }
 
 describe('React components', () => {
+	it('renders a HeroSection with the requested heading, media and action', async () => {
+		const unmount = mount(
+			createElement(HeroSection, {
+				layout: 'reverse',
+				title: 'Wisata desa',
+				heading: 'h2',
+				media: createElement('p', null, 'Rute'),
+				actions: createElement('button', null, 'Daftar')
+			})
+		);
+		await expect.element(page.getByRole('heading', { level: 2 })).toHaveTextContent('Wisata desa');
+		await expect.element(page.getByRole('button', { name: 'Daftar' })).toBeVisible();
+		expect(document.querySelector('.nu-hero-reverse .nu-hero-media')?.textContent).toBe('Rute');
+		unmount();
+	});
+
 	it('searches and picks a Combobox option with the keyboard', async () => {
 		const picked: string[] = [];
 		const unmount = mount(

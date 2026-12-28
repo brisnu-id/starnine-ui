@@ -15,6 +15,7 @@
 		description,
 		eyebrow,
 		component,
+		layout,
 		tabs,
 		artwork,
 		navigation,
@@ -26,6 +27,7 @@
 		description: string;
 		eyebrow: [string, string];
 		component?: string;
+		layout?: string;
 		tabs?: Snippet;
 		artwork?: Snippet;
 		navigation: Snippet;
@@ -37,9 +39,12 @@
 	const code = 'm7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18';
 	const shortcuts = $derived([
 		{
-			href: component
-				? resolve('/docs/components/[name].md', { name: component })
-				: resolve('/docs.md'),
+			href:
+				component && layout
+					? resolve(`/docs/components/[name].md?layout=${layout}`, { name: component })
+					: component
+						? resolve('/docs/components/[name].md', { name: component })
+						: resolve('/docs.md'),
 			icon: file,
 			title: 'Buka Markdown'
 		},

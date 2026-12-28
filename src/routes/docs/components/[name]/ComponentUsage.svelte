@@ -4,6 +4,8 @@
 	import GuideIcon from '../../GuideIcon.svelte';
 	import Customize from '../../Customize.svelte';
 	import Playground from '../../Playground.svelte';
+	import HeroGallery from './HeroGallery.svelte';
+	import type { HeroLayout } from '../../hero';
 	import { playgrounds, type Values } from '../../playground';
 	import type { Doc } from '../../docs';
 	import { guidance } from './guidance';
@@ -11,8 +13,9 @@
 	let {
 		doc,
 		category,
+		layout,
 		values = $bindable()
-	}: { doc: Doc; category: string; values: Values } = $props();
+	}: { doc: Doc; category: string; layout?: HeroLayout; values: Values } = $props();
 	const previews = import.meta.glob<Component>('../../examples/*.svelte', {
 		import: 'default',
 		eager: true
@@ -25,49 +28,53 @@
 	let editing = $state(false);
 </script>
 
-<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview" class:effect={doc.effect}>
-	<div class="tools">
-		<button onclick={() => replay++}>
-			<GuideIcon path="M3 11a9 9 0 1 1 2 7M3 4v7h7" size={16} />Ulangi
-		</button>
-		{#if playground}
-			<button
-				aria-expanded={editing}
-				aria-controls="pengaturan"
-				onclick={() => (editing = !editing)}
-			>
-				<GuideIcon
-					size={16}
-					path="M3 6h3m5 0h10M3 18h10m5 0h3M11 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"
-				/>
-				{editing ? 'Tutup' : 'Atur'}
+{#if layout}
+	<HeroGallery {layout} />
+{:else}
+	<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview" class:effect={doc.effect}>
+		<div class="tools">
+			<button onclick={() => replay++}>
+				<GuideIcon path="M3 11a9 9 0 1 1 2 7M3 4v7h7" size={16} />Ulangi
 			</button>
-		{/if}
-	</div>
-	{#key replay}
-		<div class="demo switch-in">
-			{#if doc.effect}
-				{#if browser}
-					{#await effects[`../../effects/${doc.name}.svelte`]()}
-						<span role="status">Memuat contoh…</span>
-					{:then Effect}
-						<Effect />
-					{:catch}
-						<p>Contoh gagal dimuat. Pilih Ulangi untuk mencoba lagi.</p>
-					{/await}
-				{/if}
-			{:else if playground && editing}
-				<Playground name={doc.name} {values} />
-			{:else}
-				<Preview />
+			{#if playground}
+				<button
+					aria-expanded={editing}
+					aria-controls="pengaturan"
+					onclick={() => (editing = !editing)}
+				>
+					<GuideIcon
+						size={16}
+						path="M3 6h3m5 0h10M3 18h10m5 0h3M11 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"
+					/>
+					{editing ? 'Tutup' : 'Atur'}
+				</button>
 			{/if}
 		</div>
-	{/key}
-</section>
-{#if playground}
-	<div id="pengaturan" hidden={!editing}>
-		{#if editing}<Customize {playground} bind:values />{/if}
-	</div>
+		{#key replay}
+			<div class="demo switch-in">
+				{#if doc.effect}
+					{#if browser}
+						{#await effects[`../../effects/${doc.name}.svelte`]()}
+							<span role="status">Memuat contoh…</span>
+						{:then Effect}
+							<Effect />
+						{:catch}
+							<p>Contoh gagal dimuat. Pilih Ulangi untuk mencoba lagi.</p>
+						{/await}
+					{/if}
+				{:else if playground && editing}
+					<Playground name={doc.name} {values} />
+				{:else}
+					<Preview />
+				{/if}
+			</div>
+		{/key}
+	</section>
+	{#if playground}
+		<div id="pengaturan" hidden={!editing}>
+			{#if editing}<Customize {playground} bind:values />{/if}
+		</div>
+	{/if}
 {/if}
 
 <section id="panduan">

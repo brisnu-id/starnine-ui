@@ -624,6 +624,278 @@ input.nu-switch:disabled {
 	gap: 8px;
 }
 
+/* Hero section. Respond to the available space, including inside a page builder or preview. */
+.nu-hero {
+	container: nu-hero / inline-size;
+	width: 100%;
+	min-width: 0;
+}
+.nu-hero-inner {
+	--nu-hero-space: clamp(20px, 5cqi, 76px);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: var(--nu-hero-space);
+	padding: var(--nu-hero-space);
+	color: var(--nu-ink);
+	background: var(--nu-canvas);
+	overflow-wrap: anywhere;
+}
+.nu-hero-copy {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(12px, 2cqi, 24px);
+}
+.nu-hero-copy .nu-label-mono {
+	color: var(--nu-brand-800);
+	margin-bottom: 12px;
+	font-weight: 500;
+}
+.nu-hero-title {
+	margin: 0;
+	font: 600 clamp(1.875rem, 5.4cqi, 4.75rem) / 1.09 var(--nu-font-heading);
+	letter-spacing: -0.055em;
+	text-wrap: balance;
+}
+.nu-hero-description {
+	margin: 0;
+	max-width: 52ch;
+	font: 400 clamp(0.9375rem, 2cqi, 1.25rem) / 1.55 var(--nu-font-sans);
+	color: var(--nu-ink-soft);
+	text-wrap: pretty;
+}
+.nu-hero-copy .nu-actions {
+	gap: 10px;
+	margin-top: 6px;
+}
+.nu-hero-copy .nu-btn {
+	max-width: 100%;
+}
+.nu-hero-media {
+	min-width: 0;
+}
+.nu-hero-media > :is(img, video) {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--nu-radius-card);
+	object-fit: cover;
+}
+
+/* Full-width title with an optional mark above, or a product below. */
+:is(.nu-hero-centered, .nu-hero-showcase, .nu-hero-stats, .nu-hero-search) .nu-hero-copy {
+	justify-items: center;
+	text-align: center;
+	max-width: 50rem;
+	margin-inline: auto;
+}
+:is(.nu-hero-centered, .nu-hero-showcase, .nu-hero-stats, .nu-hero-search) .nu-actions {
+	justify-content: center;
+}
+.nu-hero-centered,
+.nu-hero-search {
+	padding-block: clamp(40px, 9cqi, 124px);
+	gap: 24px;
+}
+.nu-hero-centered .nu-hero-media {
+	order: -1;
+	justify-self: center;
+}
+.nu-hero-showcase {
+	background: var(--nu-brand-50);
+	padding-bottom: 0;
+}
+.nu-hero-showcase .nu-hero-media > img {
+	border-radius: var(--nu-radius-card) var(--nu-radius-card) 0 0;
+	border: 1px solid var(--nu-line);
+	border-bottom: 0;
+	box-sizing: border-box;
+}
+.nu-hero-search {
+	background: var(--nu-stone);
+}
+.nu-hero-search .nu-hero-media {
+	width: min(100%, 34rem);
+	margin-inline: auto;
+}
+
+/* Photo, illustration, contact panel and mosaic. */
+.nu-hero-split {
+	padding: 0;
+	gap: 0;
+}
+.nu-hero-split .nu-hero-copy {
+	padding: var(--nu-hero-space);
+}
+.nu-hero-split .nu-hero-media > :is(img, video) {
+	border-radius: 0;
+}
+.nu-hero-reverse .nu-hero-media {
+	max-width: 26rem;
+	width: 100%;
+	justify-self: center;
+}
+.nu-hero-form {
+	background: var(--nu-brand-50);
+}
+.nu-hero-form .nu-hero-media {
+	background: var(--nu-canvas);
+	border: 1px solid var(--nu-line);
+	border-radius: var(--nu-radius-card);
+	padding: clamp(16px, 3cqi, 40px);
+}
+.nu-hero-gallery .nu-hero-media {
+	display: grid;
+	grid-template-columns: 1.25fr 1fr;
+	grid-template-rows: 1fr 1fr;
+	gap: clamp(6px, 1cqi, 14px);
+	aspect-ratio: 1.25;
+}
+.nu-hero-gallery .nu-hero-media > * {
+	min-width: 0;
+	min-height: 0;
+	height: 100%;
+}
+.nu-hero-gallery .nu-hero-media a > img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: var(--nu-radius-card);
+}
+.nu-hero-gallery .nu-hero-media > :first-child {
+	grid-row: span 2;
+}
+
+/* Full-bleed media behind the copy or a solid, offset panel. */
+.nu-hero-cover,
+.nu-hero-overlap {
+	position: relative;
+	isolation: isolate;
+	min-height: clamp(20rem, 50cqi, 46rem);
+	box-sizing: border-box;
+}
+:is(.nu-hero-cover, .nu-hero-overlap) .nu-hero-media {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+}
+:is(.nu-hero-cover, .nu-hero-overlap) .nu-hero-media > :is(img, video) {
+	height: 100%;
+	border-radius: 0;
+}
+.nu-hero-cover {
+	align-items: end;
+	background: var(--nu-ink);
+}
+.nu-hero-cover .nu-hero-media {
+	opacity: 0.44;
+}
+.nu-hero-cover .nu-hero-copy {
+	max-width: 38rem;
+}
+.nu-hero-overlap {
+	align-items: end;
+	padding-top: 10rem;
+}
+.nu-hero-overlap .nu-hero-copy {
+	background: var(--nu-canvas);
+	padding: clamp(20px, 4cqi, 56px);
+	border-radius: var(--nu-radius-card);
+}
+.nu-hero-overlap .nu-hero-media {
+	bottom: 24%;
+}
+.nu-hero-banner,
+.nu-hero-stats {
+	background: var(--nu-brand-900);
+}
+:is(.nu-hero-cover, .nu-hero-stats, .nu-hero-banner) :is(.nu-hero-title, .nu-hero-description) {
+	color: var(--nu-canvas);
+}
+:is(.nu-hero-cover, .nu-hero-stats, .nu-hero-banner) .nu-label-mono {
+	color: var(--nu-brand-100);
+}
+:is(.nu-hero-cover, .nu-hero-stats, .nu-hero-banner) .nu-btn:focus-visible {
+	outline-color: var(--nu-canvas);
+}
+.nu-hero-stats dl {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	text-align: center;
+	margin: 0;
+	padding-top: var(--nu-hero-space);
+	border-top: 1px solid var(--nu-brand-700);
+}
+.nu-hero-stats dl > div {
+	display: flex;
+	flex: 1 1 7rem;
+	flex-direction: column-reverse;
+	gap: 4px;
+	color: var(--nu-brand-100);
+	font: 400 14px/1.5 var(--nu-font-sans);
+}
+.nu-hero-stats dd {
+	color: var(--nu-canvas);
+	margin: 0;
+	font: 600 clamp(1.5rem, 4cqi, 3.25rem) / 1.2 var(--nu-font-heading);
+	letter-spacing: -0.04em;
+}
+.nu-hero-editorial .nu-hero-media > img {
+	aspect-ratio: 3;
+}
+.nu-hero-banner .nu-hero-title {
+	font-size: clamp(1.5rem, 3.8cqi, 3rem);
+}
+
+@container nu-hero (min-width: 40rem) {
+	:is(.nu-hero-split, .nu-hero-reverse, .nu-hero-gallery, .nu-hero-form):has(> .nu-hero-media) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.nu-hero-split .nu-hero-media {
+		align-self: stretch;
+		position: relative;
+		min-height: clamp(20rem, 45cqi, 42rem);
+	}
+	.nu-hero-split .nu-hero-media > :is(img, video) {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+	}
+	.nu-hero-reverse .nu-hero-media {
+		order: -1;
+	}
+	.nu-hero-overlap {
+		padding-block: var(--nu-hero-space);
+		align-items: center;
+		background: var(--nu-brand-50);
+	}
+	.nu-hero-overlap .nu-hero-media {
+		inset: 0 0 0 40%;
+	}
+	.nu-hero-overlap .nu-hero-copy {
+		max-width: 46%;
+	}
+	.nu-hero-editorial .nu-hero-copy:has(> :nth-child(2)) {
+		grid-template-columns: 1.1fr 1fr;
+		column-gap: var(--nu-hero-space);
+		align-items: center;
+	}
+	.nu-hero-editorial .nu-hero-copy > :first-child {
+		grid-row: span 2;
+	}
+	.nu-hero-banner .nu-hero-copy:has(.nu-actions) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+		align-items: center;
+	}
+	.nu-hero-banner .nu-actions {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		margin-top: 0;
+	}
+}
+
 /* Table: wrap in <div class="nu-card nu-table-wrap"> */
 .nu-table-wrap {
 	overflow-x: auto;

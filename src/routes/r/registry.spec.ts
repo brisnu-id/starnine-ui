@@ -24,7 +24,11 @@ describe('registry', () => {
 				);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(21);
+		expect(items.all.files).toHaveLength(22);
+		for (const platform of ['', '-react', '-swift', '-kotlin'])
+			expect(items['all' + platform].files).toContainEqual(
+				items['hero-section' + platform].files[0]
+			);
 		expect(items.all.files).toContainEqual(items['date-picker'].files[0]);
 		expect(items.illustration.files.map((file) => file.target)).toContain(
 			'~/src/lib/nu-ui/components/illustrations.js'

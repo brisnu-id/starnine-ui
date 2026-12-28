@@ -161,6 +161,30 @@ const guides: Record<string, Guidance> = {
 		access:
 			'Gunakan tingkat judul yang sesuai dengan halaman. Hindari meletakkan tombol di dalam tautan yang membungkus seluruh kartu.'
 	},
+	'hero-section': {
+		parts: [
+			[
+				'Layout',
+				'Pilih tata letak di galeri. Buka tab Kode untuk menyalin contoh yang sedang dipilih. Tanpa prop layout, isi tampil rata tengah.'
+			],
+			[
+				'Judul',
+				'Gunakan title untuk pesan utama. Tambahkan eyebrow untuk kategori dan description untuk penjelasan singkat.'
+			],
+			[
+				'Aksi',
+				'Isi actions dengan tautan atau tombol. Sesuaikan tujuan tautan, data, dan proses pengiriman formulir dengan aplikasimu.'
+			],
+			[
+				'Media',
+				'Isi media dengan gambar, ilustrasi, atau formulir. Galeri memakai tiga gambar. Layout dua kolom akan bertumpuk saat ruangnya sempit.'
+			]
+		],
+		good: 'Pilih satu ajakan yang jelas, seperti “Lihat rute” untuk halaman wisata.',
+		avoid: 'Menaruh judul di dalam gambar atau memberi semua tombol penekanan yang sama.',
+		access:
+			'Judul memakai h1 secara bawaan. Pilih heading="h2" jika halaman sudah memiliki judul utama. Beri gambar informatif teks alternatif, kosongkan alt untuk gambar dekoratif, dan periksa kontras teks di atas foto.'
+	},
 	'page-header': {
 		parts: [
 			['Konteks', 'Tampilkan nama bagian induk bila membantu orientasi.'],

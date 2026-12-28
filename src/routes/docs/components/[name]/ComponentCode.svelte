@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { heroLayouts } from '../../hero';
 	import { tailwindNote } from '../../docs';
 	import GuideCode from '../../GuideCode.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';
@@ -95,9 +98,41 @@ export function SaveButton({ saving }: { saving: boolean }) {
 	</GuideCode>
 </section>
 <section id="contoh">
-	<h2>Contoh penggunaan</h2>
+	{#if data.layout && web}
+		<div class="heading">
+			<h2>Contoh penggunaan</h2>
+			<label>
+				<select
+					aria-label="Layout hero"
+					value={data.layout}
+					onchange={(event) =>
+						void goto(
+							resolve(`/docs/components/[name]?layout=${event.currentTarget.value}#contoh`, {
+								name: 'hero-section'
+							}),
+							{ reset: false, replace: true }
+						)}
+				>
+					{#each Object.entries(heroLayouts) as [id, label] (id)}
+						<option value={id}>{label}</option>
+					{/each}
+				</select>
+				<GuideIcon path="m6 9 6 6 6-6" size={14} />
+			</label>
+		</div>
+		<p>
+			Ganti teks, tautan, dan media sesuai kebutuhan. Gunakan <code>heading="h1"</code> untuk judul utama
+			halaman.
+		</p>
+	{:else}
+		<h2>Contoh penggunaan</h2>
+		{#if data.layout}<p>
+				Contoh {platform} memakai layout split. Pilihan lainnya adalah centered, reverse, showcase, dan
+				banner.
+			</p>{/if}
+	{/if}
 	{#if isButton}<p>Gunakan loading saat formulir diproses untuk mencegah pengiriman ganda.</p>{/if}
-	{#key platform}
+	{#key platform + (data.layout ?? '')}
 		<div class="switch-in">
 			<GuideCode
 				filename={isButton && platform === 'React'
@@ -108,7 +143,9 @@ export function SaveButton({ saving }: { saving: boolean }) {
 			/>
 		</div>
 	{/key}
-	{#if !isButton && web && /\bclass(Name)?=/.test(current.example.code)}<p>{tailwindNote}</p>{/if}
+	{#if !isButton && !data.layout && web && /\bclass(Name)?=/.test(current.example.code)}<p>
+			{tailwindNote}
+		</p>{/if}
 </section>
 {#if isButton}
 	<section id="props">
@@ -160,7 +197,13 @@ export function SaveButton({ saving }: { saving: boolean }) {
 			{#if !web}<p>
 					Berikut referensi properti React. Untuk {platform}, lihat contoh penggunaan di atas.
 				</p>{/if}
-			<GuideCode filename="Props.ts" code={data.props.code} label="Salin properti" />
+			<GuideCode
+				filename="Props.ts"
+				code={platform === 'Svelte' && data.doc.svelteProps
+					? data.doc.svelteProps
+					: data.props.code}
+				label="Salin properti"
+			/>
 		</section>
 	{/if}
 	{#if data.doc.classes}
@@ -187,7 +230,8 @@ export function SaveButton({ saving }: { saving: boolean }) {
 {/if}
 
 <style>
-	#contoh h2,
+	#contoh > h2,
+	#contoh .heading,
 	#props h2 {
 		margin-bottom: 20px;
 	}
@@ -202,6 +246,7 @@ export function SaveButton({ saving }: { saving: boolean }) {
 	}
 	.heading {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 24px;
 	}

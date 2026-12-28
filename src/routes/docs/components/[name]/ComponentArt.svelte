@@ -16,6 +16,7 @@
 		badge: 'M4 7h16v10H4zM8 12h8',
 		'empty-state': 'M3 13l4-9h10l4 9v7H3ZM3 13h6l1 3h4l1-3h6',
 		card: 'M3 4h18v16H3zM3 9h18M7 14h5',
+		'hero-section': 'M2 4h20v16H2zM5 8h5M5 11h3M5 15h4M13 8h6v8h-6z',
 		'page-header': 'M3 5h18M3 10h10M3 15h6',
 		table: 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16',
 		nav: 'M3 4h18v16H3zM11 4v16M6 9h2m-2 4h2'
@@ -42,6 +43,18 @@
 					<GuideIcon path="m6 9 6 6 6-6" />
 				</span>{/if}
 		</div>
+	{:else if name === 'hero-section'}
+		<svg viewBox="0 0 270 96" fill="currentColor" class="hero-art" aria-hidden="true">
+			<rect x="8" y="8" width="32" height="4" rx="2" />
+			<path fill="var(--nu-ink)" d="M8 21h100v7H8zm0 11h77v7H8z" />
+			<path fill="var(--nu-line-strong)" d="M8 48h103v4H8zm0 8h84v4H8z" />
+			<rect x="8" y="70" width="54" height="17" rx="3" />
+			<path stroke="white" stroke-width="2" d="M22 78.5h26" />
+			<rect x="132" width="138" height="96" fill="var(--nu-brand-50)" rx="3" />
+			<circle cx="228" cy="26" r="12" fill="var(--nu-brand-300)" />
+			<path d="M132 85l45-49 54 60h-99z" fill="var(--nu-brand-400)" />
+			<path d="M169 96l58-46 43 36v10z" />
+		</svg>
 	{:else if name === 'badge'}
 		<b>Aktif</b><b class="wait">Menunggu</b><b class="info">Baru</b>
 	{:else if name === 'alert'}
@@ -93,6 +106,11 @@
 <style>
 	.compact {
 		display: none;
+	}
+	.hero-art {
+		color: var(--green);
+		width: 100%;
+		max-height: 114px;
 	}
 	.mini {
 		width: 100%;

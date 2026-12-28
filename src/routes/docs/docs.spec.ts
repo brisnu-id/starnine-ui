@@ -6,6 +6,7 @@ import { highlight } from './highlight.server';
 import { componentDocs, docs, effectDocs, svelteDocs, llms, markdown } from './docs';
 import { effects } from '../r/effects';
 import { playgrounds } from './playground';
+import { heroLayout, heroLayouts, type HeroLayout } from './hero';
 
 const origin = 'https://ui.example';
 // effects are Svelte only: no classes, no React, Swift or Kotlin versions
@@ -29,6 +30,38 @@ describe('docs', () => {
 		expect(examples.map((example) => example.framework)).toEqual(['Svelte']);
 		expect(examples[0].code).toContain("from '#lib/nu-ui/components/DatePicker.svelte'");
 		expect(markdown(date, examples, origin)).toContain(origin + '/r/date-picker.json');
+	});
+
+	it('pairs each hero preview with installable React and Svelte examples', async () => {
+		const hero = docs.find((doc) => doc.name === 'hero-section')!;
+		expect(heroLayout('constructor')).toBe('split');
+		expect(Object.keys(heroLayouts)).toHaveLength(12);
+		for (const layout of Object.keys(heroLayouts) as HeroLayout[]) {
+			const examples = await examplesFor(hero, layout, origin);
+			const [react, svelte] = examples;
+			expect(react.framework).toBe('React');
+			expect(svelte.framework).toBe('Svelte');
+			expect(react.install).toContain('hero-section-react');
+			expect(svelte.install).toContain('hero-section');
+			expect(react.install).toEqual(svelte.install.map((name) => name + '-react'));
+			expect(svelte.code).toContain("from '#lib/nu-ui/components/HeroSection.svelte'");
+			for (const { code, install, language } of [react, svelte]) {
+				expect(code).toContain(`layout="${layout}"`);
+				expect(code).not.toMatch(/(?:src|href)="\//);
+				const installed = install.flatMap((name) => items[name].files.map((file) => file.target));
+				for (const [, component] of code.matchAll(/\/components\/(\w+)(?:\.svelte)?'/g))
+					expect(installed).toContain(`~/src/lib/nu-ui/components/${component}.${language}`);
+			}
+			expect(
+				ts.transpileModule(react.code, {
+					fileName: 'example.tsx',
+					reportDiagnostics: true,
+					compilerOptions: { jsx: ts.JsxEmit.ReactJSX }
+				}).diagnostics,
+				layout
+			).toEqual([]);
+			expect(markdown(hero, examples, origin)).toContain('hero-section.md?layout=' + layout);
+		}
 	});
 
 	it('documents every effect with an example that uses it', () => {
@@ -62,15 +95,22 @@ describe('docs', () => {
 			expect(
 				examples.map((example) => example.framework),
 				doc.name
-			).toEqual(doc.name === 'illustration' ? ['React'] : ['React', 'Swift', 'Kotlin']);
+			).toEqual(
+				doc.name === 'illustration'
+					? ['React']
+					: doc.name === 'hero-section'
+						? ['React', 'Svelte', 'Swift', 'Kotlin']
+						: ['React', 'Swift', 'Kotlin']
+			);
 			const { diagnostics } = ts.transpileModule(examples[0].code, {
 				fileName: 'example.tsx',
 				reportDiagnostics: true,
 				compilerOptions: { jsx: ts.JsxEmit.ReactJSX }
 			});
 			expect(diagnostics, doc.name).toEqual([]);
-			for (const { code, install } of examples) {
-				expect(code, doc.name).not.toMatch(/<!--(\[|\]|\$|-->)|\.svelte/);
+			for (const { code, install, language } of examples) {
+				if (language !== 'svelte')
+					expect(code, doc.name).not.toMatch(/<!--(\[|\]|\$|-->)|\.svelte/);
 				for (const name of install) expect(items[name], name).toBeDefined();
 			}
 		}

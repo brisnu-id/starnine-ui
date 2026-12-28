@@ -6,17 +6,32 @@ import * as babel from 'prettier/plugins/babel';
 import * as estree from 'prettier/plugins/estree';
 import * as htmlPlugin from 'prettier/plugins/html';
 import { format } from 'prettier/standalone';
-import { nativeInstalls, reactInstalls, type Doc, type Example } from './docs';
+import {
+	installed,
+	nativeInstalls,
+	reactInstalls,
+	svelteInstalls,
+	type Doc,
+	type Example
+} from './docs';
+import type { HeroLayout } from './hero';
 
 const components = import.meta.glob<Component>('./examples/*.svelte', {
 	import: 'default',
 	eager: true
 });
-const written = import.meta.glob<string>('/registry/examples/*', {
-	query: '?raw',
-	import: 'default',
-	eager: true
-});
+const written = import.meta.glob<string>(
+	[
+		'/registry/examples/*',
+		'/registry/examples/hero-section/*.tsx',
+		'/src/routes/docs/examples/hero-section/*.svelte'
+	],
+	{
+		query: '?raw',
+		import: 'default',
+		eager: true
+	}
+);
 
 const pretty = async (code: string, parser: 'html' | 'babel') =>
 	(
@@ -44,11 +59,15 @@ const toJsx = (html: string) =>
 		.replace(/(\s)inputmode=/g, '$1inputMode=')
 		.replace(/(\s)checked(?=[\s/>])/g, '$1defaultChecked');
 
-async function build(doc: Doc): Promise<Example[]> {
+async function build(doc: Doc, layout: HeroLayout = 'split', origin = ''): Promise<Example[]> {
 	if (doc.svelteOnly)
 		return [{ framework: 'Svelte', language: 'svelte', code: doc.code, install: doc.install }];
 	const own = (extension: string) => written[`/registry/examples/${doc.name}.${extension}`]?.trim();
-	let react = own('tsx');
+	const hero = doc.name === 'hero-section';
+	const alternate = hero && layout !== 'split';
+	let react = alternate
+		? written[`/registry/examples/hero-section/${layout}.tsx`].trim()
+		: own('tsx');
 	if (!react) {
 		const html = await pretty(toHtml(components[`./examples/${doc.name}.svelte`]), 'html');
 		react = await pretty(`export function Example() { return (${toJsx(html)}); }`, 'babel');
@@ -56,6 +75,17 @@ async function build(doc: Doc): Promise<Example[]> {
 	const examples: Example[] = [
 		{ framework: 'React', language: 'tsx', code: react, install: reactInstalls(react) }
 	];
+	if (hero) {
+		const code = alternate
+			? written[`/src/routes/docs/examples/hero-section/${layout}.svelte`]
+					.trim()
+					.replaceAll('#lib/', installed)
+			: doc.code;
+		examples.push({ framework: 'Svelte', language: 'svelte', code, install: svelteInstalls(code) });
+		// Keep sample images usable when the snippet is pasted into another project.
+		for (const example of examples)
+			example.code = example.code.replace(/(src|href)="\//g, `$1="${origin}/`);
+	}
 	for (const [framework, language, extension] of [
 		['Swift', 'swift', 'swift'],
 		['Kotlin', 'kotlin', 'kt']
@@ -68,7 +98,8 @@ async function build(doc: Doc): Promise<Example[]> {
 
 const cache = new Map<string, Promise<Example[]>>();
 
-export function examplesFor(doc: Doc) {
+export function examplesFor(doc: Doc, layout?: HeroLayout, origin?: string) {
+	if (doc.name === 'hero-section') return build(doc, layout, origin);
 	let examples = cache.get(doc.name);
 	if (!examples) cache.set(doc.name, (examples = build(doc)));
 	return examples;

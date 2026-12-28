@@ -1,5 +1,6 @@
 // The docs pages, the .md pages and llms.txt are all built from this list.
 import type { Language } from './highlight.server';
+import { heroLayouts } from './hero';
 import { FOLDER, components, items, ported, svelteComponents } from '../r/registry';
 
 const examples = import.meta.glob<string>('./examples/*.svelte', {
@@ -19,12 +20,14 @@ export interface Doc {
 	description: string;
 	/** Registry items the Svelte example needs. */
 	install: string[];
-	/** The Svelte usage as it reads in a consumer project; shown for effects only. */
+	/** The Svelte usage as it reads in a consumer project. */
 	code: string;
 	/** For React and plain HTML. */
 	classes: string;
 	/** TypeScript interfaces from the React source (Svelte for effects), empty for CSS-only patterns. */
 	props: string;
+	/** For pages offering both React and Svelte code. */
+	svelteProps?: string;
 	/** A ported effect: Svelte only, no classes, previewed on the client. */
 	effect?: boolean;
 	svelteOnly?: boolean;
@@ -40,6 +43,8 @@ const classes: Record<string, string> = {
 	dialog: 'nu-dialog, nu-dialog-title, di elemen <dialog>',
 	'empty-state': 'nu-empty, nu-empty-title, nu-empty-description',
 	field: 'nu-field, nu-label, nu-input, nu-hint, nu-error',
+	'hero-section':
+		'nu-hero, nu-hero-inner + nu-hero-{layout}, nu-hero-copy, nu-hero-title, nu-hero-description, nu-actions, nu-hero-media',
 	illustration: 'nu-illustration (gambarnya butuh JavaScript: @lucasmarkes/hairline)',
 	logo: 'nu-logo',
 	'page-header': 'nu-page-header, nu-page-title, nu-page-description',
@@ -74,6 +79,7 @@ const symbols: Record<string, RegExp> = {
 	dialog: /\b[Nn]uDialog\b/,
 	'empty-state': /\bNuEmptyState\b/,
 	field: /\b(NuField|NuTextField|nuInput)\b/,
+	'hero-section': /\bNuHero(Section|Layout)\b/,
 	logo: /\bNuLogo(Color)?\b/,
 	'page-header': /\bNuPageHeader\b/
 };
@@ -83,6 +89,12 @@ export function reactInstalls(code: string) {
 		code.includes(`/components/${components[name][0]}'`)
 	);
 	return used.length ? used.map((name) => `${name}-react`) : ['styles'];
+}
+
+export function svelteInstalls(code: string) {
+	return Object.keys(components).filter((item) =>
+		code.includes(`/components/${components[item][0]}.svelte`)
+	);
 }
 
 export function nativeInstalls(code: string, platform: 'swift' | 'kotlin') {
@@ -103,9 +115,7 @@ function doc(name: string, title: string, description: string): Doc {
 	if (!example) throw new Error(`docs: missing example ${name}`);
 	const isComponent = name in components;
 	// an example may use other components too (a Button inside a Card), so install those as well
-	const imported = Object.keys(components).filter((item) =>
-		example.includes(`/components/${components[item][0]}.svelte`)
-	);
+	const imported = svelteInstalls(example);
 	const install = [...new Set([...(isComponent ? [name] : []), ...imported])];
 	return {
 		name,
@@ -114,12 +124,13 @@ function doc(name: string, title: string, description: string): Doc {
 		install: install.length ? install : ['styles'],
 		code: example.trim().replaceAll('#lib/', installed),
 		classes: classes[name],
-		props: isComponent ? interfaces(items[`${name}-react`].files[0].content) : ''
+		props: isComponent ? interfaces(items[`${name}-react`].files[0].content) : '',
+		svelteProps: name === 'hero-section' ? interfaces(items[name].files[0].content) : undefined
 	};
 }
 
 export const componentDocs = Object.entries(components).map(([name, [title, description]]) =>
-	doc(name, title, description)
+	doc(name, name === 'hero-section' ? 'Hero Section' : title, description)
 );
 
 export const svelteDocs: Doc[] = Object.entries(svelteComponents).map(
@@ -166,7 +177,7 @@ const groups: [string, string[]][] = [
 		['form', 'field', 'date-picker', 'combobox', 'input-group', 'choice', 'switch', 'file', 'range']
 	],
 	['Status', ['alert', 'badge', 'empty-state']],
-	['Tata letak', ['card', 'page-header', 'table', 'nav']],
+	['Tata letak', ['card', 'hero-section', 'page-header', 'table', 'nav']],
 	['Brand', ['logo', 'illustration']],
 	...['Teks bergerak', 'Animasi', 'Latar', 'Interaktif', 'Mikro'].map(
 		(category): [string, string[]] => [
@@ -200,15 +211,30 @@ export function markdown(doc: Doc, examples: Example[], origin: string) {
 	return [
 		`# ${doc.title}`,
 		doc.description,
+		...(doc.name === 'hero-section'
+			? [
+					'## Layout web',
+					Object.entries(heroLayouts)
+						.map(
+							([id, label]) =>
+								`- [${label}](${origin}/docs/components/hero-section.md?layout=${id})`
+						)
+						.join('\n'),
+					'Gunakan gambar dan tautan milikmu sendiri. Contoh SwiftUI dan Compose memakai layout split.'
+				]
+			: []),
 		...examples.flatMap(({ framework, language, code, install }) => [
 			`## ${framework}`,
-			...(language === 'swift' || language === 'kotlin' ? [] : [tailwindNote]),
+			...(language === 'swift' || language === 'kotlin' || doc.name === 'hero-section'
+				? []
+				: [tailwindNote]),
 			fence('bash', installCommand(origin, ...install)),
 			fence(language, code)
 		]),
 		...(doc.props
 			? [`## Props (${doc.svelteOnly ? 'Svelte' : 'React'})`, fence('ts', doc.props)]
 			: []),
+		...(doc.svelteProps ? ['## Props (Svelte)', fence('ts', doc.svelteProps)] : []),
 		...(doc.classes ? ['## Class CSS (React atau HTML)', `\`${doc.classes}\``] : []),
 		''
 	].join('\n\n');
