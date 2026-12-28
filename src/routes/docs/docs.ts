@@ -1,6 +1,6 @@
 // The docs pages, the .md pages and llms.txt are all built from this list.
 import type { Language } from './highlight.server';
-import { FOLDER, components, items, ported } from '../r/registry';
+import { FOLDER, components, items, ported, svelteComponents } from '../r/registry';
 
 const examples = import.meta.glob<string>('./examples/*.svelte', {
 	query: '?raw',
@@ -27,6 +27,7 @@ export interface Doc {
 	props: string;
 	/** A ported effect: Svelte only, no classes, previewed on the client. */
 	effect?: boolean;
+	svelteOnly?: boolean;
 }
 
 const classes: Record<string, string> = {
@@ -121,6 +122,16 @@ export const componentDocs = Object.entries(components).map(([name, [title, desc
 	doc(name, title, description)
 );
 
+export const svelteDocs: Doc[] = Object.entries(svelteComponents).map(
+	([name, [title, description]]) => ({
+		...doc(name, title.replace(/([a-z])([A-Z])/g, '$1 $2'), description),
+		install: [name],
+		classes: '',
+		props: interfaces(items[name].files[0].content),
+		svelteOnly: true
+	})
+);
+
 /** Effects whose component and example are both in place. */
 export const effectDocs: Doc[] = ported
 	.filter(({ name }) => effectExamples[`./effects/${name}.svelte`])
@@ -132,7 +143,8 @@ export const effectDocs: Doc[] = ported
 		code: effectExamples[`./effects/${name}.svelte`].trim().replaceAll('#lib/', installed),
 		classes: '',
 		props: interfaces(items[name].files[0].content),
-		effect: true
+		effect: true,
+		svelteOnly: true
 	}));
 
 /** CSS classes without a Svelte component. */
@@ -149,7 +161,10 @@ export const patternDocs = [
 
 const groups: [string, string[]][] = [
 	['Aksi', ['button', 'dialog']],
-	['Isian', ['form', 'field', 'combobox', 'input-group', 'choice', 'switch', 'file', 'range']],
+	[
+		'Isian',
+		['form', 'field', 'date-picker', 'combobox', 'input-group', 'choice', 'switch', 'file', 'range']
+	],
 	['Status', ['alert', 'badge', 'empty-state']],
 	['Tata letak', ['card', 'page-header', 'table', 'nav']],
 	['Brand', ['logo', 'illustration']],
@@ -160,7 +175,7 @@ const groups: [string, string[]][] = [
 		]
 	)
 ];
-const all = [...componentDocs, ...patternDocs, ...effectDocs];
+const all = [...componentDocs, ...svelteDocs, ...patternDocs, ...effectDocs];
 
 /** The sidebar and the gallery, in reading order. */
 export const categories = groups.map(([name, names]) => ({
@@ -191,7 +206,9 @@ export function markdown(doc: Doc, examples: Example[], origin: string) {
 			fence('bash', installCommand(origin, ...install)),
 			fence(language, code)
 		]),
-		...(doc.props ? [`## Props (${doc.effect ? 'Svelte' : 'React'})`, fence('ts', doc.props)] : []),
+		...(doc.props
+			? [`## Props (${doc.svelteOnly ? 'Svelte' : 'React'})`, fence('ts', doc.props)]
+			: []),
 		...(doc.classes ? ['## Class CSS (React atau HTML)', `\`${doc.classes}\``] : []),
 		''
 	].join('\n\n');
@@ -218,6 +235,10 @@ export function llms(origin: string) {
 		'## Komponen (React, Swift, Kotlin)',
 		'',
 		...componentDocs.map(page),
+		'',
+		'## Komponen Svelte',
+		'',
+		...svelteDocs.map(page),
 		'',
 		'## Pola class CSS',
 		'',

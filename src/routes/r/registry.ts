@@ -65,7 +65,7 @@ const brand = ['mark', 'mark-white', 'mark-green', 'mark-ink'].map((name) =>
 export const components: Record<string, [string, string]> = {
 	alert: ['Alert', 'Pemberitahuan di dalam halaman: sukses, info, peringatan, atau gagal.'],
 	badge: ['Badge', 'Label status kecil, selalu dengan teks.'],
-	button: ['Button', 'Tombol dengan empat varian dan keadaan memuat.'],
+	button: ['Button', 'Tombol untuk menjalankan tindakan.'],
 	combobox: ['Combobox', 'Select dengan kotak cari, untuk daftar pilihan yang panjang.'],
 	card: ['Card', 'Kotak bergaris dengan judul dan aksi.'],
 	dialog: ['Dialog', 'Dialog modal dari elemen dialog bawaan browser.'],
@@ -75,6 +75,12 @@ export const components: Record<string, [string, string]> = {
 	logo: ['Logo', 'Logo Star 9 UI dalam empat varian warna.'],
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
+export const svelteComponents = {
+	'date-picker': [
+		'DatePicker',
+		'Pilih satu tanggal dari kalender untuk menentukan jadwal atau tenggat.'
+	]
+} as const;
 const component = (name: string) => lib(`components/${name}.svelte`);
 /** What a component needs besides its own file and the styles. */
 const extras: Record<string, { files: RegistryFile[]; dependencies: string[] }> = {
@@ -195,7 +201,7 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 		...fonts.dependencies
 	]),
 	item('brand', 'Logo', 'Empat varian logo dalam SVG.', brand),
-	...Object.entries(components).map(([name, [svelte, description]]) =>
+	...Object.entries({ ...components, ...svelteComponents }).map(([name, [svelte, description]]) =>
 		item(
 			name,
 			svelte,
@@ -228,7 +234,7 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 		'Semua',
 		'Seluruh library: komponen Svelte, gaya, font, logo, dan aturan.',
 		[
-			...Object.values(components).map(([svelte]) => component(svelte)),
+			...Object.values({ ...components, ...svelteComponents }).map(([svelte]) => component(svelte)),
 			...Object.values(extras).flatMap((extra) => extra.files),
 			...styles,
 			...fonts.files,

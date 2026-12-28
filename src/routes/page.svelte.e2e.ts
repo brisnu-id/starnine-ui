@@ -14,10 +14,16 @@ test('brand kit explains logo, color, type and shape without shipping a logo', a
 });
 
 test('component page shows a working preview next to its code', async ({ page }) => {
-	await page.goto('/docs/components/dialog');
+	await page.goto('/docs/components/dialog', { waitUntil: 'networkidle' });
 	await page.getByRole('button', { name: 'Tutup aduan' }).click();
 	await expect(page.getByRole('dialog', { name: 'Tutup aduan?' })).toBeVisible();
 	await page.getByRole('button', { name: 'Batal' }).click();
+	await expect(page.getByRole('dialog', { name: 'Tutup aduan?' })).toBeHidden();
+	await page.getByRole('button', { name: 'Tutup aduan' }).click();
+	await page.getByRole('dialog').getByRole('button', { name: 'Tutup aduan' }).click();
+	await expect(page.getByText('Aduan sudah ditutup.')).toBeVisible();
+	await page.getByRole('button', { name: 'Buka kembali' }).click();
+	await expect(page.locator('#pratinjau [role="status"]')).toHaveText('Dikerjakan');
 	await page.getByRole('tab', { name: 'Kode' }).click();
 	await expect(page.getByRole('tabpanel').locator('pre').nth(1)).toContainText(
 		'@/lib/nu-ui/components/Dialog'
@@ -26,6 +32,7 @@ test('component page shows a working preview next to its code', async ({ page })
 
 test('the controls change the preview and its code', async ({ page }) => {
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
+	await page.getByRole('button', { name: 'Atur', exact: true }).click();
 	await page.getByLabel('Varian', { exact: true }).selectOption('outline');
 	await page.getByLabel('Teks', { exact: true }).fill('Kirim');
 	const panel = page.getByRole('tabpanel');
@@ -42,23 +49,23 @@ test('the controls change the preview and its code', async ({ page }) => {
 test('picking a framework switches the code and the install command', async ({ page }) => {
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
 	// arrow keys move between the two tabs
-	await page.getByRole('tab', { name: 'Pratinjau' }).press('ArrowRight');
+	await page.getByRole('tab', { name: 'Penggunaan' }).press('ArrowRight');
 	await expect(page.getByRole('tab', { name: 'Kode' })).toHaveAttribute('aria-selected', 'true');
 	const code = page.getByRole('tabpanel').locator('pre');
 	// React is the default
-	await expect(code.nth(1)).toContainText('<Button>Simpan</Button>');
+	await expect(code.nth(1)).toContainText('loading={saving}');
 	await expect(code.first()).toContainText('/r/button-react.json');
 	for (const [framework, platform, text] of [
 		['Swift', 'swift', 'NuButton("Simpan")'],
 		['Kotlin', 'kotlin', 'NuButton("Simpan", onClick']
 	]) {
-		await page.getByRole('button', { name: framework, exact: true }).click();
+		await page.getByLabel('Framework').selectOption(framework);
 		await expect(code.nth(1)).toContainText(text);
 		await expect(code.first()).toContainText(`/r/button-${platform}.json`);
 	}
-	await page.getByRole('button', { name: 'React', exact: true }).click();
+	await page.getByLabel('Framework').selectOption('React');
 	await expect(code.first()).toContainText('npx shadcn@latest add');
-	await page.getByRole('button', { name: 'bunx --bun', exact: true }).click();
+	await page.getByLabel('Package manager').selectOption({ label: 'bunx --bun' });
 	await expect(code.first()).toContainText('bunx --bun shadcn@latest add');
 	await page.getByRole('link', { name: 'Card', exact: true }).first().click();
 	await expect(page.getByRole('tabpanel').locator('pre').nth(1)).toContainText(
@@ -67,15 +74,15 @@ test('picking a framework switches the code and the install command', async ({ p
 });
 
 test('the sidebar filter narrows the list', async ({ page }) => {
-	await page.goto('/docs/components');
+	await page.goto('/docs/components', { waitUntil: 'networkidle' });
 	const sidebar = page.getByRole('navigation', { name: 'Dokumentasi' }).last();
 	await sidebar.getByRole('searchbox').fill('dia');
 	await expect(sidebar.getByRole('link', { name: 'Dialog' })).toBeVisible();
-	await expect(sidebar.getByRole('link', { name: 'Button' })).toBeHidden();
+	await expect(sidebar.getByRole('link', { name: 'Button', exact: true })).toBeHidden();
 });
 
 test('global navigation opens with Cmd+K and navigates by keyboard', async ({ page }) => {
-	await page.goto('/');
+	await page.goto('/', { waitUntil: 'networkidle' });
 	const trigger = page.getByRole('button', { name: 'Cari di situs' });
 	await trigger.focus();
 	await trigger.press('Meta+k');
@@ -144,7 +151,7 @@ for (const [width, start] of [
 
 test('the phone menu opens, navigates and closes itself', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto('/');
+	await page.goto('/', { waitUntil: 'networkidle' });
 	await page.getByRole('button', { name: 'Buka menu' }).click();
 	const menu = page.getByRole('dialog', { name: 'Menu' });
 	await menu.getByRole('link', { name: 'Komponen' }).click();
@@ -167,7 +174,7 @@ test('nothing is held back with reduced motion', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/brand');
 	await page.getByRole('link', { name: 'Docs', exact: true }).first().click();
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pengantar');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Star 9 UI');
 	await expect(page.locator('.reveal-wait')).toHaveCount(0);
 });
 
@@ -209,4 +216,120 @@ test('landing navigation renders before hydration', async ({ browser }) => {
 	await expect(page.locator('header')).toContainText('Panduan AI');
 	await expect(page.locator('footer')).toHaveCount(1);
 	await page.close();
+});
+
+test('documentation guide links to sections, the registry, Markdown and component pages', async ({
+	page,
+	request
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/docs', { waitUntil: 'networkidle' });
+	const toc = page.getByRole('navigation', { name: 'Di halaman ini' });
+	await toc.getByText('Instalasi').click();
+	await expect(toc.getByText('Instalasi')).toHaveAttribute('aria-current', 'location');
+	await expect(page.locator('#pasang code')).toHaveCount(3);
+	for (const platform of ['react', 'swift', 'kotlin']) {
+		await expect(page.locator('#pasang')).toContainText('/r/all-' + platform + '.json');
+	}
+	const sidebar = page.getByRole('navigation', { name: 'Dokumentasi', exact: true });
+	await sidebar.getByText('Tema', { exact: true }).click();
+	await expect(page.locator('#tema')).toBeInViewport();
+	await expect(sidebar.getByText('Tema', { exact: true })).toHaveAttribute(
+		'aria-current',
+		'location'
+	);
+	const markdown = await request.get('/docs.md');
+	expect(markdown.headers()['content-type']).toContain('text/markdown');
+	expect(await markdown.text()).toContain('all-react.json');
+	await page.getByRole('link', { name: 'Lihat Button' }).click();
+	await expect(page).toHaveURL(/\/docs\/components\/button$/);
+	await expect(page.getByRole('tabpanel')).toBeVisible();
+});
+
+test('mobile documentation menu closes and the chosen section clears the header', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/docs', { waitUntil: 'networkidle' });
+	await page.getByText('Menu dokumentasi').click();
+	const menu = page.getByRole('navigation', { name: 'Dokumentasi', exact: true });
+	await menu.getByText('Instalasi').click();
+	await expect(menu).toBeHidden();
+	await expect(page.locator('#pasang h2')).toBeInViewport();
+	expect((await page.locator('#pasang h2').boundingBox())!.y).toBeGreaterThan(64);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+	await expect(page.getByRole('link', { name: 'Buka Markdown' })).toBeVisible();
+});
+
+test('Button usage previews saving, canceling and configuring a variant', async ({ page }) => {
+	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	await preview.getByRole('button', { name: 'Simpan perubahan' }).click();
+	await expect(preview.getByRole('button', { name: 'Menyimpan…' })).toBeDisabled();
+	await expect(preview.getByText('Perubahan tersimpan')).toBeVisible();
+	await preview.getByRole('button', { name: 'Ulangi' }).click();
+	await preview.getByRole('button', { name: 'Batal' }).click();
+	await expect(preview.getByText('Perubahan dibatalkan')).toBeVisible();
+	await page.locator('#varian').getByRole('button', { name: 'Hapus' }).click();
+	await expect(page.getByLabel('Varian', { exact: true })).toHaveValue('danger');
+	await expect(preview.locator('pre')).toContainText('variant="danger"');
+});
+
+test('Button deep links open the right panel on a narrow screen', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/docs/components/button#props', { waitUntil: 'networkidle' });
+	await expect(page.getByRole('tab', { name: 'Kode' })).toHaveAttribute('aria-selected', 'true');
+	await expect(page.getByRole('table')).toBeInViewport();
+	await page.getByLabel('Framework').selectOption('Kotlin');
+	await expect(page.getByRole('table')).toContainText('enabled');
+	await page.getByRole('tab', { name: 'Penggunaan' }).click();
+	await expect(page.locator('#pratinjau')).toBeVisible();
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('Date Picker lets visitors change month, select a date and copy its Svelte example', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 375, height: 850 });
+	await page.goto('/docs/components/date-picker', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	await expect(preview).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+	await expect(preview).toHaveCSS('background-image', 'none');
+	await preview.getByRole('button', { name: 'Bulan berikutnya' }).click();
+	await preview.getByRole('button', { name: '12 Januari 2027', exact: true }).click();
+	await expect(preview.getByRole('button', { name: /Tenggat tugas/ })).toContainText(
+		'12 / 01 / 2027'
+	);
+	await expect(preview.getByRole('group', { name: 'Kalender' })).toBeHidden();
+	await preview.getByRole('button', { name: 'Ulangi' }).click();
+	await expect(preview.getByRole('button', { name: '18 Desember 2026' })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+	await page.getByRole('tab', { name: 'Kode' }).click();
+	await expect(page.getByLabel('Framework')).toHaveValue('Svelte');
+	await expect(page.locator('#pasang pre')).toContainText('/r/date-picker.json');
+	await expect(page.locator('#contoh pre')).toContainText('DatePicker.svelte');
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test('component guides keep the active section and support effect search', async ({ page }) => {
+	await page.goto('/docs/components/form#contoh', { waitUntil: 'networkidle' });
+	await expect(page.getByRole('tab', { name: 'Kode' })).toHaveAttribute('aria-selected', 'true');
+	await page.getByRole('tab', { name: 'Penggunaan' }).click();
+	await page.locator('#pratinjau').getByLabel('Nomor WhatsApp').fill('081234567890');
+	await expect(page.locator('#pratinjau').getByLabel('Nomor WhatsApp')).toHaveValue(
+		'8123 4567 890'
+	);
+	const sidebar = page.locator('.guide-layout > aside');
+	await sidebar.getByRole('searchbox').fill('blur text');
+	await sidebar.getByRole('link', { name: 'Blur Text', exact: true }).click();
+	await expect(page.locator('h1')).toHaveText('Blur Text');
+	await expect(sidebar.getByRole('link', { name: 'Blur Text', exact: true })).toHaveAttribute(
+		'aria-current',
+		'page'
+	);
+	await expect(page.locator('#pratinjau .demo > :first-child')).toBeVisible();
+	await page.getByRole('tab', { name: 'Kode' }).click();
+	await expect(page.locator('#pasang pre')).toContainText('/r/blur-text.json');
 });

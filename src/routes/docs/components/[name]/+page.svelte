@@ -1,276 +1,307 @@
 <script lang="ts">
-	import type { Component } from 'svelte';
-	import { browser } from '$app/env';
 	import { resolve } from '$app/paths';
-	import { PageHeader } from '#lib';
-	import Code from '../../Code.svelte';
-	import CopyButton from '../../CopyButton.svelte';
-	import Customize from '../../Customize.svelte';
-	import Playground from '../../Playground.svelte';
-	import { categories, tailwindNote } from '../../docs';
+	import { afterNavigate, replaceState } from '$app/navigation';
+	import { page } from '$app/state';
+	import { tick } from 'svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
+	import GuideFrame from '../../GuideFrame.svelte';
+	import GuideIcon from '../../GuideIcon.svelte';
+	import ButtonUsage from './ButtonUsage.svelte';
+	import ComponentCode from './ComponentCode.svelte';
+	import ComponentUsage from './ComponentUsage.svelte';
+	import ComponentArt from './ComponentArt.svelte';
 	import { playgrounds } from '../../playground';
 	import type { PageProps } from './$types';
 
+	type Tab = 'preview' | 'code';
 	let { data }: PageProps = $props();
-
-	// logos from svgl.app; the button text names them, so they are decorative
-	const icons = import.meta.glob<string>('../../icons/*.svg', {
-		query: '?url',
-		import: 'default',
-		eager: true
-	});
-	const previews = import.meta.glob<Component>('../../examples/*.svelte', {
-		import: 'default',
-		eager: true
-	});
-	// lazy: effects pull in three, gsap and friends, and only run in the browser
-	const effects = import.meta.glob<Component>('../../effects/*.svelte', { import: 'default' });
-
-	// one set of values per component, so they survive moving between pages
+	let tab = $state<Tab>('preview');
+	let framework = $state('React');
+	let runner = $state(0);
 	const settings = $state(
 		Object.fromEntries(
 			Object.entries(playgrounds).map(([name, { values }]) => [name, { ...values }])
 		)
 	);
-
-	const doc = $derived(data.doc);
-	const Preview = $derived(previews[`../../examples/${doc.name}.svelte`]);
-	const playground = $derived(playgrounds[doc.name]);
+	const isButton = $derived(data.doc.name === 'button');
 	const category = $derived(
-		categories.find((item) => item.docs.some(({ name }) => name === doc.name))?.name
+		data.navigationDocs.find((item) => item.slug === data.doc.name)?.category ?? 'Komponen'
 	);
 
-	// kept while moving between components: the page itself stays mounted
-	let tab = $state<'preview' | 'code'>('preview');
-	let framework = $state('React');
-	let runner = $state(0);
-	let replay = $state(0);
-	// not every page has every framework (effects are Svelte only, Illustration is React only)
-	const current = $derived(
-		data.examples.find((item) => item.framework === framework) ?? data.examples[0]
-	);
-
-	const tabs = [
-		['preview', 'Pratinjau'],
-		['code', 'Kode']
+	const tabOptions = [
+		['preview', 'Penggunaan', 'M2 12Q12 -5 22 12Q12 29 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'],
+		['code', 'Kode', 'm7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18']
 	] as const;
+	const sections = $derived({
+		preview: [
+			['pratinjau', 'Pratinjau'],
+			...(isButton
+				? [
+						['varian', 'Varian tombol'],
+						['label', 'Label tombol']
+					]
+				: [
+						['panduan', 'Panduan penggunaan'],
+						['praktik', 'Praktik yang disarankan']
+					]),
+			['aksesibilitas', 'Aksesibilitas']
+		],
+		code: [
+			['pasang', 'Instalasi'],
+			['contoh', 'Contoh penggunaan'],
+			...(data.props ? [['props', 'Properti']] : []),
+			...(isButton
+				? [['status', 'Status proses']]
+				: [...(data.doc.classes ? [['class', 'Class CSS']] : []), ['dependensi', 'Dependensi']])
+		]
+	});
+	async function followHash() {
+		const id = location.hash.slice(1);
+		const target = tabOptions.find(([key]) => sections[key].some(([slug]) => slug === id))?.[0];
+		if (!target || target === tab) return;
+		tab = target;
+		await tick();
+		document.getElementById(id)?.scrollIntoView();
+	}
+	afterNavigate(() => {
+		void followHash();
+	});
 
-	function onTabKey(event: KeyboardEvent) {
+	function select(next: Tab, fromFooter = false) {
+		if (tab === next) return;
+		if (page.url.hash)
+			void replaceState(resolve('/docs/components/[name]', { name: data.doc.name }), page.state);
+		tab = next;
+		const control = document.getElementById('tab-' + tab);
+		control?.focus({ preventScroll: true });
+		if (fromFooter)
+			window.scrollTo({ top: 0, behavior: prefersReducedMotion.current ? 'instant' : 'smooth' });
+	}
+	function onKey(event: KeyboardEvent) {
 		if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
 		event.preventDefault();
-		tab = tab === 'preview' ? 'code' : 'preview';
-		document.getElementById(`tab-${tab}`)?.focus();
+		select(tab === 'preview' ? 'code' : 'preview');
 	}
 </script>
 
-<svelte:head>
-	<title>{doc.title} · Star 9 UI</title>
-</svelte:head>
+<svelte:head><title>{data.doc.title} · Star 9 UI</title></svelte:head>
+<svelte:window onhashchange={followHash} />
 
-{#snippet toggle(
-	label: string,
-	options: readonly string[],
-	selected: number,
-	pick: (index: number) => void
-)}
-	<div class="flex flex-wrap gap-1" role="group" aria-label={label}>
-		{#each options as option, index (option)}
-			<button
-				type="button"
-				class="nu-btn nu-btn-ghost min-h-9 px-3 py-1.5 aria-pressed:bg-(--nu-stone) aria-pressed:text-(--nu-ink)"
-				aria-pressed={index === selected}
-				onclick={() => pick(index)}
-			>
-				<img
-					class="size-4"
-					src={icons[`../../icons/${option.split(' ')[0].toLowerCase()}.svg`]}
-					alt=""
-				/>
-				{option}
-			</button>
-		{/each}
-	</div>
-{/snippet}
-
-<!-- keyed so each component animates in and no example's state carries over -->
-{#key doc.name}
-	<main data-reveal class="flex min-w-0 flex-col gap-8">
-		<PageHeader eyebrow={category} title={doc.title} description={doc.description}>
-			{#snippet actions()}
-				<CopyButton text={data.markdown} label="Salin halaman" />
-				<a
-					class="nu-btn nu-btn-outline"
-					href={resolve('/docs/components/[name].md', { name: doc.name })}
-					data-sveltekit-reload
+<GuideFrame
+	docs={data.navigationDocs}
+	title={data.doc.title}
+	description={data.doc.description}
+	component={data.doc.name}
+	eyebrow={[data.doc.effect ? 'Efek' : 'Komponen', category]}
+	sections={sections[tab]}
+>
+	{#snippet artwork()}
+		{#if isButton}<div class="sample">
+				<span>
+					<GuideIcon size={20} path="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7" />
+				</span>
+				<span>Kembali</span>
+				<span>Simpan</span>
+			</div>{:else}<ComponentArt name={data.doc.name} {category} />{/if}
+	{/snippet}
+	{#snippet tabs()}
+		<div role="tablist" aria-label="Tampilan" class:code={tab === 'code'}>
+			{#each tabOptions as [key, label, icon] (key)}
+				<button
+					role="tab"
+					id="tab-{key}"
+					aria-controls="panel-{key}"
+					aria-selected={tab === key}
+					tabindex={tab === key ? 0 : -1}
+					onclick={() => select(key)}
+					onkeydown={onKey}
 				>
-					.md
+					<GuideIcon path={icon} />{label}
+				</button>
+			{/each}
+		</div>
+	{/snippet}
+	{#snippet navigation()}
+		{#if tab === 'preview'}
+			{#if data.previous}
+				<a href={resolve('/docs/components/[name]', { name: data.previous.name })}>
+					← &nbsp; {data.previous.title}
 				</a>
-			{/snippet}
-		</PageHeader>
+			{:else}<a href={resolve('/docs')}>← &nbsp; Pengantar</a>{/if}
+			<button onclick={() => select('code', true)}>Kode {data.doc.title} &nbsp; →</button>
+		{:else}
+			<button onclick={() => select('preview', true)}>← &nbsp; Penggunaan</button>
+			{#if data.next}<a href={resolve('/docs/components/[name]', { name: data.next.name })}>
+					{data.next.title} &nbsp; →
+				</a>
+			{:else}<a href={resolve('/docs/components')}>Semua komponen &nbsp; →</a>{/if}
+		{/if}
+	{/snippet}
 
-		<div class="flex flex-col gap-6">
-			<div class="relative flex border-b border-(--nu-line)" role="tablist" aria-label="Tampilan">
-				<!-- one underline that slides to the selected tab; the tabs share a width for that -->
-				<span
-					class={[
-						'absolute bottom-0 left-0 h-0.5 w-28 bg-(--nu-primary) transition-transform duration-300 ease-out motion-reduce:transition-none',
-						tab === 'code' && 'translate-x-full'
-					]}
-					aria-hidden="true"
-				></span>
-				{#each tabs as [id, label] (id)}
-					<button
-						type="button"
-						role="tab"
-						id="tab-{id}"
-						class="w-28 py-2.5 text-sm font-medium text-(--nu-muted) transition-colors hover:text-(--nu-ink) aria-selected:text-(--nu-ink)"
-						aria-selected={tab === id}
-						aria-controls="panel-{id}"
-						tabindex={tab === id ? 0 : -1}
-						onclick={() => (tab = id)}
-						onkeydown={onTabKey}
-					>
-						{label}
-					</button>
-				{/each}
-			</div>
-
+	{#key data.doc.name}<div class="component-docs">
 			<div
-				class="switch-in flex flex-col gap-8"
+				class="switch-in"
 				role="tabpanel"
 				id="panel-preview"
 				aria-labelledby="tab-preview"
 				hidden={tab !== 'preview'}
 			>
-				<div
-					class={[
-						'nu-card relative grid min-h-80 place-items-center',
-						doc.effect ? 'overflow-hidden' : 'overflow-x-clip px-6 py-14'
-					]}
-				>
-					<button
-						type="button"
-						class="nu-btn nu-btn-ghost absolute top-2 right-2 z-10 min-h-9 px-3 py-1.5"
-						onclick={() => replay++}
-					>
-						Ulangi
-					</button>
-					{#key replay}
-						<div class="switch-in flex w-full justify-center">
-							{#if doc.effect}
-								<!-- not on the server: the import would load the effect's libraries there -->
-								{#if browser}
-									{#await effects[`../../effects/${doc.name}.svelte`]() then Effect}
-										<Effect />
-									{/await}
-								{/if}
-							{:else if playground}
-								<Playground name={doc.name} values={settings[doc.name]} />
-							{:else}
-								<Preview />
-							{/if}
-						</div>
-					{/key}
-				</div>
-
-				{#if playground}
-					<Customize {playground} bind:values={settings[doc.name]} />
-				{/if}
-
-				{#if doc.name === 'button'}
-					<section class="flex flex-col gap-3" id="contoh-penggunaan">
-						<h2 class="nu-heading text-xl">Contoh penggunaan</h2>
-						<Preview />
-					</section>
-				{/if}
-
-				{#if data.props}
-					<section class="flex flex-col gap-3" id="props">
-						<h2 class="nu-heading text-xl">Props</h2>
-						<Code {...data.props} />
-					</section>
-				{/if}
-
-				<section class="flex flex-col gap-3" id="dependensi">
-					<h2 class="nu-heading text-xl">Dependensi</h2>
-					{#if data.dependencies.length}
-						<ul class="nu-actions">
-							{#each data.dependencies as dependency (dependency)}
-								<li class="nu-badge font-mono">{dependency}</li>
-							{/each}
-						</ul>
-					{:else}
-						<p class="nu-page-description">Tidak ada. Cukup file komponen dan gaya Star 9 UI.</p>
-					{/if}
-				</section>
+				{#if isButton}<ButtonUsage bind:values={settings.button} />
+				{:else if !data.doc.effect || tab === 'preview'}<ComponentUsage
+						doc={data.doc}
+						{category}
+						bind:values={settings[data.doc.name]}
+					/>{/if}
 			</div>
-
 			<div
-				class="switch-in flex flex-col gap-8"
+				class="switch-in"
 				role="tabpanel"
 				id="panel-code"
 				aria-labelledby="tab-code"
 				hidden={tab !== 'code'}
 			>
-				{@render toggle(
-					'Framework',
-					data.examples.map((item) => item.framework),
-					data.examples.indexOf(current),
-					(index) => (framework = data.examples[index].framework)
-				)}
-
-				<section class="flex flex-col gap-3" id="pasang">
-					<div class="flex flex-wrap items-center justify-between gap-2">
-						<h2 class="nu-heading text-xl">Pasang</h2>
-						{@render toggle('Package manager', data.runners, runner, (index) => (runner = index))}
-					</div>
-					{#key current.install[runner]}
-						<div class="switch-in"><Code {...current.install[runner]} /></div>
-					{/key}
-				</section>
-
-				<section class="flex flex-col gap-3" id="contoh">
-					<h2 class="nu-heading text-xl">Contoh</h2>
-					{#if playground && doc.name !== 'button'}
-						<div class="nu-card p-6"><Preview /></div>
-					{/if}
-					{#key current.framework}
-						<div class="switch-in"><Code {...current.example} /></div>
-					{/key}
-					{#if current.framework === 'React' || current.framework === 'Svelte'}
-						<p class="nu-page-description">{tailwindNote}</p>
-					{/if}
-				</section>
-
-				{#if doc.classes}
-					<section class="flex flex-col gap-3" id="class">
-						<h2 class="nu-heading text-xl">Class CSS</h2>
-						<p class="nu-page-description">Untuk React dan HTML biasa.</p>
-						<p class="m-0 font-mono text-sm leading-relaxed">{doc.classes}</p>
-					</section>
-				{/if}
+				<ComponentCode {data} bind:framework bind:runner />
 			</div>
 		</div>
+	{/key}
+</GuideFrame>
 
-		<nav class="grid gap-3 sm:grid-cols-2" aria-label="Komponen lain">
-			{#if data.previous}
-				<a
-					class="nu-card p-4 hover:border-(--nu-brand-500)"
-					href={resolve('/docs/components/[name]', { name: data.previous.name })}
-				>
-					<span class="nu-label-mono block">Sebelumnya</span>
-					<span class="nu-heading">← {data.previous.title}</span>
-				</a>
-			{/if}
-			{#if data.next}
-				<a
-					class="nu-card p-4 text-right hover:border-(--nu-brand-500) sm:col-start-2"
-					href={resolve('/docs/components/[name]', { name: data.next.name })}
-				>
-					<span class="nu-label-mono block">Berikutnya</span>
-					<span class="nu-heading">{data.next.title} →</span>
-				</a>
-			{/if}
-		</nav>
-	</main>
-{/key}
+<style>
+	.sample {
+		display: grid;
+		grid-template-columns: 46px 1fr 1.3fr;
+		gap: 10px;
+		font-size: 16px;
+		font-weight: 600;
+		letter-spacing: -0.018em;
+		color: #0a0a0a;
+		width: 100%;
+	}
+	.sample span {
+		display: grid;
+		place-items: center;
+		height: 46px;
+		border-radius: 4px;
+		border: 1px solid #d6d6d6;
+	}
+	.sample span:first-child {
+		color: #bf2424;
+	}
+	.sample span:last-child {
+		background: var(--green);
+		border-color: var(--green);
+		color: white;
+	}
+	[role='tablist'] {
+		height: 100%;
+		position: relative;
+		display: flex;
+		gap: 38px;
+	}
+	[role='tablist']::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		height: 3px;
+		width: 122px;
+		background: var(--green);
+		pointer-events: none;
+	}
+	[role='tablist'].code::after {
+		transform: translateX(160px);
+		width: 66px;
+	}
+	[role='tab'] {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		width: 122px;
+	}
+	[role='tab']:last-child {
+		width: 66px;
+	}
+	[role='tab'][aria-selected='true'],
+	button:hover {
+		color: var(--green);
+	}
+	[role='tab'][aria-selected='true'] {
+		font-weight: 600;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		[role='tablist']::after {
+			transition:
+				var(--indicator-transition),
+				width 260ms ease;
+		}
+		[role='tab'] {
+			transition:
+				color 180ms ease,
+				font-weight 180ms ease;
+		}
+	}
+	.component-docs {
+		--nu-primary: var(--green);
+		--nu-primary-hover: #09593b;
+		--nu-accent: #08748a;
+		--nu-accent-line: #abdfe6;
+		--nu-accent-bg: #edfafa;
+		--nu-accent-text: #066274;
+		--nu-accent-hover: #065d70;
+		--nu-radius-control: 4px;
+		--nu-radius-card: 4px;
+	}
+	.component-docs :global(section[id]) {
+		scroll-margin-top: 44px;
+	}
+	.component-docs :global(section[id] ~ section[id]) {
+		margin-top: 44px;
+	}
+	.component-docs :global(section[id] > h2),
+	.component-docs :global(section[id] > .heading > h2) {
+		font: 600 27px/34px var(--nu-font-heading);
+		letter-spacing: -0.055em;
+		color: #0a0a0a;
+	}
+	.component-docs :global(section[id] > p) {
+		font-size: 17px;
+		line-height: 27px;
+		color: var(--soft);
+		letter-spacing: -0.2px;
+		margin-top: 17px;
+	}
+	@media (max-width: 980px) {
+		.sample {
+			grid-template-columns: 34px 1fr 1.1fr;
+			font-size: 13px;
+			gap: 6px;
+		}
+		.sample span {
+			height: 36px;
+		}
+	}
+	@media (max-width: 740px) {
+		.sample {
+			grid-template-columns: 1fr;
+			font-size: 12px;
+		}
+		.sample span {
+			height: 30px;
+		}
+		.sample span:first-child {
+			display: none;
+		}
+		.component-docs :global(section[id] ~ section[id]) {
+			margin-top: 36px;
+		}
+		.component-docs :global(section[id] > h2),
+		.component-docs :global(section[id] > .heading > h2) {
+			font-size: 23px;
+			line-height: 30px;
+		}
+		.component-docs :global(section[id] > p) {
+			font-size: 16px;
+			line-height: 25px;
+		}
+	}
+</style>

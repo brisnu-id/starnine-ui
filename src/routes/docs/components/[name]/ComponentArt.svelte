@@ -1,0 +1,230 @@
+<script lang="ts">
+	import { Logo } from '#lib';
+	import GuideIcon from '../../GuideIcon.svelte';
+	import { categoryIcons } from '../../icons/navigation';
+	let { name, category }: { name: string; category: string } = $props();
+	const symbols: Record<string, string> = {
+		dialog: 'M3 4h18v16H3zM7 8h7M7 11h10m-4 5h4',
+		form: 'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',
+		'date-picker': 'M4 5h16v16H4ZM8 3v4M16 3v4M4 10h16M9 15l2 2 4-4',
+		combobox: 'M3 5h18v14H3zM7 12h4m3-1 2 2 2-2',
+		'input-group': 'M2 6h20v12H2zM10 6v12M4 12h4m-2-2v4m7 0v4',
+		choice: 'M3 3h18v18H3zM7 12l3 3 7-7',
+		switch: 'M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6ZM16 9a3 3 0 1 1 0 6 3 3 0 1 1 0-6',
+		range: 'M2 12h10m6 0h4M12 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+		file: 'M5 3h9l5 5v13H5ZM14 3v6h5M12 18v-6m-3 3 3-3 3 3',
+		badge: 'M4 7h16v10H4zM8 12h8',
+		'empty-state': 'M3 13l4-9h10l4 9v7H3ZM3 13h6l1 3h4l1-3h6',
+		card: 'M3 4h18v16H3zM3 9h18M7 14h5',
+		'page-header': 'M3 5h18M3 10h10M3 15h6',
+		table: 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16',
+		nav: 'M3 4h18v16H3zM11 4v16M6 9h2m-2 4h2'
+	};
+	const icon = $derived(symbols[name] ?? categoryIcons[category]);
+	const fields: Record<string, string> = {
+		field: 'nama@contoh.id',
+		combobox: 'Bandung',
+		'input-group': '812 3456 7890',
+		'date-picker': '18  /  12  /  2026',
+		file: 'Dokumen.pdf'
+	};
+</script>
+
+<div class="mini">
+	{#if fields[name]}
+		<div class="field">
+			{#if name === 'date-picker'}<GuideIcon path="M4 5h16v16H4ZM8 3v4M16 3v4M4 10h16" />
+			{:else if name === 'input-group'}<b>+62</b>
+			{:else if name === 'file'}<GuideIcon path="M5 3h9l5 5v13H5ZM14 3v6h5" />
+			{/if}
+			{fields[name]}
+			{#if name === 'combobox' || name === 'date-picker'}<span class="ml-auto">
+					<GuideIcon path="m6 9 6 6 6-6" />
+				</span>{/if}
+		</div>
+	{:else if name === 'badge'}
+		<b>Aktif</b><b class="wait">Menunggu</b><b class="info">Baru</b>
+	{:else if name === 'alert'}
+		<div class="field success">
+			<GuideIcon path="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7" />Perubahan disimpan
+		</div>
+	{:else if name === 'logo'}
+		<Logo color="green" size={52} />
+	{:else if name === 'switch' || name === 'choice'}
+		<span class="toggle" class:choice={name === 'choice'}>
+			{#if name === 'choice'}<GuideIcon path="m4 12 5 5L20 6" />{/if}
+		</span>
+		Notifikasi email
+	{:else if name === 'range'}
+		<div class="range"></div>
+		60%
+	{:else if name === 'nav'}
+		<b>Profil</b> Pesan <span>Pengaturan</span>
+	{:else if name === 'dialog' || name === 'form' || name === 'card' || name === 'page-header' || name === 'table'}
+		<div class="sheet" class:table-art={name === 'table'}>
+			<strong>
+				{name === 'dialog'
+					? 'Simpan perubahan?'
+					: name === 'form'
+						? 'Nama lengkap'
+						: name === 'table'
+							? 'Nama'
+							: 'Profil pengguna'}
+			</strong>
+			{#if name === 'table'}<strong>Status</strong>{/if}
+			<span class:box={name === 'form'}></span>
+			{#if name === 'dialog'}<div class="actions"><b>Batal</b><b>Simpan</b></div>
+			{:else if name === 'table'}<b>Aktif</b>
+			{:else if name === 'page-header'}<b>Edit profil</b>
+			{:else}<span class="short"></span>{/if}
+		</div>
+	{:else}
+		<GuideIcon path={icon} size={42} />
+		{name === 'empty-state' ? 'Belum ada data' : name === 'illustration' ? 'Ilustrasi' : category}
+	{/if}
+</div>
+<div class="compact">
+	{#if name === 'logo'}<Logo wordmark={false} color="green" size={36} />{:else}<GuideIcon
+			path={icon}
+			size={34}
+		/>{/if}
+</div>
+
+<style>
+	.compact {
+		display: none;
+	}
+	.mini {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 14px;
+		padding: 6px;
+		font-weight: 500;
+		font-size: 16px;
+		letter-spacing: -0.02em;
+		color: #172b22;
+	}
+	.field,
+	b,
+	.actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+	.field {
+		width: 100%;
+		border: 1px solid var(--green);
+		padding: 11px 14px;
+		border-radius: 4px;
+	}
+	b,
+	.success {
+		color: var(--green);
+		background: #e4f6ec;
+		border-radius: 4px;
+		font-weight: 600;
+	}
+	b {
+		padding: 5px 12px;
+		font-size: 14px;
+	}
+	.wait {
+		background: #fff3de;
+		color: #9f5712;
+	}
+	.info {
+		background: #e6f0ff;
+		color: #2861a9;
+	}
+	.toggle {
+		width: 42px;
+		height: 24px;
+		background: var(--green);
+		border-radius: 24px;
+		padding: 3px;
+		color: white;
+	}
+	.toggle:not(.choice)::after {
+		display: block;
+		content: '';
+		width: 18px;
+		height: 18px;
+		margin-left: auto;
+		background: white;
+		border-radius: 50%;
+	}
+	.choice {
+		border-radius: 4px;
+		width: 24px;
+	}
+	.range {
+		width: 76%;
+		height: 6px;
+		background: linear-gradient(to right, var(--green) 60%, #dbe9e0 60%);
+		border-radius: 4px;
+	}
+	.range::after {
+		display: block;
+		content: '';
+		width: 18px;
+		height: 18px;
+		background: var(--green);
+		border-radius: 50%;
+		margin: -6px 0 0 56%;
+	}
+	.sheet {
+		width: 100%;
+		display: grid;
+		gap: 12px;
+		padding: 8px;
+		align-items: center;
+	}
+	.sheet span {
+		height: 8px;
+		border-radius: 4px;
+		background: #dce8e2;
+	}
+	.sheet .short {
+		width: 60%;
+	}
+	.sheet .box {
+		height: 34px;
+		background: white;
+		border: 1px solid var(--green);
+	}
+	.actions,
+	.sheet > b {
+		justify-self: end;
+	}
+	.actions b:last-child {
+		background: var(--green);
+		color: white;
+	}
+	.table-art {
+		grid-template-columns: 1fr auto;
+		column-gap: 20%;
+	}
+	@media (max-width: 1100px) {
+		.mini {
+			font-size: 14px;
+			gap: 6px;
+			padding: 0;
+		}
+		b {
+			padding: 4px 6px;
+			font-size: 12px;
+		}
+	}
+	@media (max-width: 740px) {
+		.mini {
+			display: none;
+		}
+		.compact {
+			display: block;
+			color: var(--green);
+			padding: 6px 0;
+		}
+	}
+</style>

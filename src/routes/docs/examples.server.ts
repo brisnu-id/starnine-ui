@@ -45,8 +45,7 @@ const toJsx = (html: string) =>
 		.replace(/(\s)checked(?=[\s/>])/g, '$1defaultChecked');
 
 async function build(doc: Doc): Promise<Example[]> {
-	// effects are Svelte only
-	if (doc.effect)
+	if (doc.svelteOnly)
 		return [{ framework: 'Svelte', language: 'svelte', code: doc.code, install: doc.install }];
 	const own = (extension: string) => written[`/registry/examples/${doc.name}.${extension}`]?.trim();
 	let react = own('tsx');

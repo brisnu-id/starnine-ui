@@ -2,12 +2,13 @@
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import Footer from '../Footer.svelte';
-	import { categories, docs } from './docs';
-	import { categoryIcons, gridIcon } from './icons/navigation';
+	import Footer from '../../Footer.svelte';
+	import { categories, docs } from '../docs';
+	import { categoryIcons, gridIcon } from '../icons/navigation';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	const hasGuide = $derived(page.route.id === '/docs/components/[name]');
 
 	// the mobile menu stays mounted between pages, so close it after each navigation
 	let open = $state(false);
@@ -19,10 +20,22 @@
 	const groups = [
 		{ label: 'Semua kategori', icon: gridIcon, names: [] },
 		{ label: 'Aksi dan isian', icon: categoryIcons.Aksi, names: ['Aksi', 'Isian'] },
-		{ label: 'Status dan tata letak', icon: categoryIcons['Tata letak'], names: ['Status', 'Tata letak'] },
+		{
+			label: 'Status dan tata letak',
+			icon: categoryIcons['Tata letak'],
+			names: ['Status', 'Tata letak']
+		},
 		{ label: 'Brand dan latar', icon: categoryIcons.Brand, names: ['Brand', 'Latar'] },
-		{ label: 'Teks bergerak dan animasi', icon: categoryIcons.Animasi, names: ['Teks bergerak', 'Animasi'] },
-		{ label: 'Interaktif dan mikro', icon: categoryIcons.Interaktif, names: ['Interaktif', 'Mikro'] }
+		{
+			label: 'Teks bergerak dan animasi',
+			icon: categoryIcons.Animasi,
+			names: ['Teks bergerak', 'Animasi']
+		},
+		{
+			label: 'Interaktif dan mikro',
+			icon: categoryIcons.Interaktif,
+			names: ['Interaktif', 'Mikro']
+		}
 	];
 	let activeTab = $state(0);
 	const selected = $derived(groups[activeTab].names);
@@ -62,7 +75,7 @@
 {#snippet tab(index: number, label: string, d: string)}
 	<button
 		type="button"
-		class="grid h-9 cursor-pointer place-items-center relative z-10 rounded-sm text-(--nu-muted) transition-colors duration-200 hover:text-(--nu-ink) aria-pressed:text-(--nu-brand-700) aria-pressed:[&_svg]:stroke-[2.4]"
+		class="relative z-10 grid h-9 cursor-pointer place-items-center rounded-sm text-(--nu-muted) transition-colors duration-200 hover:text-(--nu-ink) aria-pressed:text-(--nu-brand-700) aria-pressed:[&_svg]:stroke-[2.4]"
 		aria-label={label}
 		title={label}
 		aria-pressed={activeTab === index}
@@ -117,7 +130,9 @@
 			<a href={resolve('/docs')} aria-current={current(resolve('/docs'))}>Pengantar</a>
 			<a href={resolve('/llms.txt')} target="_blank" rel="noopener">
 				llms.txt
-				<span class="ml-auto opacity-60 [&_svg]:size-4 [&_svg]:[stroke-width:2.4]">{@render icon(external)}</span>
+				<span class="ml-auto opacity-60 [&_svg]:size-4 [&_svg]:[stroke-width:2.4]">
+					{@render icon(external)}
+				</span>
 			</a>
 		</div>
 		{#each shown as category (category.name)}
@@ -134,21 +149,28 @@
 	</nav>
 {/snippet}
 
+<!-- Keep one mounted page so switching layouts preserves the selected tab and framework. -->
 <div
+	style:display={hasGuide ? 'contents' : undefined}
 	class="grid grid-cols-1 gap-8 px-[clamp(20px,5vw,48px)] lg:grid-cols-[16rem_minmax(0,var(--docs-content-width))] lg:justify-center lg:gap-12"
 	style:--docs-content-width="56rem"
 >
-	<details class="nu-card mt-8 lg:hidden" bind:open>
-		<summary class="nu-label cursor-pointer p-3">Menu dokumentasi</summary>
-		<div class="p-2">{@render menu()}</div>
-	</details>
+	{#if !hasGuide}
+		<details class="nu-card mt-8 lg:hidden" bind:open>
+			<summary class="nu-label cursor-pointer p-3">Menu dokumentasi</summary>
+			<div class="p-2">{@render menu()}</div>
+		</details>
+		<div
+			class="sticky top-[calc(6rem+1px)] my-8 hidden h-[calc(100dvh-7rem-1px)] [scrollbar-width:none] self-start overflow-y-auto rounded-(--nu-radius-card) border border-(--nu-line) bg-(--sidebar-bg) p-3 [--sidebar-bg:#fafafa] lg:block [&_.nu-nav_a:hover]:bg-(--nu-line)! [&_.nu-nav_a[aria-current=page]]:bg-(--nu-canvas)! [&_.nu-nav_a[aria-current=page]]:text-(--nu-ink)! [&_.nu-nav_a[aria-current=page]]:shadow-[inset_0_0_0_1px_var(--nu-line)]"
+		>
+			{@render menu()}
+		</div>
+	{/if}
 	<div
-		class="sticky top-[calc(6rem+1px)] my-8 hidden h-[calc(100dvh-7rem-1px)] [scrollbar-width:none] self-start overflow-y-auto rounded-(--nu-radius-card) border border-(--nu-line) [--sidebar-bg:#fafafa] bg-(--sidebar-bg) p-3 lg:block [&_.nu-nav_a:hover]:bg-(--nu-line)! [&_.nu-nav_a[aria-current=page]]:bg-(--nu-canvas)! [&_.nu-nav_a[aria-current=page]]:text-(--nu-ink)! [&_.nu-nav_a[aria-current=page]]:shadow-[inset_0_0_0_1px_var(--nu-line)]"
+		class="mx-auto w-full max-w-(--docs-content-width) min-w-0 py-8"
+		style:display={hasGuide ? 'contents' : undefined}
 	>
-		{@render menu()}
-	</div>
-	<div class="mx-auto w-full max-w-(--docs-content-width) min-w-0 py-8">
 		{@render children()}
-		<Footer />
+		{#if !hasGuide}<Footer />{/if}
 	</div>
 </div>

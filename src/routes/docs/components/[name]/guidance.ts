@@ -1,0 +1,256 @@
+export interface Guidance {
+	parts: [string, string][];
+	good: string;
+	avoid: string;
+	access: string;
+}
+
+const guides: Record<string, Guidance> = {
+	dialog: {
+		parts: [
+			['Judul', 'Sebutkan tindakan yang perlu dikonfirmasi, misalnya “Tutup aduan?”'],
+			['Pesan', 'Jelaskan apa yang berubah setelah pengguna melanjutkan.'],
+			['Tindakan', 'Sediakan jalan keluar yang jelas dan beri nama tindakan utama sesuai hasilnya.']
+		],
+		good: '“Hapus foto?” diikuti tombol Batal dan Hapus foto.',
+		avoid: '“Anda yakin?” dengan pilihan Ya dan Tidak tanpa keterangan.',
+		access:
+			'Saat dialog terbuka, fokus harus berada di dalamnya. Coba berpindah dengan Tab, lalu tekan Escape dan pastikan fokus kembali ke tombol pembuka.'
+	},
+	form: {
+		parts: [
+			['Kelompok', 'Satukan isian yang berhubungan dalam fieldset dengan judul singkat.'],
+			['Validasi', 'Tampilkan alasan kesalahan dan cara memperbaikinya di dekat isian.'],
+			['Pengiriman', 'Pertahankan data yang sudah diisi saat proses gagal.']
+		],
+		good: 'Kelompokkan nama dan nomor telepon dalam bagian Data diri.',
+		avoid: 'Mencampur data pembayaran dan identitas tanpa pembatas.',
+		access:
+			'Gunakan label pada setiap isian dan urutkan fokus mengikuti urutan baca. Saat pengiriman gagal, arahkan fokus ke isian pertama yang perlu diperbaiki.'
+	},
+	field: {
+		parts: [
+			['Label', 'Sebutkan data yang diminta dan pertahankan label setelah pengguna mengetik.'],
+			['Petunjuk', 'Tambahkan contoh format atau ketentuan jika diperlukan.'],
+			['Pesan kesalahan', 'Tunjukkan bagian yang perlu diperbaiki dan berikan contoh yang valid.']
+		],
+		good: '“Alamat email” dengan contoh nama@contoh.id.',
+		avoid: 'Menggunakan placeholder sebagai satu-satunya label.',
+		access:
+			'Teruskan atribut control ke input, select, atau textarea agar label dan pesan terbaca bersama isian.'
+	},
+	'date-picker': {
+		parts: [
+			['Tanggal', 'Tampilkan tanggal terpilih dengan urutan hari, bulan, dan tahun.'],
+			['Navigasi', 'Gunakan panah di samping nama bulan untuk mencari tanggal lain.'],
+			['Pilihan', 'Klik tanggal untuk memperbarui nilai dan menutup kalender.']
+		],
+		good: '“Tanggal keberangkatan” agar konteks pilihan jelas.',
+		avoid: 'Tanggal singkat seperti 03/04/26 tanpa petunjuk format.',
+		access:
+			'Gunakan Tab untuk berpindah tombol dan Enter untuk memilih. Escape menutup kalender dan mengembalikan fokus ke kolom tanggal.'
+	},
+	combobox: {
+		parts: [
+			['Label', 'Beri nama yang menjelaskan jenis pilihan.'],
+			['Pencarian', 'Gunakan kata yang dikenal pengguna dan kelompokkan daftar yang panjang.'],
+			['Hasil', 'Tampilkan nilai terpilih saat daftar tertutup.']
+		],
+		good: 'Kolom provinsi yang bisa dicari berdasarkan nama wilayah.',
+		avoid: 'Memaksa pengguna mengingat kode wilayah untuk mencari nama.',
+		access:
+			'Pastikan pengguna dapat menelusuri opsi dengan tombol panah, memilih dengan Enter, dan menutup daftar dengan Escape.'
+	},
+	'input-group': {
+		parts: [
+			['Awalan', 'Letakkan kode negara atau mata uang sebelum kolom.'],
+			['Isian', 'Biarkan pengguna mengetik bagian yang dapat berubah.'],
+			['Akhiran', 'Tempatkan satuan setelah nilai jika dibaca dari kiri ke kanan.']
+		],
+		good: 'Tampilkan +62 sekali di depan nomor telepon.',
+		avoid: 'Meminta pengguna mengetik ulang awalan yang sudah ada.',
+		access:
+			'Sertakan satuan atau kode negara dalam label atau petunjuk yang terhubung dengan input.'
+	},
+	choice: {
+		parts: [
+			['Checkbox', 'Gunakan untuk pilihan mandiri yang boleh dipilih bersamaan.'],
+			['Radio', 'Gunakan untuk satu pilihan dari satu kelompok.'],
+			['Kelompok', 'Tulis pertanyaan sebagai judul dan gunakan jawaban yang sejajar.']
+		],
+		good: '“Pilih sesi” dengan opsi Pagi dan Siang berupa radio.',
+		avoid: 'Checkbox untuk beberapa pilihan yang saling meniadakan.',
+		access:
+			'Gabungkan pilihan terkait dalam fieldset dan legend. Hubungkan label agar teksnya bisa diklik.'
+	},
+	switch: {
+		parts: [
+			['Label', 'Sebutkan pengaturan yang akan diubah.'],
+			['Status', 'Terapkan perubahan segera setelah saklar diaktifkan.'],
+			['Nonaktif', 'Berikan alasan ketika pengguna tidak dapat mengubah pengaturan.']
+		],
+		good: '“Notifikasi email” dengan status aktif atau nonaktif.',
+		avoid: 'Menggunakan saklar untuk tindakan sekali jalan seperti mengirim pesan.',
+		access:
+			'Pertahankan label yang sama untuk kedua status. Pastikan tombol Spasi bisa mengubah pilihan saat saklar mendapat fokus.'
+	},
+	file: {
+		parts: [
+			['Berkas', 'Jelaskan dokumen yang perlu disiapkan.'],
+			['Batasan', 'Sebutkan format, ukuran maksimum, dan jumlah berkas sebelum pemilihan.'],
+			['Hasil', 'Tampilkan nama berkas dan sediakan cara mengganti pilihan.']
+		],
+		good: '“Unggah foto profil” dengan petunjuk JPG atau PNG, maksimal 2 MB.',
+		avoid: 'Baru menjelaskan persyaratan setelah unggahan gagal.',
+		access:
+			'Pertahankan input berkas bawaan agar pemilih berkas dapat dibuka dengan keyboard. Kaitkan petunjuk format dengan input.'
+	},
+	range: {
+		parts: [
+			['Rentang', 'Tentukan nilai paling rendah dan paling tinggi.'],
+			['Langkah', 'Atur perubahan nilai sesuai tingkat ketelitian yang dibutuhkan.'],
+			['Nilai', 'Tampilkan satuan dan arti batas skala.']
+		],
+		good: 'Skala prioritas 1 sampai 5 dengan penjelasan pada kedua ujung.',
+		avoid: 'Slider untuk nomor identitas atau nominal yang harus tepat.',
+		access:
+			'Gunakan input range dengan label yang jelas. Tombol panah mengubah nilai sesuai langkah yang ditentukan.'
+	},
+	alert: {
+		parts: [
+			['Sukses', 'Konfirmasi hasil tindakan, seperti perubahan yang tersimpan.'],
+			['Informasi', 'Sampaikan konteks yang membantu pengguna mengambil keputusan.'],
+			['Peringatan', 'Jelaskan risiko atau persyaratan yang masih kurang.'],
+			['Kesalahan', 'Terangkan kendala dan cara melanjutkan.']
+		],
+		good: '“Unggahan gagal. Periksa koneksi lalu coba lagi.”',
+		avoid: '“Error 500” tanpa langkah pemulihan.',
+		access:
+			'Tuliskan status dalam teks. Gunakan pengumuman mendesak hanya untuk informasi yang membutuhkan perhatian segera.'
+	},
+	badge: {
+		parts: [
+			['Label', 'Gunakan satu atau dua kata yang mudah dipindai.'],
+			['Warna', 'Pertahankan arti warna pada semua daftar.'],
+			['Posisi', 'Dekatkan status dengan objek yang dijelaskan.']
+		],
+		good: '“Diterima”, “Dikerjakan”, dan “Selesai” pada daftar tiket.',
+		avoid: 'Titik warna tanpa teks atau keterangan status.',
+		access:
+			'Pastikan status bisa dibaca tanpa mengandalkan warna. Untuk tindakan interaktif gunakan tombol atau tautan.'
+	},
+	'empty-state': {
+		parts: [
+			['Judul', 'Jelaskan apa yang belum tersedia.'],
+			['Deskripsi', 'Beri tahu kapan data akan muncul atau mengapa daftar kosong.'],
+			['Tindakan', 'Tawarkan langkah pertama yang relevan.']
+		],
+		good: '“Belum ada proyek” dengan tombol Buat proyek.',
+		avoid: '“Tidak ada data” tanpa konteks atau langkah berikutnya.',
+		access:
+			'Sediakan judul dan penjelasan dalam teks. Sembunyikan ilustrasi dekoratif dari pembaca layar.'
+	},
+	card: {
+		parts: [
+			['Judul', 'Kenalkan satu objek atau topik pada setiap kartu.'],
+			['Isi', 'Utamakan informasi yang dibutuhkan untuk mengambil keputusan.'],
+			['Tindakan', 'Tempatkan aksi yang berkaitan langsung dengan isi kartu.']
+		],
+		good: 'Satu kartu untuk satu tiket dengan ringkasan dan tautan detail.',
+		avoid: 'Menyatukan beberapa tiket dan satu tombol tanpa objek yang jelas.',
+		access:
+			'Gunakan tingkat judul yang sesuai dengan halaman. Hindari meletakkan tombol di dalam tautan yang membungkus seluruh kartu.'
+	},
+	'page-header': {
+		parts: [
+			['Konteks', 'Tampilkan nama bagian induk bila membantu orientasi.'],
+			['Judul', 'Gunakan nama yang konsisten dengan menu aktif.'],
+			['Aksi', 'Pilih satu tindakan utama untuk halaman ini.']
+		],
+		good: 'Judul “Proyek” dengan tombol Buat proyek.',
+		avoid: 'Memenuhi area judul dengan semua tindakan pada setiap baris.',
+		access:
+			'Jadikan judul halaman sebagai heading utama. Pastikan urutan baca tetap jelas ketika tombol berpindah ke baris berikutnya.'
+	},
+	table: {
+		parts: [
+			['Kolom', 'Berikan nama yang spesifik pada setiap kolom.'],
+			['Baris', 'Tampilkan satu objek per baris dan pertahankan format yang seragam.'],
+			['Layar kecil', 'Izinkan tabel digeser secara horizontal tanpa menggeser halaman.']
+		],
+		good: 'Kolom terpisah untuk nama, unit, dan status yang perlu dibandingkan.',
+		avoid: 'Menggabungkan semua informasi dalam satu kolom panjang.',
+		access:
+			'Gunakan elemen table dan th dengan scope yang sesuai. Tambahkan caption jika isi tabel tidak jelas dari judul terdekat.'
+	},
+	nav: {
+		parts: [
+			['Kelompok', 'Susun tautan yang saling terkait di bawah judul yang ringkas.'],
+			['Halaman aktif', 'Tandai satu tujuan yang sedang dibuka.'],
+			['Urutan', 'Pertahankan posisi menu antarhalaman.']
+		],
+		good: '“Profil”, “Kotak surat”, dan “Keamanan” sebagai tujuan yang jelas.',
+		avoid: 'Beberapa tautan dengan nama “Lainnya” pada tingkat yang sama.',
+		access:
+			'Beri nama pada setiap navigasi dan gunakan aria-current="page" pada tautan aktif. Pertahankan indikator fokus keyboard.'
+	},
+	logo: {
+		parts: [
+			['Warna', 'Gunakan logo gelap pada latar terang dan logo putih pada latar gelap.'],
+			['Ukuran', 'Pertahankan proporsi logo saat mengubah tinggi.'],
+			['Ruang bebas', 'Sisakan jarak yang cukup dari teks dan ikon lain.']
+		],
+		good: 'Gunakan simbol saja ketika nama produk sudah terlihat di sebelahnya.',
+		avoid: 'Menarik logo ke satu arah atau menambahkan bayangan tebal.',
+		access:
+			'Berikan nama yang bermakna pada tautan beranda. Hindari pengulangan nama produk oleh pembaca layar.'
+	},
+	illustration: {
+		parts: [
+			['Konteks', 'Pilih gambar yang mendukung pesan utama.'],
+			['Ukuran', 'Sisakan ruang untuk judul dan tindakan.'],
+			['Gerak', 'Gunakan interaksi penunjuk sebagai detail tambahan.']
+		],
+		good: 'Ilustrasi gembok di samping penjelasan tentang privasi akun.',
+		avoid: 'Mengandalkan animasi untuk menyampaikan instruksi penting.',
+		access:
+			'Jelaskan informasi penting dalam teks dan hormati pengaturan pengurangan gerak pengguna.'
+	}
+};
+
+export function guidance(name: string, category: string): Guidance {
+	if (guides[name]) return guides[name];
+	const notes: Record<string, [string, string]> = {
+		'Teks bergerak': [
+			'Gunakan frasa singkat yang terbaca saat animasi berhenti.',
+			'Sediakan isi teks dalam urutan baca yang utuh meski huruf bergerak terpisah.'
+		],
+		Animasi: [
+			'Pilih satu objek yang perlu mendapat perhatian.',
+			'Pastikan konten tetap terlihat ketika animasi dinonaktifkan.'
+		],
+		Latar: [
+			'Letakkan efek di belakang konten utama dan sisakan area tenang untuk teks.',
+			'Periksa kontras teks saat latar paling terang dan paling gelap.'
+		],
+		Interaktif: [
+			'Berikan petunjuk visual bahwa elemen dapat digunakan.',
+			'Sediakan interaksi keyboard atau sentuhan untuk fungsi yang dijalankan dengan penunjuk.'
+		],
+		Mikro: [
+			'Gunakan gerak singkat untuk memperjelas hasil tindakan.',
+			'Lengkapi perubahan visual dengan teks atau status yang dapat dibaca teknologi bantu.'
+		]
+	};
+	const [purpose, access] = notes[category];
+	return {
+		parts: [
+			['Penempatan', purpose],
+			['Pratinjau', 'Pilih Ulangi untuk menjalankan contoh dari awal.'],
+			['Implementasi', 'Buka tab Kode untuk menyalin contoh Svelte dan memeriksa dependensi.']
+		],
+		good: 'Batasi efek pada bagian yang membantu pengguna memahami halaman.',
+		avoid: 'Menjalankan beberapa efek yang berebut perhatian dalam satu area.',
+		access: access + ' Sediakan tampilan statis saat pengurangan gerak aktif.'
+	};
+}

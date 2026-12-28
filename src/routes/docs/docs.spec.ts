@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { items } from '../r/registry';
 import { examplesFor } from './examples.server';
 import { highlight } from './highlight.server';
-import { componentDocs, docs, effectDocs, llms, markdown } from './docs';
+import { componentDocs, docs, effectDocs, svelteDocs, llms, markdown } from './docs';
 import { effects } from '../r/effects';
 import { playgrounds } from './playground';
 
 const origin = 'https://ui.example';
 // effects are Svelte only: no classes, no React, Swift or Kotlin versions
-const kit = docs.filter((doc) => !doc.effect);
+const kit = docs.filter((doc) => !doc.svelteOnly);
 
 describe('docs', () => {
 	it('documents every registry component, with installable code', () => {
@@ -19,8 +19,16 @@ describe('docs', () => {
 			// consumers have no `#lib` barrel, only the installed folder
 			expect(doc.code, doc.name).not.toMatch(/from '#lib(?!\/nu-ui\/)/);
 		}
-		for (const doc of [...componentDocs, ...effectDocs])
+		for (const doc of [...componentDocs, ...svelteDocs, ...effectDocs])
 			expect(doc.props, doc.name).toContain('interface Props');
+	});
+
+	it('provides an installable Date Picker example for Svelte', async () => {
+		const date = docs.find((doc) => doc.name === 'date-picker')!;
+		const examples = await examplesFor(date);
+		expect(examples.map((example) => example.framework)).toEqual(['Svelte']);
+		expect(examples[0].code).toContain("from '#lib/nu-ui/components/DatePicker.svelte'");
+		expect(markdown(date, examples, origin)).toContain(origin + '/r/date-picker.json');
 	});
 
 	it('documents every effect with an example that uses it', () => {

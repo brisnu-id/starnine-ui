@@ -7,39 +7,47 @@
 	interface Entry {
 		title: string;
 		category: string;
-		href: string;
+		route:
+			| ['/']
+			| ['/docs']
+			| ['/docs/components']
+			| ['/brand']
+			| ['/docs/components/[name]', { name: string }];
 		icon: string;
 		keywords?: string;
 	}
 
-	let { docs }: { docs: { slug: string; title: string; category: string }[] } = $props();
+	let {
+		docs,
+		placeholder = 'Cari…'
+	}: { placeholder?: string; docs: { slug: string; title: string; category: string }[] } = $props();
 
 	const pages: Entry[] = [
 		{
 			title: 'Beranda',
 			category: 'Halaman',
-			href: resolve('/'),
+			route: ['/'],
 			icon: 'm3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7',
 			keywords: 'home'
 		},
 		{
 			title: 'Pengantar',
 			category: 'Halaman',
-			href: resolve('/docs'),
+			route: ['/docs'],
 			icon: 'M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14M8 7h8m-8 4h6',
 			keywords: 'docs dokumentasi install instalasi'
 		},
 		{
 			title: 'All Components',
 			category: 'Halaman',
-			href: resolve('/docs/components'),
+			route: ['/docs/components'],
 			icon: gridIcon,
 			keywords: 'components katalog'
 		},
 		{
 			title: 'Brand kit',
 			category: 'Halaman',
-			href: resolve('/brand'),
+			route: ['/brand'],
 			icon: 'M5 7V4h3m8 0h3v3m0 10v3h-3m-8 0H5v-3m3-1 4-8 4 8m-6-3h4',
 			keywords: 'pedoman logo warna tipografi'
 		}
@@ -58,7 +66,7 @@
 		...docs.map(({ slug, title, category }): Entry => ({
 			title,
 			category,
-			href: resolve('/docs/components/[name]', { name: slug }),
+			route: ['/docs/components/[name]', { name: slug }],
 			icon: categoryIcons[category] ?? gridIcon,
 			keywords: slug
 		}))
@@ -123,8 +131,7 @@
 
 	function navigate(entry: Entry) {
 		dialog.close();
-		// eslint-disable-next-line svelte/no-navigation-without-resolve -- entries use resolve above
-		void goto(entry.href);
+		void goto(resolve(...entry.route));
 	}
 
 	async function handleResultsKey(event: KeyboardEvent) {
@@ -169,7 +176,7 @@
 	onclick={open}
 >
 	{@render searchIcon()}
-	<span class="hidden md:inline">Cari…</span>
+	<span class="hidden md:inline">{placeholder}</span>
 	<kbd
 		class="ml-auto hidden h-5 items-center rounded border border-(--nu-line) bg-(--nu-canvas) px-1.5 font-mono text-xs text-(--nu-muted) shadow-xs md:inline-flex"
 		aria-hidden="true"
@@ -179,7 +186,9 @@
 </button>
 
 <dialog
-	bind:this={dialog}
+	{@attach (node: HTMLDialogElement) => {
+		dialog = node;
+	}}
 	class="nu-dialog command-palette overflow-hidden p-0"
 	aria-labelledby="{id}-title"
 	onpointerdown={(event) => {
@@ -217,7 +226,9 @@
 					{@render searchIcon()}
 				</span>
 				<input
-					bind:this={input}
+					{@attach (node: HTMLInputElement) => {
+						input = node;
+					}}
 					id="{id}-search"
 					class="nu-input pl-10"
 					placeholder="Cari halaman atau komponen…"
@@ -239,9 +250,14 @@
 			</div>
 		</div>
 
-		<div bind:this={resultsPanel} class="min-h-0 overflow-y-auto overscroll-contain p-2">
+		<div
+			{@attach (node: HTMLDivElement) => {
+				resultsPanel = node;
+			}}
+			class="min-h-0 overflow-y-auto overscroll-contain p-2"
+		>
 			<div id="{id}-results" role="listbox" aria-label="Tujuan navigasi">
-				{#each results as entry, index (entry.href)}
+				{#each results as entry, index (entry.route)}
 					<button
 						id="{id}-result-{index}"
 						type="button"

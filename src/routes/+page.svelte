@@ -32,7 +32,7 @@
 	</section>
 	<div class="nu-container">
 		<div class="deck"><ProductGallery /></div>
-		<section class="demo">
+		<section id="date-picker" class="demo">
 			<div class="copy">
 				<h2>Atur Tenggat Tugas.</h2>
 				<p class="description">
@@ -44,6 +44,12 @@
 					<p>
 						Klik panah untuk berpindah bulan, lalu pilih tanggal. Gunakan Tab untuk berpindah
 						tombol, Enter untuk memilih, atau Esc untuk menutup kalender.
+						<a
+							class="mt-3 block underline underline-offset-4"
+							href={resolve('/docs/components/[name]', { name: 'date-picker' })}
+						>
+							Lihat dokumentasi Date Picker →
+						</a>
 					</p>
 				</details>
 				<div class="other">

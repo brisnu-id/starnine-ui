@@ -15,8 +15,9 @@
 	let { data, children }: LayoutProps = $props();
 
 	const home = $derived(page.route.id === '/');
+	const guide = $derived(page.route.id === '/docs' || page.route.id === '/docs/components/[name]');
 	const description = $derived(
-		home
+		home || guide
 			? 'Star 9 UI menyediakan komponen siap pakai untuk membangun aplikasi web, iOS, dan Android.'
 			: 'Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa gradient. Salin kodenya, ubah, jadikan milikmu.'
 	);
@@ -41,11 +42,12 @@
 
 	const links = $derived.by(() => {
 		const path = page.url.pathname;
-		const inComponents = path.startsWith(resolve('/docs/components'));
+		const inComponents = !guide && path.startsWith(resolve('/docs/components'));
 		return [
+			...(guide ? [{ href: '/', label: 'Beranda', active: false } as const] : []),
 			{
 				href: '/docs',
-				label: home ? 'Dokumentasi' : 'Docs',
+				label: home || guide ? 'Dokumentasi' : 'Docs',
 				active: path.startsWith(resolve('/docs')) && !inComponents
 			},
 			{ href: '/docs/components', label: 'Komponen', active: inComponents },
@@ -76,6 +78,7 @@
 	<header
 		id="top"
 		class:home
+		class:guide
 		class="sticky top-0 z-50 border-b border-(--nu-line) px-[clamp(20px,5vw,48px)] transition-[background-color,backdrop-filter] duration-200 {scrollY >
 		0
 			? 'bg-(--nu-canvas)/80 backdrop-blur-xl'
@@ -83,7 +86,7 @@
 	>
 		<div class="mx-auto flex h-16 max-w-4xl items-center justify-between lg:max-w-[75rem]">
 			<a class="flex [&>.nu-logo]:text-lg" href={resolve('/')}>
-				<Logo color={home ? 'white' : 'brand'} size={home ? 42 : 40} />
+				<Logo color={home ? 'white' : 'brand'} size={home ? 42 : guide ? 38 : 40} />
 			</a>
 			<nav class="mr-6 ml-auto hidden gap-6 md:flex" aria-label="Utama">
 				{#each links as link (link.href)}
@@ -100,7 +103,31 @@
 				{#if home}<a class="hidden md:inline" href="https://github.com/pradityaaldi/nuix">
 						GitHub ↗
 					</a>{/if}
-				<CommandPalette docs={data.navigationDocs} />
+				<CommandPalette
+					docs={data.navigationDocs}
+					placeholder={guide ? 'Cari dokumentasi' : undefined}
+				/>
+				{#if guide}
+					<a
+						class="repo"
+						href="https://github.com/pradityaaldi/nuix"
+						aria-label="GitHub Star 9 UI"
+						target="_blank"
+						rel="noopener"
+					>
+						<svg
+							width="20"
+							height="20"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.7"
+							aria-hidden="true"
+						>
+							<path d="M11 4H4v16h16v-7M13 4h7v7M20 4 10 14" />
+						</svg>
+					</a>
+				{/if}
 				<button
 					type="button"
 					class="nu-btn nu-btn-ghost -mr-3 px-3 md:hidden"
@@ -184,6 +211,93 @@
 </div>
 
 <style>
+	header.guide {
+		background: white;
+		padding: 0 clamp(20px, 2.15vw, 31px);
+		border-color: #e8e8e8;
+	}
+	.guide > div {
+		height: 75px;
+		max-width: 1538px;
+	}
+	.guide :global(.nu-logo) {
+		font-size: 22px;
+		letter-spacing: -1px;
+		gap: 9px;
+	}
+	.guide nav {
+		height: 100%;
+		gap: clamp(20px, 3.85vw, 56px);
+		margin: 0 auto 0 clamp(36px, 10.8vw, 156px);
+	}
+	.guide nav a {
+		display: flex;
+		align-items: center;
+		font: 500 16px var(--nu-font-sans);
+		text-transform: none;
+		letter-spacing: -0.018em;
+		color: #525252;
+	}
+	.guide nav a[aria-current] {
+		color: #0c6e49;
+		font-weight: 600;
+		box-shadow: inset 0 -3px #0c6e49;
+	}
+	.guide nav a:hover,
+	.repo:hover {
+		color: #0c6e49;
+	}
+	.repo {
+		display: grid;
+		place-items: center;
+		width: 56px;
+		height: 44px;
+		margin-left: 21px;
+		color: #525252;
+	}
+	.guide :global(button[aria-label='Cari di situs']) {
+		height: 41px;
+		background: #f8faf9;
+		border-radius: 4px;
+		letter-spacing: -0.018em;
+	}
+	.guide :global(kbd) {
+		height: 25px;
+		box-shadow: none;
+	}
+	@media (min-width: 1024px) {
+		.guide :global(button[aria-label='Cari di situs']) {
+			width: clamp(235px, 20vw, 286px);
+		}
+	}
+	@media (max-width: 1199px) {
+		.guide nav {
+			margin-inline: auto;
+			gap: 24px;
+		}
+		.repo {
+			margin: 0;
+			width: 40px;
+		}
+	}
+	@media (max-width: 1023px) {
+		.guide > div {
+			height: 63px;
+		}
+		.guide :global(.nu-logo) {
+			font-size: 18px;
+		}
+		.guide nav {
+			gap: 18px;
+		}
+		.guide nav a {
+			font-size: 14px;
+		}
+		.repo,
+		.guide :global(button[aria-label='Cari di situs'] kbd) {
+			display: none;
+		}
+	}
 	header.home {
 		position: relative;
 		background: #073b32;
