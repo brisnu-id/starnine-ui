@@ -1,172 +1,507 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
-	import { Alert, Badge, Button, Card, Dialog, Field, Logo } from '#lib';
-	import Alerts from './docs/examples/alert.svelte';
-	import Empty from './docs/examples/empty-state.svelte';
-	import Menu from './docs/examples/nav.svelte';
-	import Tickets from './docs/examples/table.svelte';
-
-	// Sample numbers for the chart example.
-	const months = [
-		{ name: 'Jul', total: 42 },
-		{ name: 'Agu', total: 68 },
-		{ name: 'Sep', total: 55 },
-		{ name: 'Okt', total: 74 },
-		{ name: 'Nov', total: 38 }
-	];
-	const most = Math.max(...months.map((month) => month.total));
-
-	let open = $state(false);
+	import { resolve } from '$app/paths';
+	import { Logo } from '#lib';
+	import ProductGallery from './ProductGallery.svelte';
+	import DeadlinePicker from './DeadlinePicker.svelte';
+	const github = 'https://github.com/pradityaaldi/nuix';
 </script>
 
-<svelte:head>
-	<title>Star 9 UI</title>
-</svelte:head>
-
-<main data-reveal class="nu-container">
-	<section
-		data-reveal
-		class="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-3 py-14 text-center lg:py-20"
-	>
-		<h1 class="nu-heading m-0 text-[clamp(1.5rem,4vw,3rem)] leading-[1.05] whitespace-nowrap">
-			Landasan Untuk Design System
-		</h1>
-		<p class="m-0 max-w-xl text-lg leading-relaxed text-(--nu-muted)">
-			Komponen yang mudah dirangkai dan ramah akses. Salin kodenya, sesuaikan, dan jadikan milikmu.
-		</p>
-		<div class="nu-actions mt-2 justify-center gap-2">
-			<a class="nu-btn nu-btn-primary px-5 py-2.5 text-base" href={resolve('/docs')}>Install</a>
-			<a class="nu-btn nu-btn-outline px-5 py-2.5 text-base" href={resolve('/docs/components')}>
-				Lihat Komponen
-			</a>
+<svelte:head><title>Star 9 UI — Sistem Desain Web dan Mobile</title></svelte:head>
+<main>
+	<section class="hero">
+		{#each ['left', 'right'] as side (side)}
+			<div class="orbits {side}" aria-hidden="true">
+				{#each [155, 224, 293, 362, 431, 500] as radius, index (radius)}
+					<div class="orbit-line" style:width={radius * 2 + 'px'} style:--index={index}></div>
+				{/each}
+				<span class="star large"><Logo size={38} wordmark={false} color="white" /></span>
+				<span class="star small"><Logo size={20} wordmark={false} color="white" /></span>
+				<span class="star medium"><Logo size={24} wordmark={false} color="white" /></span>
+				<span class="spark"></span>
+			</div>
+		{/each}
+		<div class="nu-container relative">
+			<p class="label">SISTEM DESAIN &nbsp; / &nbsp; WEB + MOBILE</p>
+			<h1>Bangun Produk Digital <span>Dengan Star 9 UI.</span></h1>
+			<p class="intro">Rangkai komponen siap pakai untuk aplikasi web, iOS, dan Android.</p>
+			<div class="actions">
+				<a href={resolve('/docs')}>Mulai sekarang <span>→</span></a>
+				<a href={resolve('/docs/components')}>Lihat komponen <span>→</span></a>
+			</div>
 		</div>
-		<ul class="nu-label-mono m-0 mt-2 flex list-none items-center gap-4 p-0">
-			{#each [['React', asset('logos/react.svg')], ['Swift', asset('logos/swift.svg')], ['Kotlin', asset('logos/kotlin.svg')]] as [name, src] (name)}
-				<li class="flex items-center gap-1.5">
-					<img {src} alt="" class="size-3.5" />{name}
-				</li>
-			{/each}
-		</ul>
 	</section>
-
-	<!-- full-bleed, cut off and faded out like a preview -->
-	<div
-		class="relative left-1/2 h-[640px] w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent)] px-[clamp(20px,5vw,48px)]"
-	>
-		<section
-			data-reveal
-			class="columns-1 gap-4 pb-20 *:mb-4 *:break-inside-avoid md:columns-2 lg:columns-3 lg:pb-28 xl:columns-4"
-			aria-label="Contoh pemakaian"
-		>
-			<div class="nu-card nu-card-body grid justify-items-center gap-4 text-center">
-				<Logo wordmark={false} size={48} />
-				<div>
-					<p class="nu-heading m-0 text-lg">Masuk dengan akun</p>
-					<p class="nu-page-description">Satu akun untuk seluruh layanan digital.</p>
-				</div>
-				<input class="nu-input" type="email" placeholder="nama@contoh.com" aria-label="Email" />
-				<Button class="w-full">Lanjutkan</Button>
-			</div>
-
-			<div class="nu-card nu-card-body grid gap-4">
-				<div class="nu-actions">
-					<Button>Simpan</Button>
-					<Button variant="outline">Batal</Button>
-					<Button variant="ghost">Lewati</Button>
-				</div>
-				<input class="nu-input" type="search" placeholder="Cari aduan" aria-label="Cari aduan" />
-				<textarea class="nu-input" placeholder="Tulis pesan" aria-label="Pesan"></textarea>
-				<div class="nu-actions">
-					<Badge tone="success">Selesai</Badge>
-					<Badge tone="info">Dikerjakan</Badge>
-					<Badge tone="warning">Diteruskan</Badge>
-				</div>
-				<label class="nu-choice">
-					<input type="checkbox" checked /> Kirim salinan ke email saya
-				</label>
-				<div class="nu-actions">
-					<Button variant="outline" onclick={() => (open = true)}>Buka dialog</Button>
-				</div>
-			</div>
-
-			<div class="nu-card"><Empty /></div>
-
-			<!-- tighter cells, and no unit column once three or four columns make the card narrow -->
-			<div
-				class="[&_td]:px-3 lg:[&_td:nth-child(2)]:hidden [&_th]:px-3 lg:[&_th:nth-child(2)]:hidden"
-			>
-				<Tickets />
-			</div>
-
-			<Card title="Aduan selesai">
-				<ol class="flex h-48 items-end gap-3">
-					{#each months as month (month.name)}
-						<li class="grid h-full flex-1 grid-rows-[1fr_auto] items-end gap-2 text-center">
-							<div
-								class="rounded-(--nu-radius-control) bg-(--nu-brand-500)"
-								style:height="{(month.total / most) * 100}%"
-								aria-hidden="true"
-							></div>
-							<span class="text-xs text-(--nu-muted)">
-								{month.name}<span class="sr-only">: {month.total} aduan</span>
-							</span>
-						</li>
-					{/each}
-				</ol>
-				<dl class="my-4 grid grid-cols-2 gap-3">
-					<div class="rounded-(--nu-radius-control) bg-(--nu-stone) p-3">
-						<dt class="nu-label-mono">Balasan</dt>
-						<dd class="nu-heading">2 jam</dd>
+	<div class="nu-container">
+		<div class="deck"><ProductGallery /></div>
+		<section class="demo">
+			<div class="copy">
+				<h2>Atur Tenggat Tugas.</h2>
+				<p class="description">
+					Gunakan Date Picker untuk menentukan tenggat tugas, jadwal rapat, atau tanggal rilis. Klik
+					kolom tanggal untuk mencoba kalender.
+				</p>
+				<details>
+					<summary>Buka panduan Date Picker &nbsp; →</summary>
+					<p>
+						Klik panah untuk berpindah bulan, lalu pilih tanggal. Gunakan Tab untuk berpindah
+						tombol, Enter untuk memilih, atau Esc untuk menutup kalender.
+					</p>
+				</details>
+				<div class="other">
+					<p class="label">KOMPONEN LAIN</p>
+					<div class="flex flex-wrap justify-between gap-5">
+						{#each ['button', 'dialog', 'field', 'combobox'] as name (name)}
+							<a class="capitalize" href={resolve('/docs/components/[name]', { name })}>{name}</a>
+						{/each}
 					</div>
-					<div class="rounded-(--nu-radius-control) bg-(--nu-stone) p-3">
-						<dt class="nu-label-mono">Selesai</dt>
-						<dd class="nu-heading">92%</dd>
-					</div>
-				</dl>
-				<Button class="w-full">Lihat laporan</Button>
-			</Card>
-
-			<Card title="Pemberitahuan"><Alerts /></Card>
-
-			<Card title="Buat aduan">
-				<div class="grid gap-4">
-					<Field label="Judul">
-						{#snippet children(control)}
-							<input class="nu-input" placeholder="Tidak bisa masuk" {...control} />
-						{/snippet}
-					</Field>
-					<Field label="Aplikasi" hint="Pilih yang bermasalah.">
-						{#snippet children(control)}
-							<select class="nu-input" {...control}>
-								<option>Persuratan</option>
-								<option>Kepengurusan</option>
-							</select>
-						{/snippet}
-					</Field>
-					<Button>Kirim aduan</Button>
-					<Button variant="outline">Batal</Button>
 				</div>
-			</Card>
-
-			<Card title="Menu akun"><Menu /></Card>
-
-			<div>
-				<Alert tone="info" title="Butuh bantuan?">Tim support membalas di hari kerja.</Alert>
+			</div>
+			<DeadlinePicker />
+		</section>
+		<section class="brand">
+			<div class="flex flex-wrap items-baseline justify-between gap-3">
+				<h2>Identitas Visual Star 9 UI</h2>
+				<a class="more" href={resolve('/brand')}>Buka brand kit ↗</a>
+			</div>
+			<div class="tiles">
+				<a href="{resolve('/brand')}#logo">
+					<div class="logo"><Logo wordmark={false} size={112} color="white" /></div>
+					Logo<span>↗</span>
+				</a>
+				<a href="{resolve('/brand')}#tipografi">
+					<div class="type"><strong>Aa</strong>Sora &nbsp; / &nbsp; Geist</div>
+					Tipografi<span>↗</span>
+				</a>
+				<a href="{resolve('/brand')}#warna">
+					<div class="palette">
+						{#each ['#ddf8e8', '#a1eac5', '#5fdaa0', '#19b378', '#0c6e49', '#073b32'] as color (color)}<i
+								style:background={color}
+							></i>{/each}
+					</div>
+					Warna<span>↗</span>
+				</a>
 			</div>
 		</section>
 	</div>
 </main>
-
-<Dialog bind:open title="Tutup aduan?">
-	<p>Aduan yang ditutup tidak dikerjakan lagi.</p>
-	{#snippet actions()}
-		<Button variant="outline" onclick={() => (open = false)}>Batal</Button>
-		<Button variant="danger" onclick={() => (open = false)}>Tutup aduan</Button>
-	{/snippet}
-</Dialog>
+<footer>
+	<div class="nu-container">
+		<div class="links">
+			<a href={resolve('/')}><Logo color="white" size={45} /></a>
+			<a href={resolve('/docs')}>Dokumentasi</a>
+			<a href={resolve('/docs/components')}>Komponen</a><a href={github}>GitHub ↗</a>
+		</div>
+		<p>Sistem desain untuk membangun produk digital lintas platform.</p>
+		<div class="flex justify-between text-[15px]">
+			<span>© 2026 Star 9 UI</span><a href="#top">Kembali ke atas ↑</a>
+		</div>
+	</div>
+</footer>
 
 <style>
-	:global(body) {
-		overflow-x: clip;
+	main,
+	footer {
+		--pine: #073b32;
+		--lime: #baf79f;
+		--link: #0c6e49;
+		letter-spacing: -0.018em;
+	}
+	.hero,
+	footer,
+	.logo {
+		background: var(--pine);
+		color: white;
+	}
+	.hero {
+		position: relative;
+		overflow: hidden;
+		text-align: center;
+		padding: 65px 0 359px;
+	}
+	.orbits {
+		position: absolute;
+		top: 389px;
+		left: calc(50% - 750px);
+		pointer-events: none;
+		--phase: 0s;
+	}
+	.right {
+		left: calc(50% + 750px);
+		transform: rotate(180deg);
+		--phase: -5s;
+	}
+	.orbit-line {
+		position: absolute;
+		transform: translate(-50%, -50%);
+		aspect-ratio: 1;
+		border: 1px solid #27644f;
+		border-radius: 50%;
+		opacity: 0.55;
+	}
+	.star,
+	.spark {
+		position: absolute;
+		display: grid;
+		place-items: center;
+		opacity: 0.55;
+		/* Rotate about the common center, then move out to the matching ring. */
+		transform: rotate(var(--angle)) translateX(var(--radius)) translate(-50%, -50%);
+		transform-origin: 0 0;
+	}
+	.large {
+		--radius: 224px;
+		--angle: -52deg;
+		--arc: 12deg;
+		--period: 11s;
+	}
+	.small {
+		--radius: 293px;
+		--angle: 8deg;
+		--arc: -16deg;
+		--period: 14s;
+	}
+	.medium {
+		--radius: 155px;
+		--angle: 48deg;
+		--arc: 18deg;
+		--period: 9s;
+	}
+	.spark {
+		--radius: 431px;
+		--angle: -47deg;
+		--arc: 12deg;
+		--period: 12s;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--lime);
+		box-shadow: 0 0 12px #baf79f99;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.orbit-line {
+			animation: ripple 9s ease-in-out infinite;
+			animation-delay: calc(var(--phase) - 9s + var(--index) * 0.85s);
+		}
+		.star,
+		.spark {
+			animation: orbit var(--period) ease-in-out calc(var(--phase) - 4s) infinite alternate;
+		}
+		.small,
+		.spark {
+			animation-direction: alternate-reverse;
+		}
+	}
+	@keyframes ripple {
+		0%,
+		100% {
+			opacity: 0.18;
+		}
+		42% {
+			opacity: 0.67;
+		}
+	}
+	@keyframes orbit {
+		from {
+			transform: rotate(calc(var(--angle) - var(--arc))) translateX(var(--radius))
+				translate(-50%, -50%);
+		}
+		to {
+			transform: rotate(calc(var(--angle) + var(--arc))) translateX(var(--radius))
+				translate(-50%, -50%);
+		}
+	}
+	.label {
+		font: 500 13px/20px var(--nu-font-mono);
+		letter-spacing: 1px;
+		color: var(--link);
+	}
+	.hero .label {
+		color: var(--lime);
+		font-size: 14px;
+		letter-spacing: 1.5px;
+	}
+	h1,
+	h2,
+	.type strong {
+		font: 600 clamp(46px, 5.28vw, 76px)/1.12 var(--nu-font-heading);
+		letter-spacing: -0.063em;
+	}
+	h1 {
+		margin: 30px auto 34px;
+	}
+	h1 span {
+		display: block;
+		color: var(--lime);
+	}
+	.intro {
+		font-size: 21px;
+		color: #d7eae1;
+		line-height: 26px;
+	}
+	.actions {
+		display: flex;
+		justify-content: center;
+		gap: 14px;
+		margin-top: 46px;
+	}
+	.actions a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 20px;
+		min-width: 210px;
+		height: 50px;
+		border: 1px solid #74998c;
+		border-radius: 4px;
+		font-weight: 500;
+	}
+	.actions span {
+		font-size: 22px;
+	}
+	.actions a:first-child {
+		background: var(--lime);
+		color: var(--pine);
+		border-color: transparent;
+	}
+	.actions a:hover {
+		background: white;
+		color: var(--pine);
+	}
+	.deck {
+		margin-top: -214px;
+	}
+	.demo {
+		margin: 98px auto;
+		display: grid;
+		grid-template-columns: 38% 54.5%;
+		justify-content: space-between;
+		align-items: center;
+	}
+	h2 {
+		font-size: clamp(30px, 3vw, 43px);
+		letter-spacing: -0.058em;
+		line-height: 1.26;
+	}
+	.description {
+		color: #525252;
+		font-size: 20px;
+		line-height: 1.55;
+		margin-top: 24px;
+	}
+	summary,
+	.more {
+		color: var(--link);
+		font-weight: 600;
+		font-size: 17px;
+	}
+	summary {
+		list-style: none;
+		cursor: pointer;
+		margin: 35px 0 0;
+	}
+	details p {
+		margin-top: 14px;
+	}
+	.other,
+	.brand {
+		border-top: 1px solid #dfe7e2;
+	}
+	.other {
+		margin-top: 60px;
+		padding-top: 27px;
+		font-size: 17px;
+		font-weight: 500;
+	}
+	.other .label {
+		color: #686868;
+		margin-bottom: 20px;
+	}
+	.brand {
+		padding: 58px 0 100px;
+	}
+	.tiles {
+		margin-top: 47px;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+		font-size: 18px;
+		font-weight: 600;
+	}
+	.tiles a > div {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 400/211;
+		border-radius: 4px;
+		margin-bottom: 19px;
+	}
+	.tiles span {
+		float: right;
+		font-size: 20px;
+	}
+	.palette {
+		background: #f5f8f6;
+		gap: 1%;
+	}
+	.palette i {
+		width: 13.25%;
+		height: 54%;
+		border-radius: 4px;
+	}
+	.type {
+		flex-direction: column;
+		color: var(--pine);
+		background: #ddf8e8;
+		font: 500 15px var(--nu-font-mono);
+		gap: 10px;
+	}
+	.type strong {
+		font-size: min(7.5vw, 107px);
+	}
+	footer {
+		padding: 51px 0 39px;
+	}
+	.links {
+		display: flex;
+		align-items: center;
+		gap: 70px;
+		font-weight: 500;
+	}
+	.links :global(.nu-logo) {
+		font-size: 25px;
+		letter-spacing: -0.055em;
+	}
+	.links a:first-child {
+		margin-right: auto;
+		display: flex;
+	}
+	.links a:last-child {
+		margin-left: 80px;
+	}
+	footer p {
+		margin: 19px 0 29px;
+		border-bottom: 1px solid #396157;
+		padding-bottom: 38px;
+		color: #d0e7db;
+	}
+	footer a:hover,
+	.other a:hover,
+	summary:hover,
+	.brand a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	@media (max-width: 960px) {
+		.demo {
+			grid-template-columns: 44% 52%;
+		}
+		.links {
+			gap: 30px;
+		}
+		.links a:last-child {
+			margin: 0;
+		}
+		.orbits {
+			left: -352px;
+			top: 220px;
+		}
+		.small {
+			--radius: 362px;
+			--angle: 0deg;
+			--arc: 10deg;
+			opacity: 0.34;
+		}
+		.spark {
+			--angle: -31deg;
+			--arc: 4deg;
+		}
+		.right {
+			left: auto;
+			right: -352px;
+		}
+		.description {
+			font-size: 17px;
+		}
+	}
+	@media (max-width: 760px) {
+		.hero {
+			padding: 54px 0 calc(17vw + 94px);
+		}
+		.hero .label {
+			font-size: 11px;
+		}
+		h1 {
+			font-size: clamp(26px, 8.25vw, 52px);
+			margin: 24px auto;
+		}
+		.intro {
+			font-size: 16px;
+			line-height: 1.55;
+			max-width: 410px;
+			margin: auto;
+		}
+		.actions {
+			margin-top: 28px;
+			gap: 8px;
+		}
+		.actions a {
+			min-width: 0;
+			gap: 10px;
+			padding: 0 12px;
+			height: 46px;
+			font-size: 14px;
+		}
+		.deck {
+			margin-top: -17vw;
+		}
+		.demo {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 34px;
+			margin: 72px 0 60px;
+		}
+		.description,
+		summary,
+		.other {
+			margin-top: 20px;
+		}
+		.other {
+			padding-top: 18px;
+			font-size: 15px;
+		}
+		.brand {
+			padding: 40px 0 60px;
+		}
+		.tiles {
+			grid-template-columns: 1fr;
+			margin: 28px auto 0;
+			max-width: 430px;
+		}
+		.tiles a > div {
+			margin-bottom: 10px;
+		}
+		.type strong {
+			font-size: 84px;
+		}
+		.links {
+			flex-wrap: wrap;
+			gap: 18px;
+			font-size: 14px;
+		}
+		.links a:first-child {
+			width: 100%;
+		}
+		footer {
+			padding: 35px 0;
+		}
+	}
+	@media (max-width: 370px) {
+		.actions a {
+			padding: 0 8px;
+			gap: 4px;
+		}
+		.actions span {
+			font-size: 16px;
+		}
 	}
 </style>

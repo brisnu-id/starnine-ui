@@ -111,7 +111,7 @@
 	/>
 
 	<section data-reveal class="grid gap-4">
-		<h2 class="nu-heading text-xl">Logo proyekmu</h2>
+		<h2 id="logo" class="nu-heading text-xl">Logo proyekmu</h2>
 		<p class="nu-page-description">
 			Pilih varian logo yang terlihat jelas di atas latar proyekmu. Contoh ini memakai logo Star 9
 			UI dengan bintang berujung sembilan.
@@ -163,7 +163,7 @@
 		</div>
 	</section>
 
-	<section data-reveal class="grid gap-4">
+	<section id="warna" data-reveal class="grid scroll-mt-10 gap-4">
 		<h2 class="nu-heading text-xl">Warna</h2>
 		<p class="nu-page-description">
 			Hijau memimpin, putih jadi latar, ungu hanya aksen. Di komponen pakai token peran, bukan hex
@@ -259,7 +259,7 @@
 	</section>
 
 	<section data-reveal class="grid gap-4">
-		<h2 class="nu-heading text-xl">Tipografi</h2>
+		<h2 id="tipografi" class="nu-heading text-xl">Tipografi</h2>
 		<div class="nu-card nu-card-body grid gap-5">
 			<div>
 				<p class="nu-label-mono">Sora 600, judul</p>

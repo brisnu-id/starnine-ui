@@ -26,15 +26,17 @@ test('component page shows a working preview next to its code', async ({ page })
 
 test('the controls change the preview and its code', async ({ page }) => {
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
-	await page.getByLabel('Varian').selectOption('outline');
+	await page.getByLabel('Varian', { exact: true }).selectOption('outline');
 	await page.getByLabel('Teks', { exact: true }).fill('Kirim');
 	const panel = page.getByRole('tabpanel');
-	await expect(panel.getByRole('button', { name: 'Kirim' })).toHaveClass(/nu-btn-outline/);
+	await expect(panel.getByRole('button', { name: 'Kirim (outline)', exact: true })).toHaveClass(
+		/nu-btn-outline/
+	);
 	await expect(panel.locator('pre').first()).toContainText(
 		'<Button variant="outline">Kirim</Button>'
 	);
 	await page.getByRole('button', { name: 'Kembalikan' }).click();
-	await expect(panel.getByRole('button', { name: 'Simpan', exact: true })).toBeVisible();
+	await expect(panel.getByRole('button', { name: 'Simpan (primary)', exact: true })).toBeVisible();
 });
 
 test('picking a framework switches the code and the install command', async ({ page }) => {
@@ -167,4 +169,44 @@ test('nothing is held back with reduced motion', async ({ page }) => {
 	await page.getByRole('link', { name: 'Docs', exact: true }).first().click();
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pengantar');
 	await expect(page.locator('.reveal-wait')).toHaveCount(0);
+});
+
+test('product showcase loops and supports manual navigation while paused', async ({ page }) => {
+	await page.goto('/', { waitUntil: 'networkidle' });
+	const gallery = page.getByRole('region', { name: 'Contoh produk' });
+	const active = gallery.locator('button[aria-current=true]');
+	await gallery.getByRole('button', { name: 'Pemesanan Tiket' }).click();
+	await expect(active).toHaveAccessibleName('Form Wizard', { timeout: 6500 });
+	await gallery.getByRole('button', { name: 'Jeda galeri' }).click();
+	await gallery.getByRole('button', { name: 'Contoh sebelumnya' }).click();
+	await expect(active).toHaveAccessibleName('Pemesanan Tiket');
+	await gallery.getByRole('button', { name: 'Contoh berikutnya' }).click();
+	await expect(active).toHaveAccessibleName('Form Wizard');
+	await expect(gallery.getByRole('button', { name: 'Putar galeri' })).toBeVisible();
+});
+
+test('mobile landing page respects reduced motion and supports picking a deadline', async ({
+	page
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/', { waitUntil: 'networkidle' });
+	await expect(page.getByRole('button', { name: 'Putar galeri' })).toBeVisible();
+	await page.getByRole('button', { name: 'Bulan berikutnya' }).click();
+	await page.getByRole('button', { name: '15 Januari 2027', exact: true }).click();
+	const field = page.getByRole('button', { name: /Tenggat tugas/ });
+	await expect(field).toHaveText(/15\s*\/\s*01\s*\/\s*2027/);
+	await field.click();
+	await page.keyboard.press('Escape');
+	await expect(field).toHaveAttribute('aria-expanded', 'false');
+	await expect(field).toBeFocused();
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('landing navigation renders before hydration', async ({ browser }) => {
+	const page = await browser.newPage({ javaScriptEnabled: false });
+	await page.goto('/');
+	await expect(page.locator('header')).toContainText('Panduan AI');
+	await expect(page.locator('footer')).toHaveCount(1);
+	await page.close();
 });

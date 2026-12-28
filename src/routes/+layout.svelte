@@ -4,6 +4,7 @@
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import favicon from '#lib/assets/brand/favicon.svg';
 	import { Logo } from '#lib';
 	import CommandPalette from './CommandPalette.svelte';
@@ -13,13 +14,25 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	const description =
-		'Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa gradient. Salin kodenya, ubah, jadikan milikmu.';
+	const home = $derived(page.route.id === '/');
+	const description = $derived(
+		home
+			? 'Star 9 UI menyediakan komponen siap pakai untuk membangun aplikasi web, iOS, dan Android.'
+			: 'Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa gradient. Salin kodenya, ubah, jadikan milikmu.'
+	);
 
 	let scrollY = $state(0);
 	let menuOpen = $state(false);
 	let closeInstantly = $state(false);
-	afterNavigate(({ from, to }) => {
+	afterNavigate(({ from, to, type }) => {
+		if (
+			type === 'link' &&
+			from?.route.id === '/' &&
+			to?.route.id === '/brand' &&
+			to.url.hash === '#tipografi'
+		) {
+			window.scrollTo({ top: 0, behavior: prefersReducedMotion.current ? 'instant' : 'smooth' });
+		}
 		closeInstantly = from?.url.pathname !== to?.url.pathname;
 		menuOpen = false;
 		revealOnScroll();
@@ -31,13 +44,14 @@
 		const inComponents = path.startsWith(resolve('/docs/components'));
 		return [
 			{
-				href: resolve('/docs'),
-				label: 'Docs',
+				href: '/docs',
+				label: home ? 'Dokumentasi' : 'Docs',
 				active: path.startsWith(resolve('/docs')) && !inComponents
 			},
-			{ href: resolve('/docs/components'), label: 'Komponen', active: inComponents },
-			{ href: resolve('/brand'), label: 'Brand kit', active: path === resolve('/brand') }
-		];
+			{ href: '/docs/components', label: 'Komponen', active: inComponents },
+			{ href: '/brand', label: 'Brand kit', active: path === resolve('/brand') },
+			...(home ? [{ href: '/docs#ai', label: 'Panduan AI', active: false } as const] : [])
+		] as const;
 	});
 </script>
 
@@ -60,18 +74,22 @@
 
 <div class="nu-root flex min-h-screen flex-col">
 	<header
-		class="sticky top-0 z-50 border-b border-(--nu-line) px-[clamp(20px,5vw,48px)] transition-[background-color,backdrop-filter] duration-200 {scrollY > 0
+		id="top"
+		class:home
+		class="sticky top-0 z-50 border-b border-(--nu-line) px-[clamp(20px,5vw,48px)] transition-[background-color,backdrop-filter] duration-200 {scrollY >
+		0
 			? 'bg-(--nu-canvas)/80 backdrop-blur-xl'
 			: 'bg-transparent'}"
 	>
 		<div class="mx-auto flex h-16 max-w-4xl items-center justify-between lg:max-w-[75rem]">
-			<a class="flex [&>.nu-logo]:text-lg" href={resolve('/')}><Logo size={40} /></a>
+			<a class="flex [&>.nu-logo]:text-lg" href={resolve('/')}>
+				<Logo color={home ? 'white' : 'brand'} size={home ? 42 : 40} />
+			</a>
 			<nav class="mr-6 ml-auto hidden gap-6 md:flex" aria-label="Utama">
 				{#each links as link (link.href)}
-					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
 					<a
 						class="font-mono text-xs tracking-wider text-(--nu-muted) uppercase hover:text-(--nu-ink) aria-[current=page]:text-(--nu-ink)"
-						href={link.href}
+						href={resolve(link.href)}
 						aria-current={link.active ? 'page' : undefined}
 					>
 						{link.label}
@@ -79,6 +97,9 @@
 				{/each}
 			</nav>
 			<div class="flex items-center gap-1">
+				{#if home}<a class="hidden md:inline" href="https://github.com/pradityaaldi/nuix">
+						GitHub ↗
+					</a>{/if}
 				<CommandPalette docs={data.navigationDocs} />
 				<button
 					type="button"
@@ -141,11 +162,10 @@
 		</div>
 		<nav class="nu-container divide-y divide-(--nu-line) pt-4" aria-label="Utama">
 			{#each links as link, index (link.href)}
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
 				<a
 					class="flex items-center gap-4 py-5"
 					style:--i={index}
-					href={link.href}
+					href={resolve(link.href)}
 					aria-current={link.active ? 'page' : undefined}
 				>
 					<span class="font-mono text-xs text-(--nu-faint)">0{index + 1}</span>
@@ -160,5 +180,70 @@
 	<div class="flex-1">{@render children()}</div>
 
 	<!-- the docs pages render it inside their content column -->
-	{#if !page.url.pathname.startsWith('/docs')}<Footer />{/if}
+	{#if !home && !page.url.pathname.startsWith('/docs')}<Footer />{/if}
 </div>
+
+<style>
+	header.home {
+		position: relative;
+		background: #073b32;
+		color: white;
+		border: none;
+		padding: 0;
+	}
+	.home > div {
+		height: 86px;
+		max-width: 84rem;
+		padding-inline: clamp(20px, 5vw, 48px);
+		font-weight: 500;
+	}
+	.home > div::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(1248px, 100% - 40px);
+		border-bottom: 1px solid #2a584d;
+	}
+	.home :global(.nu-logo) {
+		font-size: 23px;
+		letter-spacing: -0.055em;
+	}
+	.home nav {
+		margin-inline: auto;
+		gap: clamp(18px, 3vw, 46px);
+	}
+	.home nav a {
+		font: inherit;
+		letter-spacing: -0.018em;
+		text-transform: none;
+		color: white;
+	}
+	.home a:hover,
+	.home nav a:hover {
+		color: #baf79f;
+	}
+	.home :global(button[aria-label='Cari di situs']),
+	.home button {
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		justify-content: center;
+		background: transparent;
+		border: 0;
+		color: white;
+	}
+	.home :global(button[aria-label='Cari di situs'] :is(span, kbd)) {
+		display: none;
+	}
+	@media (max-width: 950px) {
+		.home > div {
+			font-size: 14px;
+			height: 72px;
+		}
+		.home :global(.nu-logo) {
+			font-size: 18px;
+		}
+	}
+</style>
