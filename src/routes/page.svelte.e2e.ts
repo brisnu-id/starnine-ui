@@ -80,6 +80,11 @@ test('global navigation opens with Cmd+K and navigates by keyboard', async ({ pa
 	const palette = page.getByRole('dialog', { name: 'Navigasi cepat' });
 	const search = palette.getByRole('combobox');
 	await expect(search).toBeFocused();
+	await expect(palette.getByRole('option').locator('svg[aria-hidden="true"]')).toHaveCount(4);
+	await search.fill('button');
+	await expect(
+		palette.getByRole('option', { name: 'Button Aksi', exact: true }).locator('svg')
+	).toBeVisible();
 	await search.fill('tidak-ada-hasil');
 	await expect(palette.getByRole('status')).toContainText('Tidak ada hasil');
 	await search.press('Escape');
@@ -97,6 +102,7 @@ test('global navigation opens with Cmd+K and navigates by keyboard', async ({ pa
 	await page.keyboard.press('Control+k');
 	await search.fill('blur-text');
 	await expect(palette.getByRole('option', { selected: true })).toContainText('Blur Text');
+	await expect(palette.getByRole('option', { selected: true }).locator('svg')).toBeVisible();
 	await search.press('Enter');
 	await expect(page).toHaveURL(/\/docs\/components\/blur-text$/);
 	await expect(palette).toBeHidden();
@@ -104,7 +110,7 @@ test('global navigation opens with Cmd+K and navigates by keyboard', async ({ pa
 
 test('global navigation is available from the mobile header', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto('/docs/components/button');
+	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
 	await page.getByRole('button', { name: 'Cari di situs' }).click();
 	const palette = page.getByRole('dialog', { name: 'Navigasi cepat' });
 	await palette.getByRole('option', { name: /^Brand kit/ }).click();

@@ -2,34 +2,45 @@
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { onMount, tick } from 'svelte';
+	import { categoryIcons, gridIcon } from './docs/icons/navigation';
 
 	interface Entry {
 		title: string;
 		category: string;
 		href: string;
+		icon: string;
 		keywords?: string;
 	}
 
 	let { docs }: { docs: { slug: string; title: string; category: string }[] } = $props();
 
 	const pages: Entry[] = [
-		{ title: 'Beranda', category: 'Halaman', href: resolve('/'), keywords: 'home' },
+		{
+			title: 'Beranda',
+			category: 'Halaman',
+			href: resolve('/'),
+			icon: 'm3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7',
+			keywords: 'home'
+		},
 		{
 			title: 'Pengantar',
 			category: 'Halaman',
 			href: resolve('/docs'),
+			icon: 'M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14M8 7h8m-8 4h6',
 			keywords: 'docs dokumentasi install instalasi'
 		},
 		{
-			title: 'Semua komponen',
+			title: 'All Components',
 			category: 'Halaman',
 			href: resolve('/docs/components'),
+			icon: gridIcon,
 			keywords: 'components katalog'
 		},
 		{
 			title: 'Brand kit',
 			category: 'Halaman',
 			href: resolve('/brand'),
+			icon: 'M5 7V4h3m8 0h3v3m0 10v3h-3m-8 0H5v-3m3-1 4-8 4 8m-6-3h4',
 			keywords: 'pedoman logo warna tipografi'
 		}
 	];
@@ -48,6 +59,7 @@
 			title,
 			category,
 			href: resolve('/docs/components/[name]', { name: slug }),
+			icon: categoryIcons[category] ?? gridIcon,
 			keywords: slug
 		}))
 	]);
@@ -180,11 +192,21 @@
 				<h2 id="{id}-title" class="nu-dialog-title m-0 px-1">Navigasi cepat</h2>
 				<button
 					type="button"
-					class="nu-btn nu-btn-ghost px-3 py-1"
+					class="nu-btn nu-btn-ghost size-11 p-0"
 					aria-label="Tutup navigasi cepat"
 					onclick={() => dialog.close()}
 				>
-					<span aria-hidden="true">Tutup</span>
+					<svg
+						viewBox="0 0 24 24"
+						class="size-5"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<path d="m6 6 12 12M18 6 6 18" />
+					</svg>
 				</button>
 			</div>
 			<label class="nu-label sr-only" for="{id}-search">Cari halaman atau komponen</label>
@@ -226,10 +248,22 @@
 						role="option"
 						tabindex="-1"
 						aria-selected={index === activeIndex}
-						class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-(--nu-radius-control) px-3 py-2 text-left text-sm text-(--nu-ink) hover:bg-(--nu-stone) aria-selected:bg-(--nu-success-bg)"
+						class="group flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-(--nu-radius-control) px-3 py-2 text-left text-sm text-(--nu-ink) hover:bg-(--nu-stone) aria-selected:bg-(--nu-success-bg)"
 						onclick={() => navigate(entry)}
 					>
-						<span class="font-medium">{entry.title}</span>
+						<svg
+							viewBox="0 0 24 24"
+							class="size-4 shrink-0 text-(--nu-muted) group-aria-selected:text-(--nu-success-text)"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.6"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d={entry.icon} />
+						</svg>
+						<span class="min-w-0 flex-1 font-medium">{entry.title}</span>
 						<span class="shrink-0 text-xs text-(--nu-muted)">{entry.category}</span>
 					</button>
 				{/each}

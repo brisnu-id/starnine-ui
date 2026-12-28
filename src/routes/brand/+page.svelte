@@ -383,7 +383,7 @@
 				ada untuk React, SwiftUI, dan Jetpack Compose; di HTML biasa pakai class <code>nu-*</code>.
 			</li>
 		</ul>
-		<a class="nu-link text-sm" href={resolve('/docs/components')}>Lihat semua komponen</a>
+		<a class="nu-link text-sm" href={resolve('/docs/components')}>View All Components</a>
 	</section>
 
 	<section data-reveal class="grid gap-4">
