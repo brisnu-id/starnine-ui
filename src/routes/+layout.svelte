@@ -60,13 +60,13 @@
 
 <div class="nu-root flex min-h-screen flex-col">
 	<header
-		class="sticky top-0 z-50 transition-[background-color,backdrop-filter] duration-200 {scrollY > 0
+		class="sticky top-0 z-50 border-b border-(--nu-line) px-[clamp(20px,5vw,48px)] transition-[background-color,backdrop-filter] duration-200 {scrollY > 0
 			? 'bg-(--nu-canvas)/80 backdrop-blur-xl'
 			: 'bg-transparent'}"
 	>
-		<div class="flex h-16 items-center justify-between px-[clamp(20px,5vw,48px)]">
+		<div class="mx-auto flex h-16 max-w-4xl items-center justify-between lg:max-w-[75rem]">
 			<a class="flex [&>.nu-logo]:text-lg" href={resolve('/')}><Logo size={40} /></a>
-			<nav class="hidden gap-6 md:flex" aria-label="Utama">
+			<nav class="mr-6 ml-auto hidden gap-6 md:flex" aria-label="Utama">
 				{#each links as link (link.href)}
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
 					<a

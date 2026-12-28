@@ -162,16 +162,16 @@
 
 <button
 	type="button"
-	class="nu-btn nu-btn-ghost gap-2 px-3"
+	class="inline-flex size-10 cursor-pointer items-center justify-center gap-2 rounded-(--nu-radius-control) border border-(--nu-line) bg-(--nu-stone) text-sm text-(--nu-muted) transition-colors hover:border-(--nu-line-strong) hover:text-(--nu-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nu-brand-500) md:h-9 md:w-40 md:justify-start md:pr-2 md:pl-2.5"
 	aria-label="Cari di situs"
 	aria-haspopup="dialog"
 	aria-keyshortcuts="Meta+K Control+K"
 	onclick={open}
 >
 	{@render searchIcon()}
-	<span class="hidden md:inline">Cari</span>
+	<span class="hidden md:inline">Cari…</span>
 	<kbd
-		class="hidden rounded border border-(--nu-line) px-1.5 font-mono text-xs text-(--nu-muted) md:inline"
+		class="ml-auto hidden h-5 items-center rounded border border-(--nu-line) bg-(--nu-canvas) px-1.5 font-mono text-xs text-(--nu-muted) shadow-xs md:inline-flex"
 		aria-hidden="true"
 	>
 		{shortcut}

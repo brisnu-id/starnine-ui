@@ -16,11 +16,19 @@
 	});
 
 	let filter = $state('');
-	// '' shows every category
-	let only = $state('');
+	const groups = [
+		{ label: 'Semua kategori', icon: gridIcon, names: [] },
+		{ label: 'Aksi dan isian', icon: categoryIcons.Aksi, names: ['Aksi', 'Isian'] },
+		{ label: 'Status dan tata letak', icon: categoryIcons['Tata letak'], names: ['Status', 'Tata letak'] },
+		{ label: 'Brand dan latar', icon: categoryIcons.Brand, names: ['Brand', 'Latar'] },
+		{ label: 'Teks bergerak dan animasi', icon: categoryIcons.Animasi, names: ['Teks bergerak', 'Animasi'] },
+		{ label: 'Interaktif dan mikro', icon: categoryIcons.Interaktif, names: ['Interaktif', 'Mikro'] }
+	];
+	let activeTab = $state(0);
+	const selected = $derived(groups[activeTab].names);
 	const shown = $derived(
 		categories
-			.filter((category) => !only || category.name === only)
+			.filter((category) => !selected.length || selected.includes(category.name))
 			.map((category) => ({
 				...category,
 				docs: category.docs.filter((doc) =>
@@ -29,8 +37,6 @@
 			}))
 			.filter((category) => category.docs.length)
 	);
-
-	const activeTab = $derived(only ? categories.findIndex((c) => c.name === only) + 1 : 0);
 
 	const current = (path: string) => (page.url.pathname === path ? 'page' : undefined);
 
@@ -53,14 +59,14 @@
 	</svg>
 {/snippet}
 
-{#snippet tab(name: string, label: string, d: string)}
+{#snippet tab(index: number, label: string, d: string)}
 	<button
 		type="button"
-		class="grid h-9 cursor-pointer place-items-center relative z-10 rounded-sm text-(--nu-muted) transition-colors duration-200 hover:text-(--nu-ink) aria-pressed:text-(--nu-ink)"
+		class="grid h-9 cursor-pointer place-items-center relative z-10 rounded-sm text-(--nu-muted) transition-colors duration-200 hover:text-(--nu-ink) aria-pressed:text-(--nu-brand-700) aria-pressed:[&_svg]:stroke-[2.4]"
 		aria-label={label}
 		title={label}
-		aria-pressed={only === name}
-		onclick={() => (only = name)}
+		aria-pressed={activeTab === index}
+		onclick={() => (activeTab = index)}
 	>
 		{@render icon(d)}
 	</button>
@@ -69,7 +75,7 @@
 {#snippet menu()}
 	<nav class="grid gap-6" aria-label="Dokumentasi">
 		<div
-			class="grid gap-2 lg:sticky lg:-top-3 lg:z-10 lg:-mx-3 lg:-mt-3 lg:bg-(--nu-stone) lg:px-3 lg:pt-3 lg:pb-3"
+			class="grid gap-2 lg:sticky lg:-top-3 lg:z-10 lg:-mx-3 lg:-mt-3 lg:bg-(--sidebar-bg) lg:px-3 lg:pt-3 lg:pb-3"
 		>
 			<a
 				class="flex min-h-10 items-center gap-2 rounded-(--nu-radius-control) border border-(--nu-line-strong) bg-(--nu-canvas) px-3 text-sm font-medium text-(--nu-ink) no-underline"
@@ -84,17 +90,13 @@
 				role="group"
 				aria-label="Saring kategori"
 			>
-				<!-- slides under the active tab; 6 equal cells a row, 4px gap, rows as tall as the h-9 tabs -->
 				<span
 					class="pointer-events-none absolute top-1 left-1 h-9 w-[calc((100%-1.75rem)/6)] rounded-sm bg-(--nu-stone) shadow-[inset_0_0_0_1px_var(--nu-line)] transition-transform duration-300 ease-out motion-reduce:transition-none"
-					style:transform="translate(calc({activeTab % 6} * (100% + 0.25rem)), calc({Math.floor(
-						activeTab / 6
-					)} * (100% + 0.25rem)))"
+					style:transform="translateX(calc({activeTab} * (100% + 0.25rem)))"
 					aria-hidden="true"
 				></span>
-					{@render tab('', 'Semua kategori', gridIcon)}
-				{#each categories as category (category.name)}
-						{@render tab(category.name, category.name, categoryIcons[category.name] ?? gridIcon)}
+				{#each groups as group, index (group.label)}
+					{@render tab(index, group.label, group.icon)}
 				{/each}
 			</div>
 			<div class="relative text-(--nu-muted)">
@@ -132,20 +134,20 @@
 	</nav>
 {/snippet}
 
-<!-- full width with the header's gutter; the right column is kept free for Toc, so content is centred on the screen -->
 <div
-	class="grid grid-cols-1 gap-8 px-[clamp(20px,5vw,48px)] lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[16rem_minmax(0,1fr)_16rem]"
+	class="grid grid-cols-1 gap-8 px-[clamp(20px,5vw,48px)] lg:grid-cols-[16rem_minmax(0,var(--docs-content-width))] lg:justify-center lg:gap-12"
+	style:--docs-content-width="56rem"
 >
 	<details class="nu-card mt-8 lg:hidden" bind:open>
 		<summary class="nu-label cursor-pointer p-3">Menu dokumentasi</summary>
 		<div class="p-2">{@render menu()}</div>
 	</details>
 	<div
-		class="sticky top-20 mb-8 hidden h-[calc(100dvh-6rem)] [scrollbar-width:none] self-start overflow-y-auto rounded-(--nu-radius-card) border border-(--nu-line) bg-(--nu-stone) p-3 shadow-[0_8px_24px_rgb(10_10_10/0.08)] lg:block [&_.nu-nav_a:hover]:bg-(--nu-line)! [&_.nu-nav_a[aria-current=page]]:bg-(--nu-canvas)! [&_.nu-nav_a[aria-current=page]]:text-(--nu-ink)! [&_.nu-nav_a[aria-current=page]]:shadow-[inset_0_0_0_1px_var(--nu-line)]"
+		class="sticky top-[calc(6rem+1px)] my-8 hidden h-[calc(100dvh-7rem-1px)] [scrollbar-width:none] self-start overflow-y-auto rounded-(--nu-radius-card) border border-(--nu-line) [--sidebar-bg:#fafafa] bg-(--sidebar-bg) p-3 lg:block [&_.nu-nav_a:hover]:bg-(--nu-line)! [&_.nu-nav_a[aria-current=page]]:bg-(--nu-canvas)! [&_.nu-nav_a[aria-current=page]]:text-(--nu-ink)! [&_.nu-nav_a[aria-current=page]]:shadow-[inset_0_0_0_1px_var(--nu-line)]"
 	>
 		{@render menu()}
 	</div>
-	<div class="mx-auto w-full max-w-3xl min-w-0 py-8">
+	<div class="mx-auto w-full max-w-(--docs-content-width) min-w-0 py-8">
 		{@render children()}
 		<Footer />
 	</div>
