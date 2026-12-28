@@ -32,7 +32,7 @@ export interface Doc {
 const classes: Record<string, string> = {
 	alert: 'nu-alert + nu-alert-success | -info | -warning | -danger, judul: nu-alert-title',
 	badge: 'nu-badge + nu-badge-success | -info | -cyan | -warning | -danger',
-	button: 'nu-btn + nu-btn-primary | -outline | -ghost | -danger',
+	button: 'nu-btn + nu-btn-primary | -accent | -outline | -ghost | -danger',
 	combobox:
 		'nu-combobox, nu-combobox-list, nu-combobox-option (di HTML biasa: nu-input + <datalist>)',
 	card: 'nu-card, nu-card-header, nu-card-title, nu-card-body',

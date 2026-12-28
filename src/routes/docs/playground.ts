@@ -22,6 +22,7 @@ export interface Playground {
 }
 
 const tones = ['success', 'info', 'warning', 'danger'] as const;
+export const buttonVariants = ['primary', 'accent', 'outline', 'ghost', 'danger'] as const;
 const quote = (text: string) => text.replaceAll('"', '&quot;');
 
 function attributes(controls: Control[], values: Values, skip: string[] = []) {
@@ -69,7 +70,7 @@ export const playgrounds: Record<string, Playground> = {
 				prop: 'variant',
 				label: 'Varian',
 				type: 'select',
-				options: ['primary', 'accent', 'outline', 'ghost', 'danger'],
+				options: buttonVariants,
 				omit: 'primary'
 			},
 			text('text', 'Teks'),

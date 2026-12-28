@@ -177,6 +177,13 @@
 					<Customize {playground} bind:values={settings[doc.name]} />
 				{/if}
 
+				{#if doc.name === 'button'}
+					<section class="flex flex-col gap-3" id="contoh-penggunaan">
+						<h2 class="nu-heading text-xl">Contoh penggunaan</h2>
+						<Preview />
+					</section>
+				{/if}
+
 				{#if data.props}
 					<section class="flex flex-col gap-3" id="props">
 						<h2 class="nu-heading text-xl">Props</h2>
@@ -224,7 +231,7 @@
 
 				<section class="flex flex-col gap-3" id="contoh">
 					<h2 class="nu-heading text-xl">Contoh</h2>
-					{#if playground}
+					{#if playground && doc.name !== 'button'}
 						<div class="nu-card p-6"><Preview /></div>
 					{/if}
 					{#key current.framework}

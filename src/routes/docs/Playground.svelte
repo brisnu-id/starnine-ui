@@ -11,7 +11,7 @@
 		Logo,
 		PageHeader
 	} from '#lib';
-	import type { Values } from './playground';
+	import { buttonVariants, type Values } from './playground';
 
 	// the values come from the controls of the same component, so their types match
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -22,9 +22,35 @@
 </script>
 
 {#if name === 'button'}
-	<Button variant={values.variant} loading={values.loading} disabled={values.disabled}>
-		{text}
-	</Button>
+	<div
+		class="flex flex-wrap justify-center gap-x-4 gap-y-5"
+		role="group"
+		aria-label="Varian Button"
+	>
+		{#each buttonVariants as variant (variant)}
+			{@const selected = variant === values.variant}
+			<div class="flex max-w-full min-w-24 flex-col items-center gap-2">
+				<Button
+					{variant}
+					loading={selected && values.loading}
+					disabled={selected && values.disabled}
+					aria-label="{text} ({variant})"
+					class="max-w-full wrap-anywhere"
+				>
+					{text}
+				</Button>
+				<span
+					class={[
+						'font-mono text-xs',
+						selected ? 'font-semibold text-(--nu-ink)' : 'text-(--nu-muted)'
+					]}
+					aria-hidden="true"
+				>
+					{variant}
+				</span>
+			</div>
+		{/each}
+	</div>
 {:else if name === 'badge'}
 	<Badge tone={values.tone}>{text}</Badge>
 {:else if name === 'alert'}
