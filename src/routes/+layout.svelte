@@ -6,11 +6,12 @@
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/brand/favicon.svg';
 	import { Logo } from '#lib';
+	import CommandPalette from './CommandPalette.svelte';
 	import Footer from './Footer.svelte';
 	import { fadeBetweenPages, revealOnScroll } from './reveal';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { data, children }: LayoutProps = $props();
 
 	const description =
 		'Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa gradient. Salin kodenya, ubah, jadikan milikmu.';
@@ -77,28 +78,31 @@
 					</a>
 				{/each}
 			</nav>
-			<button
-				type="button"
-				class="nu-btn nu-btn-ghost -mr-3 px-3 md:hidden"
-				aria-label="Buka menu"
-				onclick={() => {
-					closeInstantly = false;
-					menuOpen = true;
-				}}
-			>
-				<svg
-					viewBox="0 0 24 24"
-					class="menu-icon size-5"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.6"
-					stroke-linecap="round"
-					aria-hidden="true"
+			<div class="flex items-center gap-1">
+				<CommandPalette docs={data.navigationDocs} />
+				<button
+					type="button"
+					class="nu-btn nu-btn-ghost -mr-3 px-3 md:hidden"
+					aria-label="Buka menu"
+					onclick={() => {
+						closeInstantly = false;
+						menuOpen = true;
+					}}
 				>
-					<path d="M4 8h16" />
-					<path d="M4 16h16" />
-				</svg>
-			</button>
+					<svg
+						viewBox="0 0 24 24"
+						class="menu-icon size-5"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<path d="M4 8h16" />
+						<path d="M4 16h16" />
+					</svg>
+				</button>
+			</div>
 		</div>
 	</header>
 

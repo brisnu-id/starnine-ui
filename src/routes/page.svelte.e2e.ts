@@ -72,6 +72,46 @@ test('the sidebar filter narrows the list', async ({ page }) => {
 	await expect(sidebar.getByRole('link', { name: 'Button' })).toBeHidden();
 });
 
+test('global navigation opens with Cmd+K and navigates by keyboard', async ({ page }) => {
+	await page.goto('/');
+	const trigger = page.getByRole('button', { name: 'Cari di situs' });
+	await trigger.focus();
+	await trigger.press('Meta+k');
+	const palette = page.getByRole('dialog', { name: 'Navigasi cepat' });
+	const search = palette.getByRole('combobox');
+	await expect(search).toBeFocused();
+	await search.fill('tidak-ada-hasil');
+	await expect(palette.getByRole('status')).toContainText('Tidak ada hasil');
+	await search.press('Escape');
+	await expect(palette).toBeHidden();
+	await expect(trigger).toBeFocused();
+
+	await trigger.press('Meta+k');
+	await expect(search).toHaveValue('');
+	await search.press('ArrowDown');
+	await expect(palette.getByRole('option', { selected: true })).toContainText('Pengantar');
+	await search.press('Enter');
+	await expect(page).toHaveURL(/\/docs$/);
+	await expect(palette).toBeHidden();
+
+	await page.keyboard.press('Control+k');
+	await search.fill('blur-text');
+	await expect(palette.getByRole('option', { selected: true })).toContainText('Blur Text');
+	await search.press('Enter');
+	await expect(page).toHaveURL(/\/docs\/components\/blur-text$/);
+	await expect(palette).toBeHidden();
+});
+
+test('global navigation is available from the mobile header', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/docs/components/button');
+	await page.getByRole('button', { name: 'Cari di situs' }).click();
+	const palette = page.getByRole('dialog', { name: 'Navigasi cepat' });
+	await palette.getByRole('option', { name: /^Brand kit/ }).click();
+	await expect(page).toHaveURL(/\/brand$/);
+	await expect(palette).toBeHidden();
+});
+
 test('every link in llms.txt answers, and unknown components do not', async ({ request }) => {
 	const llms = await (await request.get('/llms.txt')).text();
 	const links = [...llms.matchAll(/\]\((.+?)\)/g)].map((match) => new URL(match[1]).pathname);
