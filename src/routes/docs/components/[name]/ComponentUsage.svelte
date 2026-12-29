@@ -86,7 +86,11 @@
 				{/if}
 			{/snippet}
 		</PreviewHeader>
-		<div class="demo switch-in" class:effect={doc.effect}>
+		<div
+			class="demo switch-in"
+			class:effect={doc.effect}
+			class:justify-center={doc.name === 'date-picker'}
+		>
 			{#if doc.effect}
 				{#if browser}
 					{#await effects[`../../effects/${doc.name}.svelte`]()}

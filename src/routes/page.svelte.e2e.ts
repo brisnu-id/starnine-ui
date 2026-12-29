@@ -304,6 +304,30 @@ test('Button deep links open the right panel on a narrow screen', async ({ page 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
+test('Date Picker navigates years without committing until a day is chosen', async ({ page }) => {
+	await page.goto('/docs/components/date-picker', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const toggle = preview.getByRole('button', { name: /Pilih tahun/ });
+	const field = preview.getByRole('button', { name: /Tenggat tugas/ });
+	await expect(field).toHaveAttribute('aria-expanded', 'false');
+	await expect(preview.getByRole('group', { name: 'Kalender' })).toBeHidden();
+	await field.click();
+	await toggle.click();
+	await preview.getByRole('button', { name: '12 tahun sebelumnya' }).click();
+	await page.keyboard.press('Escape');
+	await expect(toggle).toBeFocused();
+	await toggle.click();
+	await preview.getByRole('button', { name: '12 tahun berikutnya' }).click();
+	await preview.getByRole('button', { name: '2016', exact: true }).click();
+	await expect(toggle).toHaveText('Januari 2016');
+	await expect(field).toContainText('17 / 01 / 2003');
+	const next = preview.getByRole('button', { name: 'Bulan berikutnya' });
+	await next.click();
+	await preview.getByRole('button', { name: '29 Februari 2016' }).click();
+	await expect(field).toContainText('29 / 02 / 2016');
+	await expect(field).toBeFocused();
+});
+
 test('Date Picker lets visitors change month, select a date and copy its Svelte example', async ({
 	page
 }) => {
@@ -312,12 +336,16 @@ test('Date Picker lets visitors change month, select a date and copy its Svelte 
 	const preview = page.locator('#pratinjau');
 	await expect(preview).toHaveCSS('background-color', 'rgb(248, 248, 248)');
 	await expect(preview).toHaveCSS('background-image', 'none');
+	const panelHeight = (await preview.boundingBox())?.height;
+	await preview.getByRole('button', { name: /Tenggat tugas/ }).click();
 	await preview.getByRole('button', { name: 'Bulan berikutnya' }).click();
-	await preview.getByRole('button', { name: '12 Januari 2027', exact: true }).click();
+	expect((await preview.boundingBox())?.height).toBe(panelHeight);
+	await preview.getByRole('button', { name: '12 Februari 2003', exact: true }).click();
 	await expect(preview.getByRole('button', { name: /Tenggat tugas/ })).toContainText(
-		'12 / 01 / 2027'
+		'12 / 02 / 2003'
 	);
 	await expect(preview.getByRole('group', { name: 'Kalender' })).toBeHidden();
+	expect((await preview.boundingBox())?.height).toBe(panelHeight);
 	await expect(preview.getByRole('button', { name: 'Ulangi' })).toHaveCount(0);
 	await page.getByRole('tab', { name: 'Kode' }).click();
 	await expect(page.getByLabel('Framework')).toHaveValue('Svelte');

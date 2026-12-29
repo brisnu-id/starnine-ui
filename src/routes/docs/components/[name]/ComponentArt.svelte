@@ -36,7 +36,7 @@
 		field: 'nama@contoh.id',
 		combobox: 'Bandung',
 		'input-group': '812 3456 7890',
-		'date-picker': '18  /  12  /  2026',
+		'date-picker': '17  /  01  /  2003',
 		file: 'Dokumen.pdf'
 	};
 </script>

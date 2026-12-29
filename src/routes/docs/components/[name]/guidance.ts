@@ -67,13 +67,16 @@ const guides: Record<string, Guidance> = {
 	'date-picker': {
 		parts: [
 			['Tanggal', 'Tampilkan tanggal terpilih dengan urutan hari, bulan, dan tahun.'],
-			['Navigasi', 'Gunakan panah di samping nama bulan untuk mencari tanggal lain.'],
+			[
+				'Navigasi',
+				'Gunakan panah untuk berpindah bulan. Klik judul bulan dan tahun untuk memilih tahun, lalu pilih tanggal.'
+			],
 			['Pilihan', 'Klik tanggal untuk memperbarui nilai dan menutup kalender.']
 		],
 		good: '“Tanggal keberangkatan” agar konteks pilihan jelas.',
 		avoid: 'Tanggal singkat seperti 03/04/26 tanpa petunjuk format.',
 		access:
-			'Gunakan Tab untuk berpindah tombol dan Enter untuk memilih. Escape menutup kalender dan mengembalikan fokus ke kolom tanggal.'
+			'Gunakan Tab untuk berpindah tombol dan Enter untuk memilih. Escape kembali dari daftar tahun ke kalender. Di kalender, Escape mengembalikan fokus ke kolom tanggal.'
 	},
 	select: {
 		parts: [
