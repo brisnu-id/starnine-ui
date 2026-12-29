@@ -36,7 +36,7 @@
 		}
 		closeInstantly = from?.url.pathname !== to?.url.pathname;
 		menuOpen = false;
-		revealOnScroll();
+		revealOnScroll({ repeat: home });
 	});
 	onNavigate(fadeBetweenPages);
 

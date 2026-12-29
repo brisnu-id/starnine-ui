@@ -13,8 +13,8 @@
 	let hasDraft = $state(false);
 </script>
 
-<div class="showcase">
-	<div class="stack">
+<div class="showcase" data-reveal>
+	<div class="stack" data-reveal>
 		<form
 			class="login"
 			onsubmit={(event) => {
@@ -41,7 +41,7 @@
 			{/each}
 		</div>
 	</div>
-	<div class="stack">
+	<div class="stack" data-reveal>
 		<form
 			class="report"
 			onsubmit={(event) => {
@@ -105,15 +105,16 @@
 		display: grid;
 		grid-template-columns: 347fr 360fr 468fr;
 		padding: 3.04878%;
-		gap: 2.3%;
+		gap: var(--card-gap);
 		background: #f4f5f4;
+		box-shadow: inset 0 0 0 1px var(--nu-line);
 		border-radius: 4px;
 		color: #111412;
 	}
 	.stack {
 		display: flex;
 		flex-direction: column;
-		gap: 26px;
+		gap: var(--card-gap);
 		min-width: 0;
 	}
 	form,
@@ -309,7 +310,6 @@
 	@media (max-width: 1080px) {
 		.showcase {
 			grid-template-columns: 1fr 1fr;
-			gap: 20px;
 		}
 		.schedule {
 			grid-column: 1/-1;
@@ -324,10 +324,6 @@
 	@media (max-width: 680px) {
 		.showcase {
 			grid-template-columns: 1fr;
-			gap: 16px;
-		}
-		.stack {
-			gap: 16px;
 		}
 		.schedule :global(.value) {
 			gap: 5px;

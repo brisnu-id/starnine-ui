@@ -7,23 +7,33 @@ let observer: IntersectionObserver | undefined;
  * Holds back the `data-reveal` children below the fold until they scroll into view.
  * The ones already on screen are animated by CSS alone, so they never wait for JavaScript.
  */
-export function revealOnScroll() {
+export function revealOnScroll({ repeat = false } = {}) {
+	observer?.disconnect();
 	if (reduced()) return;
-	observer ??= new IntersectionObserver((entries) => {
-		entries
-			.filter((entry) => entry.isIntersecting)
-			.forEach(({ target }, index) => {
-				observer?.unobserve(target);
-				(target as HTMLElement).style.animationDelay = `${Math.min(index, 8) * 70}ms`;
-				target.classList.remove('reveal-wait');
-			});
+	observer = new IntersectionObserver((entries, current) => {
+		let index = 0;
+		for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
+			// Reset only below the viewport so scrolling back up leaves the content visible.
+			if (!isIntersecting) {
+				if (repeat && boundingClientRect.top >= (rootBounds?.bottom ?? innerHeight)) {
+					target.classList.add('reveal-wait');
+				}
+				continue;
+			}
+			if (!repeat) current.unobserve(target);
+			if (!target.classList.contains('reveal-wait')) continue;
+			(target as HTMLElement).style.animationDelay =
+				`calc(var(--reveal-delay, 0ms) + ${Math.min(index, 8)} * var(--reveal-stagger, 70ms))`;
+			target.classList.remove('reveal-wait');
+			index++;
+		}
 	});
 	for (const element of document.querySelectorAll('[data-reveal] > :not([data-reveal])')) {
-		if (seen.has(element)) continue;
-		seen.add(element);
-		if (element.getBoundingClientRect().top < innerHeight) continue;
-		element.classList.add('reveal-wait');
-		observer.observe(element);
+		if (!seen.has(element)) {
+			seen.add(element);
+			if (element.getBoundingClientRect().top >= innerHeight) element.classList.add('reveal-wait');
+		}
+		if (repeat || element.classList.contains('reveal-wait')) observer.observe(element);
 	}
 }
 

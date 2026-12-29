@@ -56,9 +56,9 @@
 				/>
 			</picture>
 		</section>
-		<section>
+		<section data-reveal>
 			<h2>Satu desain,<br />beragam layar.</h2>
-			<div class="gallery">
+			<div class="gallery" data-reveal>
 				<img
 					src="/landing/desktop.webp"
 					width="757"
@@ -75,13 +75,13 @@
 				<img src="/landing/calendar.webp" width="936" height="447" alt="Dokumentasi Date Picker" />
 			</div>
 		</section>
-		<section id="date-picker">
+		<section id="date-picker" data-reveal>
 			<h2>Dari komponen sederhana<br />ke formulir lengkap.</h2>
 			<ComponentShowcase />
 		</section>
-		<section>
+		<section data-reveal>
 			<h2>Identitas yang konsisten<br />di setiap layanan.</h2>
-			<div class="brand">
+			<div class="brand" data-reveal>
 				<div>
 					<p>
 						Warna, tipografi, dan jarak yang sama membuat layanan NU mudah dikenali di web, iOS, dan
@@ -98,9 +98,9 @@
 				/>
 			</div>
 		</section>
-		<section>
+		<section data-reveal>
 			<h2>Mulai membangun<br />dengan Star 9 UI.</h2>
-			<div class="resources">
+			<div class="resources" data-reveal>
 				{#each resources as resource (resource.label)}
 					<a href={resource.href}>
 						<img
@@ -116,7 +116,7 @@
 	</div>
 </main>
 <footer>
-	<div class="wrap">
+	<div class="wrap" data-reveal>
 		<div class="links">
 			<a href={resolve('/')}><Logo color="white" size={44} /></a>
 			<a href={resolve('/docs')}>Dokumentasi</a>
@@ -134,6 +134,7 @@
 		margin: auto;
 	}
 	main {
+		--card-gap: clamp(10px, 1.2vw, 16px);
 		color: #111412;
 		background: white;
 		padding-bottom: 107px;
@@ -198,25 +199,35 @@
 		h1 span,
 		.hero p,
 		.actions {
-			animation: hero-enter 560ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+			animation: hero-enter 800ms cubic-bezier(0.25, 0.55, 0.25, 1) backwards;
 		}
 		h1 span:last-child {
-			animation-delay: 80ms;
+			animation-delay: 65ms;
 		}
 		.hero p {
-			animation-delay: 150ms;
+			animation-delay: 130ms;
 		}
 		.actions {
-			animation-delay: 210ms;
+			animation-delay: 195ms;
 		}
-		.actions:focus-within {
+		main :global([data-reveal] > :not([data-reveal])),
+		footer :global([data-reveal] > :not([data-reveal])) {
+			--reveal-delay: 160ms;
+			--reveal-stagger: 110ms;
+			animation-duration: 850ms;
+			animation-timing-function: cubic-bezier(0.25, 0.55, 0.25, 1);
+		}
+		.actions:focus-within,
+		main :global([data-reveal] > :focus-within),
+		footer :global([data-reveal] > :focus-within) {
+			opacity: 1;
 			animation: none;
 		}
 	}
 	@keyframes hero-enter {
 		from {
 			opacity: 0;
-			transform: translateY(18px);
+			transform: translateY(12px);
 		}
 	}
 	.hero p {
@@ -281,8 +292,15 @@
 	}
 	.gallery {
 		display: grid;
-		grid-template-columns: 348fr 381fr 527fr;
-		gap: min(1.94444vw, 28px);
+		grid-template-columns: 351fr 397fr 532fr;
+		gap: var(--card-gap);
+	}
+	.gallery img,
+	.brand img,
+	.resources img {
+		border-radius: var(--nu-radius-card);
+		outline: 1px solid var(--nu-line);
+		outline-offset: -1px;
 	}
 	.gallery img:first-child,
 	.gallery img:last-child {
@@ -295,7 +313,7 @@
 	.brand {
 		display: grid;
 		grid-template-columns: 492fr 788fr;
-		gap: min(2.222vw, 32px);
+		gap: var(--card-gap);
 	}
 	.brand div {
 		display: flex;
@@ -316,14 +334,14 @@
 	.resources {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 2.21%;
+		gap: var(--card-gap);
 		font-size: 23px;
 		font-weight: 500;
 		letter-spacing: -0.018em;
 		line-height: 30px;
 	}
 	.resources img {
-		margin-bottom: 26px;
+		margin-bottom: 16px;
 	}
 	.resources span {
 		float: right;
@@ -419,7 +437,7 @@
 		}
 		.gallery {
 			grid-template-columns: 348fr 527fr;
-			gap: 12px;
+			gap: 8px;
 		}
 		.gallery img:nth-child(2) {
 			grid-area: 2/2;
@@ -429,7 +447,6 @@
 		.brand,
 		.resources {
 			grid-template-columns: 1fr;
-			gap: 20px;
 		}
 		.brand p {
 			font-size: 18px;
@@ -439,7 +456,7 @@
 			padding: 0;
 		}
 		.resources {
-			gap: 32px;
+			gap: 20px;
 		}
 		.resources img {
 			margin-bottom: 12px;
