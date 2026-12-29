@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { browser } from '$app/env';
+	import CopyButton from '../../CopyButton.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';
 	import Customize from '../../Customize.svelte';
 	import Playground from '../../Playground.svelte';
@@ -36,9 +37,29 @@
 {:else}
 	<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview" class:effect={doc.effect}>
 		<div class="tools">
-			<button onclick={() => replay++}>
-				<GuideIcon path="M3 11a9 9 0 1 1 2 7M3 4v7h7" size={16} />Ulangi
-			</button>
+			{#if doc.name === 'navbar'}
+				{@const prompt = [
+					'## Star 9 UI — Navbar (Svelte 5)',
+					'Buat navigasi atas responsif dengan Navbar. Gunakan brand untuk logo, items untuk daftar tautan, dan actions untuk aksi utama. Isi current dengan href halaman aktif sesuai rute aplikasi.',
+					'Pertahankan tombol Menu di layar kecil dan dukungan tombol Escape untuk menutup menu.',
+					'```svelte\n' + doc.code + '\n```',
+					'```bash\nnpx shadcn@latest add ' +
+						doc.install.map((name) => 'https://star9.nuwaira.id/r/' + name + '.json').join(' ') +
+						'\n```'
+				].join('\n\n')}
+				<CopyButton text={prompt} label="Copy for AI" size="sm" enhanced>
+					{#snippet icon()}
+						<GuideIcon
+							path="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2M6 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"
+							size={16}
+						/>
+					{/snippet}
+				</CopyButton>
+			{:else}
+				<button onclick={() => replay++}>
+					<GuideIcon path="M3 11a9 9 0 1 1 2 7M3 4v7h7" size={16} />Ulangi
+				</button>
+			{/if}
 			{#if playground}
 				<button
 					aria-expanded={editing}

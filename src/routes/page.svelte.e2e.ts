@@ -392,3 +392,24 @@ test('Hero Section opens a shared layout on a phone and validates the example fo
 	await expect(preview.getByRole('img')).toHaveCount(3);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
+
+test('Navbar adapts to its container and restores focus on Escape', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/docs/components/navbar', { waitUntil: 'networkidle' });
+	const nav = page.locator('#pratinjau .nu-navbar');
+	const toggle = nav.getByRole('button', { name: 'Menu' });
+	const active = nav.getByRole('link', { name: 'Komponen' });
+	await expect(active).toHaveAttribute('aria-current', 'page');
+	await expect(toggle).toBeHidden();
+	await page.setViewportSize({ width: 375, height: 800 });
+	await expect(active).toBeHidden();
+	await toggle.click();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await expect(active).toBeVisible();
+	await active.press('Escape');
+	await expect(toggle).toBeFocused();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+	await toggle.click();
+	await active.click();
+	await expect(page).toHaveURL(/\/docs\/components\/?$/);
+});

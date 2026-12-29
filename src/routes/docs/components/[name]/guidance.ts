@@ -229,6 +229,20 @@ const guides: Record<string, Guidance> = {
 		access:
 			'Gunakan elemen table dan th dengan scope yang sesuai. Tambahkan caption jika isi tabel tidak jelas dari judul terdekat.'
 	},
+	navbar: {
+		parts: [
+			['Identitas', 'Letakkan logo atau nama situs di awal baris.'],
+			[
+				'Tautan',
+				'Gunakan alamat unik untuk setiap tujuan. Isi current dengan href halaman yang sedang dibuka.'
+			],
+			['Aksi', 'Letakkan aksi utama seperti Masuk di ujung baris.']
+		],
+		good: 'Beranda, Artikel, dan Agenda sebagai tujuan utama.',
+		avoid: 'Memasukkan seluruh isi peta situs ke baris navigasi.',
+		access:
+			'Beri setiap navigasi nama yang berbeda. Di layar kecil, tekan Escape untuk menutup menu dan kembali ke tombol Menu.'
+	},
 	nav: {
 		parts: [
 			['Kelompok', 'Susun tautan yang saling terkait di bawah judul yang ringkas.'],

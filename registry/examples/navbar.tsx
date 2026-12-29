@@ -1,0 +1,25 @@
+import Logo from '@/lib/nu-ui/components/Logo';
+import Navbar from '@/lib/nu-ui/components/Navbar';
+
+export function Example() {
+	return (
+		<Navbar
+			brand={
+				<a href="/" aria-label="Star 9 UI">
+					<Logo color="green" />
+				</a>
+			}
+			items={[
+				{ label: 'Beranda', href: '/' },
+				{ label: 'Komponen', href: '/docs/components' },
+				{ label: 'Spasi', href: '/docs/spacing' }
+			]}
+			current="/docs/components"
+			actions={
+				<a className="nu-btn nu-btn-primary nu-btn-sm" href="/docs">
+					Panduan
+				</a>
+			}
+		/>
+	);
+}

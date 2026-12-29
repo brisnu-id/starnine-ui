@@ -48,6 +48,7 @@ const classes: Record<string, string> = {
 		'nu-hero, nu-hero-inner + nu-hero-{layout}, nu-hero-copy, nu-hero-title, nu-hero-description, nu-actions, nu-hero-media',
 	illustration: 'nu-illustration (gambarnya butuh JavaScript: @lucasmarkes/hairline)',
 	logo: 'nu-logo',
+	navbar: 'nu-navbar, nu-navbar-row, nu-navbar-toggle, nu-navbar-panel, nu-nav',
 	'page-header': 'nu-page-header, nu-page-title, nu-page-description',
 	choice: 'nu-choice, nu-choice-card',
 	switch: 'nu-choice > input.nu-switch (type="checkbox" role="switch")',
@@ -81,6 +82,7 @@ const symbols: Record<string, RegExp> = {
 	'empty-state': /\bNuEmptyState\b/,
 	field: /\b(NuField|NuTextField|nuInput)\b/,
 	'hero-section': /\bNuHero(Section|Layout)\b/,
+	navbar: /\bNuNavbar\b/,
 	logo: /\bNuLogo(Color)?\b/,
 	'page-header': /\bNuPageHeader\b/
 };
@@ -189,7 +191,7 @@ const groups: [string, string[]][] = [
 		]
 	],
 	['Status', ['alert', 'badge', 'empty-state']],
-	['Tata letak', ['card', 'hero-section', 'page-header', 'table', 'nav']],
+	['Tata letak', ['card', 'hero-section', 'page-header', 'table', 'navbar', 'nav']],
 	['Brand', ['logo', 'illustration']],
 	...['Teks bergerak', 'Animasi', 'Latar', 'Interaktif', 'Mikro'].map(
 		(category): [string, string[]] => [

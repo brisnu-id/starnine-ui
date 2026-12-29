@@ -19,6 +19,7 @@
 		'hero-section': 'M2 4h20v16H2zM5 8h5M5 11h3M5 15h4M13 8h6v8h-6z',
 		'page-header': 'M3 5h18M3 10h10M3 15h6',
 		table: 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16',
+		navbar: 'M3 4h18v16H3zM3 10h18M6 7h2m5 0h1m2 0h2',
 		nav: 'M3 4h18v16H3zM11 4v16M6 9h2m-2 4h2'
 	};
 	const icon = $derived(symbols[name] ?? categoryIcons[category]);
@@ -71,6 +72,8 @@
 	{:else if name === 'range'}
 		<div class="range"></div>
 		60%
+	{:else if name === 'navbar'}
+		<Logo color="green" wordmark={false} size={20} /> <b>Beranda</b> Artikel <span>Agenda</span>
 	{:else if name === 'nav'}
 		<b>Profil</b> Pesan <span>Pengaturan</span>
 	{:else if name === 'dialog' || name === 'form' || name === 'card' || name === 'page-header' || name === 'table'}

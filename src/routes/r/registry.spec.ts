@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import index from '../../lib/index.ts?raw';
 import pkg from '../../../package.json';
 import { effects } from './effects';
-import { items, ported } from './registry';
+import { items, ported, svelteComponents } from './registry';
 
 const exported = [...index.matchAll(/default as (\w+)/g)].map((match) => match[1]);
 
@@ -24,11 +24,13 @@ describe('registry', () => {
 				);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(22);
-		for (const platform of ['', '-react', '-swift', '-kotlin'])
+		expect(items.all.files).toHaveLength(24);
+		for (const platform of ['', '-react', '-swift', '-kotlin']) {
+			expect(items['all' + platform].files).toContainEqual(items['navbar' + platform].files[0]);
 			expect(items['all' + platform].files).toContainEqual(
 				items['hero-section' + platform].files[0]
 			);
+		}
 		expect(items.all.files).toContainEqual(items['date-picker'].files[0]);
 		expect(items.illustration.files.map((file) => file.target)).toContain(
 			'~/src/lib/nu-ui/components/illustrations.js'
@@ -40,6 +42,7 @@ describe('registry', () => {
 	it('has React, Swift and Kotlin items for every component', () => {
 		for (const component of exported) {
 			const name = component.replace(/(?<=[a-z])(?=[A-Z])/g, '-').toLowerCase();
+			if (name in svelteComponents) continue;
 			expect(items[`${name}-react`].files[0].path).toBe(`src/lib/components/${component}.tsx`);
 			// Illustration draws into the DOM
 			if (name === 'illustration') continue;

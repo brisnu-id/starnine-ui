@@ -9,5 +9,6 @@ export { default as Field } from './components/Field.svelte';
 export { default as HeroSection } from './components/HeroSection.svelte';
 export { default as Illustration } from './components/Illustration.svelte';
 export { default as Logo } from './components/Logo.svelte';
+export { default as Navbar } from './components/Navbar.svelte';
 export { default as PageHeader } from './components/PageHeader.svelte';
 export { default as Select } from './components/Select.svelte';

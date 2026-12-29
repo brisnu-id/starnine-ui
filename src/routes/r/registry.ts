@@ -77,6 +77,7 @@ export const components: Record<string, [string, string]> = {
 	],
 	illustration: ['Illustration', 'Enam ilustrasi garis isometrik yang bergerak mengikuti pointer.'],
 	logo: ['Logo', 'Logo Star 9 UI dalam empat varian warna.'],
+	navbar: ['Navbar', 'Navigasi atas dengan logo, tautan aktif, dan menu ringkas di layar kecil.'],
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
 export const svelteComponents = {
