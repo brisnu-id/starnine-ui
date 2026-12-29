@@ -29,7 +29,7 @@
 	let replay = $state(0);
 	let editing = $state(false);
 
-	const variants = ['badge', 'alert', 'logo', 'illustration', 'choice'];
+	const variants = ['badge', 'alert', 'logo', 'illustration', 'choice', 'dropdown'];
 	const title = $derived(variants.includes(doc.name) ? 'Variant' : 'Contoh');
 	const prompt = $derived(
 		[

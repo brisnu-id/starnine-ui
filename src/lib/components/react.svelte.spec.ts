@@ -23,6 +23,9 @@ describe('React components', () => {
 		const unmount = mount(
 			createElement(Dropdown, {
 				label: 'Aksi',
+				variant: 'primary',
+				size: 'sm',
+				iconOnly: true,
 				items: [
 					{ label: 'Edit', disabled: true },
 					{ label: 'Salin', onSelect: () => actions.push('Salin') },
@@ -32,6 +35,8 @@ describe('React components', () => {
 		);
 		try {
 			const trigger = page.getByRole('button', { name: 'Aksi' });
+			await expect.element(trigger).toHaveClass('nu-btn-sm');
+			await expect.element(trigger).toHaveClass('nu-btn-primary');
 			await trigger.click();
 			await expect.element(page.getByRole('menuitem', { name: 'Salin' })).toHaveFocus();
 			await userEvent.keyboard('{ArrowUp}{ArrowDown}{Enter}');

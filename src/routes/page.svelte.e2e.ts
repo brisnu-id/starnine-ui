@@ -481,3 +481,44 @@ test('preview panels share Button styling and a copy action at both widths', asy
 		}
 	}
 });
+
+test('Dropdown previews expose variants, sizes, states and reversible file actions', async ({
+	page
+}) => {
+	await page.goto('/docs/components/dropdown', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	await expect(preview.getByRole('group', { name: 'Variant' }).getByRole('button')).toHaveCount(4);
+	const sizes = preview.getByRole('group', { name: 'Size' }).getByRole('button');
+	for (const [i, h] of [32, 40, 48].entries())
+		await expect(sizes.nth(i)).toHaveCSS('height', h + 'px');
+	await expect(preview.getByRole('button', { name: 'Ekspor' })).toBeDisabled();
+	await preview.getByRole('button', { name: 'Dokumentasi' }).click();
+	await expect(preview.getByRole('menuitem', { name: 'Dropdown' })).toHaveAttribute(
+		'aria-current',
+		'page'
+	);
+	await preview.getByRole('button', { name: 'Katalog' }).click();
+	await expect(preview.getByRole('menuitem', { name: 'Template' })).toBeDisabled();
+	await page.keyboard.press('ArrowDown');
+	await expect(preview.getByRole('menuitem', { name: 'Spasi' })).toBeFocused();
+	await page.keyboard.press('Escape');
+	await page.setViewportSize({ width: 375, height: 840 });
+	const actions = preview.getByRole('button', { name: 'Aksi dokumen' });
+	for (const [action, status] of [
+		['Sematkan', 'Disematkan'],
+		['Arsipkan', 'Diarsipkan'],
+		['Pulihkan', 'Disematkan'],
+		['Lepas sematan', 'Aktif']
+	]) {
+		await actions.click();
+		const menu = preview.getByRole('menu');
+		const box = await menu.boundingBox();
+		expect(box!.x + box!.width).toBeLessThanOrEqual(375);
+		await menu.getByRole('menuitem', { name: action }).click();
+		await expect(preview.getByRole('status')).toHaveText(status);
+		await expect(actions).toBeFocused();
+	}
+	await page.getByRole('tab', { name: 'Kode' }).click();
+	await page.getByLabel('Framework').selectOption('Svelte');
+	await expect(page.locator('#contoh pre')).toContainText('Sematkan');
+});

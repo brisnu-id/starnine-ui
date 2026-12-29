@@ -231,10 +231,17 @@ const guides: Record<string, Guidance> = {
 	},
 	dropdown: {
 		parts: [
-			['Pemicu', 'Beri label singkat yang menggambarkan isi menu.'],
+			[
+				'Pemicu',
+				'Pilih variant dan size sesuai konteks. Saat memakai iconOnly, isi label dengan nama aksi untuk pembaca layar.'
+			],
 			[
 				'Tujuan',
 				'Isi href untuk tautan atau onSelect untuk menjalankan aksi. Gunakan disabled jika aksi belum tersedia.'
+			],
+			[
+				'Posisi',
+				'Gunakan align="end" untuk menu di tepi kanan baris. Secara default, menu sejajar dengan sisi kiri tombol.'
 			],
 			[
 				'Navbar',

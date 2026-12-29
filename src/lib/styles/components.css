@@ -1151,7 +1151,7 @@ input.nu-switch:disabled {
 .nu-dropdown {
 	display: inline-flex;
 }
-.nu-dropdown-trigger[aria-expanded='true'] svg {
+.nu-dropdown-trigger[aria-expanded='true'] svg:not(:only-child) {
 	transform: rotate(180deg);
 }
 .nu-nav .nu-dropdown-trigger {

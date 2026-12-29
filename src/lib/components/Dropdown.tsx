@@ -15,10 +15,25 @@ interface Props {
 	items: readonly DropdownItem[];
 	current?: string;
 	align?: 'start' | 'end';
+	variant?: 'primary' | 'accent' | 'outline' | 'ghost';
+	size?: 'sm' | 'md' | 'lg';
+	disabled?: boolean;
+	/** Show an ellipsis and use label as its accessible name. */
+	iconOnly?: boolean;
 	onSelect?: (item: DropdownItem) => void;
 }
 
-export default function Dropdown({ label, items, current, align = 'start', onSelect }: Props) {
+export default function Dropdown({
+	label,
+	items,
+	current,
+	align = 'start',
+	variant = 'outline',
+	size = 'md',
+	disabled = false,
+	iconOnly = false,
+	onSelect
+}: Props) {
 	const id = useId();
 	const root = useRef<HTMLDivElement>(null);
 	useEffect(() => dropdownMenu(root.current!), []);
@@ -30,28 +45,46 @@ export default function Dropdown({ label, items, current, align = 'start', onSel
 		<div className="nu-dropdown" data-align={align} ref={root}>
 			<button
 				type="button"
-				className="nu-btn nu-btn-outline nu-dropdown-trigger"
+				className={[
+					'nu-btn nu-dropdown-trigger',
+					`nu-btn-${variant}`,
+					size !== 'md' && `nu-btn-${size}`
+				]
+					.filter(Boolean)
+					.join(' ')}
 				aria-haspopup="menu"
 				popoverTarget={id}
 				aria-controls={id}
 				aria-expanded="false"
-				disabled={!items.length}
+				disabled={disabled || !items.length}
+				aria-label={iconOnly ? label : undefined}
+				title={iconOnly ? label : undefined}
 				data-current={items.some((item) => item.href && item.href === current)}
 			>
-				<span>{label}</span>
-				<svg
-					aria-hidden="true"
-					width="16"
-					height="16"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					strokeWidth="2"
-					strokeLinecap="round"
-					strokeLinejoin="round"
-				>
-					<path d="m6 9 6 6 6-6" />
-				</svg>
+				{iconOnly ? (
+					<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+						<circle cx="5" cy="12" r="2" />
+						<circle cx="12" cy="12" r="2" />
+						<circle cx="19" cy="12" r="2" />
+					</svg>
+				) : (
+					<>
+						<span>{label}</span>
+						<svg
+							aria-hidden="true"
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="2"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+						>
+							<path d="m6 9 6 6 6-6" />
+						</svg>
+					</>
+				)}
 			</button>
 			<div
 				id={id}

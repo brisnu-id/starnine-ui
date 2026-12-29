@@ -75,6 +75,14 @@ async function build(doc: Doc, layout: HeroLayout = 'split', origin = ''): Promi
 	const examples: Example[] = [
 		{ framework: 'React', language: 'tsx', code: react, install: reactInstalls(react) }
 	];
+	if (doc.name === 'dropdown') {
+		examples.push({
+			framework: 'Svelte',
+			language: 'svelte',
+			code: doc.code,
+			install: doc.install
+		});
+	}
 	if (hero) {
 		const code = alternate
 			? written[`/src/routes/docs/examples/hero-section/${layout}.svelte`]
