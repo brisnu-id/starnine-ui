@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import index from '../../lib/index.ts?raw';
 import pkg from '../../../package.json';
 import { effects } from './effects';
-import { items, ported, svelteComponents } from './registry';
+import { items, ported, svelteComponents, textures } from './registry';
 
 const exported = [...index.matchAll(/default as (\w+)/g)].map((match) => match[1]);
 
@@ -24,7 +24,15 @@ describe('registry', () => {
 				);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(27);
+		expect(items.all.files).toHaveLength(34);
+		for (const slug of Object.keys(textures)) {
+			expect(items.texture.files).toContainEqual(items[slug].files[0]);
+			expect(items[slug].files).toContainEqual(items.texture.files[0]);
+			expect(items[slug].files).toContainEqual(items['shape-grid'].files[0]);
+		}
+		expect(items.texture.files).toContainEqual(items['shape-grid'].files[0]);
+		expect(items.all.files).toContainEqual(items.texture.files[0]);
+		expect(items.all.files).toContainEqual(items['shape-grid'].files[0]);
 		for (const platform of ['', '-react', '-swift', '-kotlin']) {
 			expect(items['all' + platform].files).toContainEqual(items['dropdown' + platform].files[0]);
 			expect(items['all' + platform].files).toContainEqual(items['navbar' + platform].files[0]);
@@ -43,7 +51,7 @@ describe('registry', () => {
 	it('has React, Swift and Kotlin items for every component', () => {
 		for (const component of exported) {
 			const name = component.replace(/(?<=[a-z])(?=[A-Z])/g, '-').toLowerCase();
-			if (name in svelteComponents) continue;
+			if (name === 'texture' || name in svelteComponents || name in textures) continue;
 			expect(items[`${name}-react`].files[0].path).toBe(`src/lib/components/${component}.tsx`);
 			// Illustration draws into the DOM
 			if (name === 'illustration') continue;

@@ -32,8 +32,10 @@
 	const matches = (doc: PageProps['data']['navigationDocs'][number]) =>
 		(!categoryFilter || doc.category === categoryFilter) &&
 		doc.title.toLowerCase().includes(search.trim().toLowerCase());
-	const componentIndex = $derived(components.findIndex((doc) => doc.slug === component));
-	const effects = $derived(docs.filter((doc) => !components.includes(doc)));
+	const textures = $derived(docs.filter((doc) => doc.category === 'Texture'));
+	const effects = $derived(
+		docs.filter((doc) => !components.includes(doc) && doc.category !== 'Texture')
+	);
 	const categories = $derived([...new Set(effects.map((doc) => doc.category))]);
 	let search = $state('');
 	afterNavigate(() => {
@@ -85,16 +87,23 @@
 				{/each}
 			</select>
 		{/if}
-		<div class:sections={componentIndex >= 0} style:--row={componentIndex}>
-			{#each catalog ? components.filter(matches) : components as doc (doc.slug)}
-				<a
-					aria-current={component === doc.slug ? 'page' : undefined}
-					href={resolve('/docs/components/[name]', { name: doc.slug })}
-				>
-					{doc.title}
-				</a>
-			{/each}
-		</div>
+		{#each [components, textures] as group (group)}
+			{@const list = catalog ? group.filter(matches) : group}
+			{@const index = list.findIndex((doc) => doc.slug === component)}
+			{#if list.length}
+				{#if group === textures}<h2>Texture</h2>{/if}
+				<div class:sections={index >= 0} style:--row={index}>
+					{#each list as doc (doc.slug)}
+						<a
+							aria-current={component === doc.slug ? 'page' : undefined}
+							href={resolve('/docs/components/[name]', { name: doc.slug })}
+						>
+							{doc.title}
+						</a>
+					{/each}
+				</div>
+			{/if}
+		{/each}
 		{#if !catalog || effects.some(matches)}<h2>Efek</h2>{/if}
 		{#if !catalog}<input
 				type="search"

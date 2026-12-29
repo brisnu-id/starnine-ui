@@ -5,6 +5,7 @@
 	import GuideIcon from '../../GuideIcon.svelte';
 	import Customize from '../../Customize.svelte';
 	import Playground from '../../Playground.svelte';
+	import TexturePreview from './TexturePreview.svelte';
 	import SelectPreview from './SelectPreview.svelte';
 	import HeroGallery from './HeroGallery.svelte';
 	import type { HeroLayout } from '../../hero';
@@ -61,6 +62,8 @@
 	<HeroGallery {layout} {prompt} />
 {:else if doc.name === 'select'}
 	<SelectPreview code={doc.code} />
+{:else if doc.textureSize}
+	<TexturePreview Example={Preview} size={doc.textureSize} {title} {prompt} />
 {:else}
 	<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview-panel">
 		<PreviewHeader {title} {prompt}>

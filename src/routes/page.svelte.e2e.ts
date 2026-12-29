@@ -554,3 +554,76 @@ test('Illustration shows all six variants on desktop and mobile', async ({ page 
 		for (const figure of await figures.all()) await expect(figure).toBeVisible();
 	}
 });
+
+test('Texture previews the star pattern and ships its Svelte example', async ({ page }) => {
+	await page.goto('/docs/components/texture', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const texture = preview.locator('.nu-texture');
+	await expect(texture.locator('canvas')).toBeVisible();
+	for (const [name, color] of [
+		['Pasir', 'rgb(252, 245, 231)'],
+		['Hutan', 'rgb(7, 59, 50)'],
+		['Mint', 'rgb(239, 247, 243)']
+	]) {
+		await preview.getByRole('button', { name }).click();
+		await expect(texture).toHaveCSS('background-color', color);
+	}
+	await preview.getByRole('slider').press('ArrowRight');
+	await expect(preview.locator('output')).toHaveText('112 px');
+	await preview.getByRole('button', { name: 'Jeda' }).click();
+	await preview.getByRole('button', { name: 'Lanjutkan' }).click();
+	await page.getByRole('tab', { name: 'Kode' }).click();
+	await expect(page.locator('#pasang pre')).toContainText('/r/star-texture.json');
+	await expect(page.locator('#contoh pre')).toContainText('StarTexture.svelte');
+});
+
+test('Texture sidebar links to five independent previews and install commands', async ({
+	page
+}) => {
+	await page.goto('/docs/components/star-texture', { waitUntil: 'networkidle' });
+	const sidebar = page.locator('.guide-layout > aside');
+	await expect(sidebar.getByRole('heading', { name: 'Texture', exact: true })).toBeVisible();
+	for (const [name, shape] of [
+		['Honeycomb', 'hexagon'],
+		['Diamond', 'diamond'],
+		['Grid', 'square'],
+		['Dots', 'dot'],
+		['Star', 'star']
+	]) {
+		const link = sidebar.getByRole('link', { name: name + ' Texture', exact: true });
+		await link.click();
+		await expect(link).toHaveAttribute('aria-current', 'page');
+		const pattern = page.locator('#pratinjau .nu-texture');
+		await expect(pattern).toHaveAttribute('data-shape', shape);
+		await expect(pattern.locator('canvas')).toBeVisible();
+		expect(
+			await pattern.evaluate((node) => {
+				const panel = node.closest('#pratinjau')!;
+				return node.clientWidth === panel.clientWidth && node.clientHeight === panel.clientHeight;
+			})
+		).toBe(true);
+		await page.getByRole('tab', { name: 'Kode' }).click();
+		await expect(page.locator('#pasang pre')).toContainText(
+			'/r/' + name.toLowerCase() + '-texture.json'
+		);
+		await expect(page.locator('#contoh pre')).toContainText(name + 'Texture.svelte');
+		await page.getByRole('tab', { name: 'Penggunaan' }).click();
+	}
+});
+
+test('quick navigation previews only the matching texture backgrounds', async ({ page }) => {
+	await page.goto('/docs/components/star-texture', { waitUntil: 'networkidle' });
+	await page.keyboard.press('Control+k');
+	const palette = page.getByRole('dialog', { name: 'Navigasi cepat' });
+	const search = palette.getByRole('combobox');
+	await search.fill('texture');
+	await expect(palette.locator('.nu-texture canvas')).toHaveCount(5);
+	await search.fill('dia');
+	await expect(palette.locator('.nu-texture')).toHaveCount(1);
+	await search.press('ArrowDown');
+	await expect(
+		palette.getByRole('option', { selected: true }).locator('.nu-texture')
+	).toHaveAttribute('data-shape', 'diamond');
+	await search.press('Enter');
+	await expect(page).toHaveURL(/\/docs\/components\/diamond-texture$/);
+});

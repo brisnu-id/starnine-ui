@@ -1,4 +1,4 @@
-import { error } from '@sveltejs/kit';
+import { redirect, error } from '@sveltejs/kit';
 import { items } from '../../../r/registry';
 import { docs, installCommand, markdown } from '../../docs';
 import { examplesFor } from '../../examples.server';
@@ -10,6 +10,8 @@ import type { PageServerLoad } from './$types';
 const runners = ['npx', 'pnpm dlx', 'bunx --bun', 'yarn dlx'];
 
 export const load: PageServerLoad = async ({ params, url }) => {
+	if (params.name === 'texture')
+		redirect(307, url.pathname.replace('/texture', '/star-texture') + url.search);
 	const index = docs.findIndex((doc) => doc.name === params.name);
 	if (index === -1) error(404, 'Komponen tidak ada');
 	const doc = docs[index];

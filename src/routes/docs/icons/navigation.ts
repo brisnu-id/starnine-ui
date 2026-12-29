@@ -8,6 +8,7 @@ export const categoryIcons: Record<string, string> = {
 		'M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1M9 6v12',
 	Status: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8v4M12 16h.01',
 	'Tata letak': `${frame}M3 9h18M9 21V9`,
+	Texture: gridIcon,
 	Brand: `${frame}M9 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21`,
 	'Teks bergerak': 'M4 7V4h16v3M9 20h6M12 4v16',
 	Animasi:

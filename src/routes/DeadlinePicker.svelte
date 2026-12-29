@@ -1,10 +1,10 @@
 <script lang="ts">
-	import StarTexture from './StarTexture.svelte';
+	import Texture from '#lib/components/Texture.svelte';
 	import DatePicker from '#lib/components/DatePicker.svelte';
 </script>
 
 <div class="stage">
-	<StarTexture />
+	<Texture />
 	<DatePicker label="Tenggat tugas" selected={new Date(2026, 11, 18)} open />
 </div>
 

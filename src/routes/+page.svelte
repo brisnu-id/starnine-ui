@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { Logo } from '#lib';
 	import HeroDemo from './HeroDemo.svelte';
-	import StarTexture from './StarTexture.svelte';
+	import Texture from '#lib/components/Texture.svelte';
 	import ComponentShowcase from './ComponentShowcase.svelte';
 
 	const resources = [
@@ -48,7 +48,7 @@
 				</div>
 			</div>
 			<div class="illustration">
-				<div class="design-background"><StarTexture /></div>
+				<div class="design-background"><Texture /></div>
 				<picture>
 					<source media="(prefers-reduced-motion: reduce)" srcset="/landing/design-code.svg#still" />
 					<img

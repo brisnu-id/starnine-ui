@@ -4,6 +4,12 @@
 	import { categoryIcons } from '../../icons/navigation';
 	let { name, category }: { name: string; category: string } = $props();
 	const symbols: Record<string, string> = {
+		'grid-texture': 'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',
+		'dots-texture':
+			'M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01',
+		'honeycomb-texture': 'M2 12l5-8h10l5 8-5 8H7z',
+		'diamond-texture': 'M12 2l10 10-10 10L2 12z',
+		'star-texture': 'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
 		dropdown: 'M3 4h18v6H3zM15 6l2 2 2-2M5 14h14M5 18h10',
 		dialog: 'M3 4h18v16H3zM7 8h7M7 11h10m-4 5h4',
 		form: 'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',
@@ -110,7 +116,13 @@
 		</div>
 	{:else}
 		<GuideIcon path={icon} size={42} />
-		{name === 'empty-state' ? 'Belum ada data' : name === 'illustration' ? 'Ilustrasi' : category}
+		{category === 'Texture'
+			? name[0].toUpperCase() + name.slice(1, -8) + ' Texture'
+			: name === 'empty-state'
+				? 'Belum ada data'
+				: name === 'illustration'
+					? 'Ilustrasi'
+					: category}
 	{/if}
 </div>
 <div class="compact">

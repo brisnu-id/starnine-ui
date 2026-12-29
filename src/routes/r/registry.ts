@@ -90,6 +90,25 @@ export const svelteComponents = {
 		'Pilih satu tanggal dari kalender untuk menentukan jadwal atau tenggat.'
 	]
 } as const;
+export const textures = {
+	'star-texture': [
+		'StarTexture',
+		'Pola bintang geometris untuk latar header, kartu, dan panel.',
+		108
+	],
+	'honeycomb-texture': [
+		'HoneycombTexture',
+		'Pola segi enam yang tersusun seperti sarang lebah.',
+		52
+	],
+	'diamond-texture': [
+		'DiamondTexture',
+		'Pola belah ketupat dengan garis diagonal yang saling bersilangan.',
+		64
+	],
+	'grid-texture': ['GridTexture', 'Kisi persegi dengan jarak garis yang bisa diatur.', 36],
+	'dots-texture': ['DotsTexture', 'Pola titik berulang dengan jarak yang bisa diatur.', 20]
+} as const;
 const component = (name: string) => lib(`components/${name}.svelte`);
 /** What a component needs besides its own file and the styles. */
 const extras: Record<string, { files: RegistryFile[]; dependencies: string[] }> = {
@@ -114,6 +133,11 @@ export const ported = Object.entries(effects)
 	.filter(([, [svelte]]) => sources[`/src/lib/effects/${svelte}.svelte`])
 	.map(([name, [svelte, category, description]]) => ({ name, svelte, category, description }));
 const effectFile = (svelte: string) => lib(`effects/${svelte}.svelte`);
+
+const textureFiles = [
+	...Object.values(textures).map(([name]) => component(name)),
+	effectFile('ShapeGrid')
+];
 
 const docs =
 	'Baca NU-UI-RULES.md. Import styles/tokens.css lalu styles/components.css sekali di layout.';
@@ -231,6 +255,19 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			extras[name]?.dependencies
 		)
 	),
+	item('texture', 'Texture', 'Lima pola geometris untuk latar.', [
+		component('Texture'),
+		...textureFiles,
+		...styles
+	]),
+	...Object.entries(textures).map(([slug, [name, description]]) =>
+		item(slug, name, description, [
+			component(name),
+			component('Texture'),
+			effectFile('ShapeGrid'),
+			...styles
+		])
+	),
 	...ported.map(({ name, svelte, description }) => {
 		const own = effectFile(svelte);
 		const dependencies = packages(own.content);
@@ -256,6 +293,8 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 		'Seluruh library: komponen Svelte, gaya, font, logo, dan aturan.',
 		[
 			...Object.values({ ...components, ...svelteComponents }).map(([svelte]) => component(svelte)),
+			component('Texture'),
+			...textureFiles,
 			...Object.values(extras).flatMap((extra) => extra.files),
 			...styles,
 			...fonts.files,

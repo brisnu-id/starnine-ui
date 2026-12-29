@@ -316,6 +316,24 @@ const guides: Record<string, Guidance> = {
 		access:
 			'Berikan nama yang bermakna pada tautan beranda. Hindari pengulangan nama produk oleh pembaca layar.'
 	},
+	texture: {
+		parts: [
+			[
+				'Posisi',
+				'Gunakan position: relative dan isolation: isolate pada wadah. Beri tinggi atau padding agar pola terlihat.'
+			],
+			['Ukuran', 'Atur cellSize dalam piksel. Nilai kecil membuat pola lebih rapat.'],
+			[
+				'Warna',
+				'Gunakan background untuk latar, lineColor untuk garis, dan hoverColor untuk sorotan.'
+			],
+			['Gerak', 'Atur speed untuk mengubah kecepatan atau gunakan paused untuk menjeda animasi.']
+		],
+		good: 'Gunakan garis tipis di belakang judul atau panel dengan latar solid.',
+		avoid: 'Hindari pola kontras di belakang paragraf panjang.',
+		access:
+			'Pola bersifat dekoratif dan diabaikan pembaca layar. Gerak otomatis berhenti saat pengguna mengaktifkan pengurangan gerak.'
+	},
 	illustration: {
 		parts: [
 			['Konteks', 'Pilih gambar yang mendukung pesan utama.'],
@@ -330,6 +348,7 @@ const guides: Record<string, Guidance> = {
 };
 
 export function guidance(name: string, category: string): Guidance {
+	if (category === 'Texture') return guides.texture;
 	if (guides[name]) return guides[name];
 	const notes: Record<string, [string, string]> = {
 		'Teks bergerak': [

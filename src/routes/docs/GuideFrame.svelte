@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { Logo } from '#lib';
-	import StarTexture from '../StarTexture.svelte';
+	import Texture from '#lib/components/Texture.svelte';
 	import GuideNav from './GuideNav.svelte';
 	import GuideIcon from './GuideIcon.svelte';
 	import { categoryIcons, gridIcon } from './icons/navigation';
@@ -105,7 +105,7 @@
 				<p>{description}</p>
 			</div>
 			<div class="blueprint" aria-hidden="true">
-				<StarTexture />
+				<Texture />
 				<div class="mark" class:wide={!!artwork}>
 					{#if artwork}{@render artwork()}{:else}<Logo
 							wordmark={false}

@@ -4,7 +4,19 @@
 	import { onMount, tick } from 'svelte';
 	import { categoryIcons, gridIcon } from './docs/icons/navigation';
 
+	import { StarTexture, HoneycombTexture, DiamondTexture, GridTexture, DotsTexture } from '#lib';
+
+	const textures = {
+		'star-texture': { Pattern: StarTexture, cellSize: 48 },
+		'honeycomb-texture': { Pattern: HoneycombTexture, cellSize: 24 },
+		'diamond-texture': { Pattern: DiamondTexture, cellSize: 28 },
+		'grid-texture': { Pattern: GridTexture, cellSize: 16 },
+		'dots-texture': { Pattern: DotsTexture, cellSize: 14 }
+	};
+	type TextureEntry = (typeof textures)[keyof typeof textures];
+
 	interface Entry {
+		texture?: TextureEntry;
 		title: string;
 		category: string;
 		route:
@@ -76,6 +88,7 @@
 			category,
 			route: ['/docs/components/[name]', { name: slug }],
 			icon: categoryIcons[category] ?? gridIcon,
+			texture: category === 'Texture' ? textures[slug as keyof typeof textures] : undefined,
 			keywords: slug
 		}))
 	]);
@@ -284,12 +297,24 @@
 						role="option"
 						tabindex="-1"
 						aria-selected={index === activeIndex}
+						class:textured={!!entry.texture}
 						class="result flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-(--nu-radius-control) px-3 py-2 text-left text-sm text-(--nu-ink)"
 						onpointermove={(event) => {
 							if (event.pointerType === 'mouse') activeIndex = index;
 						}}
 						onclick={() => navigate(entry)}
 					>
+						{#if entry.texture}
+							{@const { Pattern, cellSize } = entry.texture}
+							<Pattern
+								{cellSize}
+								paused
+								background="transparent"
+								lineColor={index === activeIndex
+									? 'rgb(255 255 255 / 0.46)'
+									: 'rgb(7 80 57 / 0.36)'}
+							/>
+						{/if}
 						<svg
 							viewBox="0 0 24 24"
 							class="result-icon size-4 shrink-0"
@@ -396,6 +421,21 @@
 		}
 	}
 
+	.textured {
+		position: relative;
+		isolation: isolate;
+		background: #eff7f3;
+	}
+	.result + .textured,
+	.textured + .result {
+		margin-top: 4px;
+	}
+	.textured :global(.nu-texture) {
+		mask-image: linear-gradient(to right, #0004 24%, black 55%, black 74%, #0004 88%);
+	}
+	.textured[aria-selected='false'] :is(.category, .result-icon) {
+		color: var(--nu-brand-800);
+	}
 	.result-icon,
 	.category {
 		color: var(--nu-muted);

@@ -1,7 +1,7 @@
 // The docs pages, the .md pages and llms.txt are all built from this list.
 import type { Language } from './highlight.server';
 import { heroLayouts } from './hero';
-import { FOLDER, components, items, ported, svelteComponents } from '../r/registry';
+import { FOLDER, components, items, ported, svelteComponents, textures } from '../r/registry';
 
 const examples = import.meta.glob<string>('./examples/*.svelte', {
 	query: '?raw',
@@ -31,12 +31,14 @@ export interface Doc {
 	/** A ported effect: Svelte only, no classes, previewed on the client. */
 	effect?: boolean;
 	svelteOnly?: boolean;
+	textureSize?: number;
 }
 
 const classes: Record<string, string> = {
 	alert: 'nu-alert + nu-alert-success | -info | -warning | -danger, judul: nu-alert-title',
 	avatar: 'nu-avatar, nu-avatar-group, data-size, data-tone, data-shape, data-status',
-	badge: 'nu-badge + nu-badge-success | -info | -cyan | -warning | -danger | -accent, data-size="sm|md|lg"',
+	badge:
+		'nu-badge + nu-badge-success | -info | -cyan | -warning | -danger | -accent, data-size="sm|md|lg"',
 	button:
 		'nu-btn + nu-btn-primary | -accent | -outline | -ghost | -danger, ukuran: nu-btn-sm | nu-btn-lg',
 	combobox:
@@ -140,12 +142,13 @@ export const componentDocs = Object.entries(components).map(([name, [title, desc
 	doc(name, name === 'hero-section' ? 'Hero Section' : title, description)
 );
 
-export const svelteDocs: Doc[] = Object.entries(svelteComponents).map(
+export const svelteDocs: Doc[] = Object.entries({ ...svelteComponents, ...textures }).map(
 	([name, [title, description]]) => ({
 		...doc(name, title.replace(/([a-z])([A-Z])/g, '$1 $2'), description),
 		install: [name],
 		classes: '',
-		props: interfaces(items[name].files[0].content),
+		props: interfaces(items[name in textures ? 'texture' : name].files[0].content),
+		textureSize: textures[name as keyof typeof textures]?.[2],
 		svelteOnly: true
 	})
 );
@@ -197,6 +200,7 @@ const groups: [string, string[]][] = [
 	['Status', ['avatar', 'alert', 'badge', 'empty-state']],
 	['Tata letak', ['card', 'hero-section', 'page-header', 'table', 'navbar', 'nav']],
 	['Brand', ['logo', 'illustration']],
+	['Texture', Object.keys(textures)],
 	...['Teks bergerak', 'Animasi', 'Latar', 'Interaktif', 'Mikro'].map(
 		(category): [string, string[]] => [
 			category,
