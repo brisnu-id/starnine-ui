@@ -20,7 +20,7 @@
 	<div class="wrap">
 		<section class="hero">
 			<div>
-				<h1><span>Ribuan Ide.</span> <span>Satu Bahasa.</span></h1>
+				<h1><span>Desain dan</span> <span>kode selaras.</span></h1>
 				<p>
 					Dari desain hingga kode, gunakan komponen yang sama untuk membangun situs web dan
 					aplikasi.
