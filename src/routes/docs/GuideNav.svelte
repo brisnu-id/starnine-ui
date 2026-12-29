@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import GuideIcon from './GuideIcon.svelte';
 	import type { PageProps } from './$types';
@@ -20,9 +21,15 @@
 	const current = $derived(
 		start.findIndex(([id]) => id === (active === 'pakai' ? 'tema' : active))
 	);
+	const catalog = $derived(page.route.id === '/docs/components');
+	let categoryFilter = $state('');
+	const categoriesList = $derived([...new Set(docs.map((doc) => doc.category))]);
 	const components = $derived(
 		docs.filter((doc) => ['Aksi', 'Isian', 'Status', 'Tata letak', 'Brand'].includes(doc.category))
 	);
+	const matches = (doc: PageProps['data']['navigationDocs'][number]) =>
+		(!categoryFilter || doc.category === categoryFilter) &&
+		doc.title.toLowerCase().includes(search.trim().toLowerCase());
 	const componentIndex = $derived(components.findIndex((doc) => doc.slug === component));
 	const effects = $derived(docs.filter((doc) => !components.includes(doc)));
 	const categories = $derived([...new Set(effects.map((doc) => doc.category))]);
@@ -30,6 +37,7 @@
 	afterNavigate(() => {
 		open = false;
 		search = '';
+		categoryFilter = '';
 		const panel = document.querySelector('.guide-layout > aside');
 		const link = panel?.querySelector('a[aria-current="page"]');
 		if (!link || !panel) return;
@@ -43,7 +51,7 @@
 {#snippet links()}
 	<nav aria-label="Dokumentasi">
 		<h2>Mulai</h2>
-		<div class:sections={!component} style:--row={current}>
+		<div class:sections={current >= 0 && !component} style:--row={current}>
 			{#each start as [id, title], index (id)}
 				<a
 					href="{resolve('/docs')}#{id}"
@@ -55,8 +63,22 @@
 			{/each}
 		</div>
 		<h2>Komponen</h2>
+		{#if catalog}
+			<input
+				type="search"
+				bind:value={search}
+				placeholder="Cari {docs.length} komponen"
+				aria-label="Cari komponen"
+			/>
+			<select bind:value={categoryFilter} aria-label="Kategori komponen">
+				<option value="">Semua kategori</option>
+				{#each categoriesList as name (name)}
+					<option value={name}>{name}</option>
+				{/each}
+			</select>
+		{/if}
 		<div class:sections={componentIndex >= 0} style:--row={componentIndex}>
-			{#each components as doc (doc.slug)}
+			{#each catalog ? components.filter(matches) : components as doc (doc.slug)}
 				<a
 					aria-current={component === doc.slug ? 'page' : undefined}
 					href={resolve('/docs/components/[name]', { name: doc.slug })}
@@ -65,15 +87,20 @@
 				</a>
 			{/each}
 		</div>
-		<h2>Efek</h2>
-		<input type="search" bind:value={search} placeholder="Cari efek" aria-label="Cari efek" />
+		{#if !catalog || effects.some(matches)}<h2>Efek</h2>{/if}
+		{#if !catalog}<input
+				type="search"
+				bind:value={search}
+				placeholder="Cari efek"
+				aria-label="Cari efek"
+			/>{/if}
 		{#each categories as category (category)}
-			{@const list = effects.filter(
-				(doc) =>
-					doc.category === category && doc.title.toLowerCase().includes(search.trim().toLowerCase())
-			)}
+			{@const list = effects.filter((doc) => doc.category === category && matches(doc))}
 			{#if list.length}
-				<details class="effects" open={!!search || list.some((doc) => doc.slug === component)}>
+				<details
+					class="effects"
+					open={!!search || !!categoryFilter || list.some((doc) => doc.slug === component)}
+				>
 					<summary><GuideIcon path="m9 5 7 7-7 7" size={16} />{category}</summary>
 					<div class="effect-links">
 						{#each list as doc (doc.slug)}
@@ -88,9 +115,11 @@
 				</details>
 			{/if}
 		{/each}
-		{#if search && !effects.some((doc) => doc.title
-					.toLowerCase()
-					.includes(search.trim().toLowerCase()))}<p>Tidak ada efek yang cocok.</p>{/if}
+		{#if catalog && !docs.some(matches)}
+			<p>Tidak ada komponen yang cocok.</p>
+		{:else if !catalog && search && !effects.some(matches)}
+			<p>Tidak ada efek yang cocok.</p>
+		{/if}
 		<h2 class="identity">Identitas</h2>
 		<div>
 			<a href={resolve('/brand')}>Brand kit</a>
@@ -108,8 +137,8 @@
 <style>
 	aside {
 		position: sticky;
-		top: 76px;
-		height: calc(100dvh - 76px);
+		top: var(--site-nav-height);
+		height: calc(100dvh - var(--site-nav-height));
 		padding: 32px 31px;
 		overflow-y: auto;
 		scrollbar-width: thin;
@@ -135,7 +164,8 @@
 		border-left: 1px solid #dde3e0;
 		margin-left: 1px;
 	}
-	input {
+	input,
+	select {
 		width: 100%;
 		min-width: 0;
 		padding: 7px 10px;

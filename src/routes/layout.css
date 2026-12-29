@@ -13,6 +13,15 @@
 html {
 	scroll-padding-top: 4rem; /* keep anchors clear of the sticky header */
 }
+html:has(header.siteNav) {
+	--site-nav-height: 84px;
+	scroll-padding-top: var(--site-nav-height);
+}
+@media (max-width: 950px) {
+	html:has(header.siteNav) {
+		--site-nav-height: 72px;
+	}
+}
 ::selection {
 	background: var(--nu-brand-500);
 	color: var(--nu-on-primary);

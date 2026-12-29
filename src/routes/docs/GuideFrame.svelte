@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { Logo } from '#lib';
 	import StarTexture from '../StarTexture.svelte';
@@ -33,6 +34,7 @@
 		navigation: Snippet;
 		children: Snippet;
 	} = $props();
+	const catalog = $derived(page.route.id === '/docs/components');
 	const book = 'M2 5q5-2 10 0 5-2 10 0v14q-5-2-10 0-5-2-10 0zM12 5v14';
 	const external = 'M11 4H4v16h16v-7M13 4h7v7M20 4 10 14';
 	const file = 'M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h6';
@@ -96,8 +98,8 @@
 				<h1>{title}</h1>
 				<p>{description}</p>
 			</div>
-			<div class="blueprint" class:grid-paper={!component} aria-hidden="true">
-				{#if component}<StarTexture />{/if}
+			<div class="blueprint" aria-hidden="true">
+				<StarTexture />
 				<div class="mark" class:wide={!!artwork}>
 					{#if artwork}{@render artwork()}{:else}<Logo
 							wordmark={false}
@@ -109,10 +111,15 @@
 			</div>
 		</div>
 		<nav class="tabs" aria-label="Halaman dokumentasi">
-			{#if tabs}{@render tabs()}{:else}<a href={resolve('/docs')} aria-current="page">
+			{#if tabs}{@render tabs()}{:else}<a
+					href={resolve('/docs')}
+					aria-current={catalog ? undefined : 'page'}
+				>
 					<GuideIcon path={book} /> Pengantar
 				</a>
-				<a href={resolve('/docs/components')}><GuideIcon path={gridIcon} /> Komponen</a>{/if}
+				<a href={resolve('/docs/components')} aria-current={catalog ? 'page' : undefined}>
+					<GuideIcon path={gridIcon} /> Komponen
+				</a>{/if}
 			<a href={resolve('/')} target="_blank" rel="noopener">Buka situs ↗</a>
 		</nav>
 		<div class="guide-body">
@@ -273,14 +280,6 @@
 		place-items: center;
 		position: relative;
 		isolation: isolate;
-	}
-	.grid-paper {
-		background-color: #f2faf6;
-		background-image:
-			linear-gradient(#dfefe7 1px, transparent 1px),
-			linear-gradient(90deg, #dfefe7 1px, transparent 1px);
-		background-size: 48px 48px;
-		background-position: calc(50% + 24px) 0;
 	}
 	.mark {
 		position: relative;

@@ -75,7 +75,12 @@ test('picking a framework switches the code and the install command', async ({ p
 
 test('the sidebar filter narrows the list', async ({ page }) => {
 	await page.goto('/docs/components', { waitUntil: 'networkidle' });
-	const sidebar = page.getByRole('navigation', { name: 'Dokumentasi' }).last();
+	const sidebar = page.getByRole('navigation', { name: 'Dokumentasi', exact: true });
+	await expect(
+		page.getByRole('navigation', { name: 'Halaman dokumentasi' }).getByText('Komponen')
+	).toHaveAttribute('aria-current', 'page');
+	await sidebar.getByLabel('Kategori komponen').selectOption('Aksi');
+	await expect(sidebar.getByRole('link', { name: 'Form', exact: true })).toBeHidden();
 	await sidebar.getByRole('searchbox').fill('dia');
 	await expect(sidebar.getByRole('link', { name: 'Dialog' })).toBeVisible();
 	await expect(sidebar.getByRole('link', { name: 'Button', exact: true })).toBeHidden();

@@ -11,7 +11,7 @@
 		fillOpacity={0.14}
 		cellSize={108}
 		speed={0.15}
-		lineWidth={0.75}
+		lineWidth={0.5}
 		trail={1.9}
 		glow={0}
 		fade={0.1}
