@@ -24,7 +24,7 @@ describe('registry', () => {
 				);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(26);
+		expect(items.all.files).toHaveLength(27);
 		for (const platform of ['', '-react', '-swift', '-kotlin']) {
 			expect(items['all' + platform].files).toContainEqual(items['dropdown' + platform].files[0]);
 			expect(items['all' + platform].files).toContainEqual(items['navbar' + platform].files[0]);

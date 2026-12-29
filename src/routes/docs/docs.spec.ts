@@ -98,7 +98,7 @@ describe('docs', () => {
 			).toEqual(
 				doc.name === 'illustration'
 					? ['React']
-					: doc.name === 'hero-section' || doc.name === 'dropdown'
+					: doc.name === 'hero-section' || doc.name === 'dropdown' || doc.name === 'avatar'
 						? ['React', 'Svelte', 'Swift', 'Kotlin']
 						: ['React', 'Swift', 'Kotlin']
 			);

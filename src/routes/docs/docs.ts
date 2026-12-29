@@ -35,6 +35,7 @@ export interface Doc {
 
 const classes: Record<string, string> = {
 	alert: 'nu-alert + nu-alert-success | -info | -warning | -danger, judul: nu-alert-title',
+	avatar: 'nu-avatar, nu-avatar-group, data-size, data-tone, data-shape, data-status',
 	badge: 'nu-badge + nu-badge-success | -info | -cyan | -warning | -danger',
 	button:
 		'nu-btn + nu-btn-primary | -accent | -outline | -ghost | -danger, ukuran: nu-btn-sm | nu-btn-lg',
@@ -75,6 +76,7 @@ export const installed = `${FOLDER.replace('~/src/lib', '#lib')}/`;
 /** Component name to what an example mentions when it uses the native version. */
 const symbols: Record<string, RegExp> = {
 	alert: /\bNuAlert\b/,
+	avatar: /\bNuAvatar(Status)?\b/,
 	badge: /\bNuBadge\b/,
 	button: /\bNuButton(Style|Variant)?\b/,
 	combobox: /\bNu(Combobox|Option)\b/,
@@ -192,7 +194,7 @@ const groups: [string, string[]][] = [
 			'range'
 		]
 	],
-	['Status', ['alert', 'badge', 'empty-state']],
+	['Status', ['avatar', 'alert', 'badge', 'empty-state']],
 	['Tata letak', ['card', 'hero-section', 'page-header', 'table', 'navbar', 'nav']],
 	['Brand', ['logo', 'illustration']],
 	...['Teks bergerak', 'Animasi', 'Latar', 'Interaktif', 'Mikro'].map(

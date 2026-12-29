@@ -150,6 +150,26 @@ const guides: Record<string, Guidance> = {
 		access:
 			'Tuliskan status dalam teks. Gunakan pengumuman mendesak hanya untuk informasi yang membutuhkan perhatian segera.'
 	},
+	avatar: {
+		parts: [
+			[
+				'Identitas',
+				'Isi name dengan nama pengguna dan src dengan URL fotonya. Jika foto belum tersedia, Avatar menampilkan inisial nama pertama dan terakhir. Tanpa nama, ikon pengguna akan muncul.'
+			],
+			[
+				'Ukuran',
+				'Pilih xs (24 px), sm (32 px), md (40 px), lg (48 px), atau xl (64 px). Gunakan ukuran yang sama dalam satu grup.'
+			],
+			[
+				'Status',
+				'Gunakan online, away, busy, atau offline sesuai informasi kehadiran yang tersedia. Kosongkan status jika belum diketahui.'
+			]
+		],
+		good: 'Tampilkan nama dan peran di samping foto pada profil anggota tim.',
+		avoid: 'Mengandalkan inisial saja untuk membedakan dua anggota dengan nama serupa.',
+		access:
+			'Sertakan nama dan status dalam teks. Gunakan decorative jika informasi yang sama sudah tertulis di samping avatar.'
+	},
 	badge: {
 		parts: [
 			['Label', 'Gunakan satu atau dua kata yang mudah dipindai.'],

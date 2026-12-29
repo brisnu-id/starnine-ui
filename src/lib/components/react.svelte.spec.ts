@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import Avatar from './Avatar';
 import Combobox from './Combobox';
 import Dialog from './Dialog';
 import Dropdown from './Dropdown';
@@ -18,6 +19,17 @@ function mount(node: React.ReactNode) {
 }
 
 describe('React components', () => {
+	it('labels an Avatar with its full name and status and shows first and last initials', async () => {
+		const unmount = mount(createElement(Avatar, { name: 'Ayu Nur Lestari', status: 'busy' }));
+		try {
+			await expect
+				.element(page.getByRole('img', { name: 'Ayu Nur Lestari, Sibuk' }))
+				.toHaveTextContent('AL');
+		} finally {
+			unmount();
+		}
+	});
+
 	it('skips disabled dropdown items and runs the selected action once', async () => {
 		const actions: string[] = [];
 		const unmount = mount(

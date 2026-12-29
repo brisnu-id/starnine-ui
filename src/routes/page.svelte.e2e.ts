@@ -522,3 +522,29 @@ test('Dropdown previews expose variants, sizes, states and reversible file actio
 	await page.getByLabel('Framework').selectOption('Svelte');
 	await expect(page.locator('#contoh pre')).toContainText('Sematkan');
 });
+
+test('Avatar previews switch photos and retain initials when images fail', async ({ page }) => {
+	await page.goto('/docs/components/avatar', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const photo = preview
+		.getByRole('group', { name: 'Varian' })
+		.getByRole('img', { name: 'Raka Putra' });
+	await expect(photo.locator('img')).toBeVisible();
+	await expect(preview.getByRole('img', { name: 'Ayu Lestari, Pergi' })).toHaveText('AL');
+	const sizes = preview.getByRole('group', { name: 'Ukuran' }).getByRole('img');
+	for (const [i, size] of [24, 32, 40, 48, 64].entries())
+		await expect(sizes.nth(i)).toHaveCSS('width', size + 'px');
+	const user = preview.locator('.profile .nu-avatar');
+	await page.setViewportSize({ width: 375, height: 840 });
+	expect(await preview.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+	await preview.getByRole('button', { name: 'Pakai inisial' }).click();
+	await expect(user).toHaveText('RP');
+	await expect(sizes).toHaveText(['RP', 'RP', 'RP', 'RP', 'RP']);
+	await expect(user.locator('img')).toHaveCount(0);
+	await preview.getByRole('button', { name: 'Pakai foto' }).click();
+	await expect(user.locator('img')).toBeVisible();
+	await page.route('**/effects/demo/person.webp', (route) => route.abort());
+	await page.reload({ waitUntil: 'networkidle' });
+	await expect(photo.locator('img')).toBeHidden();
+	await expect(photo).toHaveText('RP');
+});

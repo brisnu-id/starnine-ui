@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Logo } from '#lib';
+	import { Avatar, Logo } from '#lib';
 	import GuideIcon from '../../GuideIcon.svelte';
 	import { categoryIcons } from '../../icons/navigation';
 	let { name, category }: { name: string; category: string } = $props();
@@ -14,6 +14,8 @@
 		switch: 'M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6ZM16 9a3 3 0 1 1 0 6 3 3 0 1 1 0-6',
 		range: 'M2 12h10m6 0h4M12 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
 		file: 'M5 3h9l5 5v13H5ZM14 3v6h5M12 18v-6m-3 3 3-3 3 3',
+		avatar:
+			'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 19a6 6 0 0 1 12 0',
 		badge: 'M4 7h16v10H4zM8 12h8',
 		'empty-state': 'M3 13l4-9h10l4 9v7H3ZM3 13h6l1 3h4l1-3h6',
 		card: 'M3 4h18v16H3zM3 9h18M7 14h5',
@@ -57,6 +59,15 @@
 			<path d="M132 85l45-49 54 60h-99z" fill="var(--nu-brand-400)" />
 			<path d="M169 96l58-46 43 36v10z" />
 		</svg>
+	{:else if name === 'avatar'}
+		<div class="nu-avatar-group">
+			<Avatar name="Raka Putra" src="/effects/demo/person.webp" size="lg" decorative /><Avatar
+				name="Ayu Lestari"
+				tone="purple"
+				size="lg"
+				decorative
+			/><Avatar name="Dimas Ali" size="lg" status="online" decorative />
+		</div>
 	{:else if name === 'badge'}
 		<b>Aktif</b><b class="wait">Menunggu</b><b class="info">Baru</b>
 	{:else if name === 'alert'}

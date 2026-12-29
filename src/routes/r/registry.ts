@@ -65,6 +65,7 @@ const brand = ['mark', 'mark-white', 'mark-green', 'mark-ink'].map((name) =>
 /** Item name to [Svelte file name, one-line description]. */
 export const components: Record<string, [string, string]> = {
 	alert: ['Alert', 'Pemberitahuan di dalam halaman: sukses, info, peringatan, atau gagal.'],
+	avatar: ['Avatar', 'Identitas pengguna dengan foto, inisial, dan indikator status.'],
 	badge: ['Badge', 'Label status kecil, selalu dengan teks.'],
 	button: ['Button', 'Tombol untuk menjalankan tindakan.'],
 	combobox: ['Combobox', 'Select dengan kotak cari, untuk daftar pilihan yang panjang.'],

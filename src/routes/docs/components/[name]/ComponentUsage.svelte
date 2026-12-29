@@ -30,12 +30,17 @@
 	let editing = $state(false);
 
 	const variants = ['badge', 'alert', 'logo', 'illustration', 'choice', 'dropdown'];
-	const title = $derived(variants.includes(doc.name) ? 'Variant' : 'Contoh');
+	const title = $derived(
+		doc.name === 'avatar' ? 'Pratinjau' : variants.includes(doc.name) ? 'Variant' : 'Contoh'
+	);
 	const prompt = $derived(
 		[
 			'## Star 9 UI — ' + doc.title + ' (Svelte 5)',
 			doc.description,
 			guide.access,
+			...(doc.name === 'avatar'
+				? ['Ganti /effects/demo/person.webp dengan URL foto pengguna.']
+				: []),
 			...(doc.name === 'dropdown'
 				? ['Gunakan href untuk tautan, onSelect untuk aksi, dan disabled untuk opsi nonaktif.']
 				: []),
