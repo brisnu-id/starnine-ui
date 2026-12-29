@@ -6,19 +6,22 @@
 	import CopyButton from './CopyButton.svelte';
 
 	import react from './icons/react.svg';
+	import svelte from './icons/svelte.svg';
 	import swift from './icons/swift.svg';
 	import kotlin from './icons/kotlin.svg';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-	const logos = { react, swift, kotlin };
+	const logos = { react, svelte, swift, kotlin };
 	const button = resolve('/docs/components/[name]', { name: 'button' });
-	const sections = [
+	const sections = $derived([
 		['mulai', 'Mulai dengan Star 9 UI'],
 		['pasang', 'Instalasi'],
 		['pakai', 'Siapkan gaya di React'],
+		['sveltekit', data.svelteKit.title],
+		['tema', 'Tema'],
 		['ai', 'Referensi untuk AI']
-	];
+	]);
 	const external = 'M11 4H4v16h16v-7M13 4h7v7M20 4 10 14';
 	const file = 'M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h6';
 	const code = 'm7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18';
@@ -88,6 +91,16 @@
 		<h2>Siapkan gaya di React</h2>
 		<p>Impor kedua berkas CSS, lalu bungkus aplikasi dengan kelas nu-root.</p>
 		<GuideCode filename="main.tsx" code={data.imports} label="Salin kode React" />
+	</section>
+
+	<section id="sveltekit">
+		<h2>{data.svelteKit.title}</h2>
+		<p>{data.svelteKit.description}</p>
+		<GuideCode
+			filename={data.svelteKit.filename}
+			code={data.svelteKit.code}
+			label="Salin kode SvelteKit"
+		/>
 	</section>
 
 	<section id="tema">

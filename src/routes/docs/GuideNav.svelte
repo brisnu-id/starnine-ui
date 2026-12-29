@@ -19,7 +19,9 @@
 		['ai', 'Panduan AI']
 	];
 	const current = $derived(
-		start.findIndex(([id]) => id === (active === 'pakai' ? 'tema' : active))
+		start.findIndex(
+			([id]) => id === (active === 'pakai' || active === 'sveltekit' ? 'pasang' : active)
+		)
 	);
 	const catalog = $derived(page.route.id === '/docs/components');
 	let categoryFilter = $state('');

@@ -54,13 +54,11 @@
 		{ href: resolve('/docs/components'), icon: gridIcon, title: 'Semua komponen' }
 	]);
 	let active = $state('');
-	const currentSection = $derived(
-		sections.findIndex(([id]) => id === (active === 'tema' ? 'pakai' : active || sections[0][0]))
-	);
+	const currentSection = $derived(sections.findIndex(([id]) => id === (active || sections[0][0])));
 
 	function trackSections(article: HTMLElement, entries: string[][]) {
-		const targets = Array.from(article.querySelectorAll<HTMLElement>('section[id]')).filter(
-			(el) => entries.some(([id]) => el.id === id) || (!component && el.id === 'tema')
+		const targets = Array.from(article.querySelectorAll<HTMLElement>('section[id]')).filter((el) =>
+			entries.some(([id]) => el.id === id)
 		);
 		function update() {
 			const atEnd =
