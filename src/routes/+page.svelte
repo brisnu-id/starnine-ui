@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { Logo } from '#lib';
+	import HeroDemo from './HeroDemo.svelte';
+	import StarTexture from './StarTexture.svelte';
 	import ComponentShowcase from './ComponentShowcase.svelte';
 
 	const resources = [
@@ -19,7 +21,7 @@
 <main>
 	<div class="wrap">
 		<section class="hero">
-			<div>
+			<div class="hero-copy">
 				<h1><span>Fondasi Produk</span> <span>Digital</span></h1>
 				<p>
 					Dari desain hingga kode, gunakan komponen yang sama untuk membangun situs web dan
@@ -45,16 +47,20 @@
 					<a href={resolve('/docs/components')}>Lihat komponen</a>
 				</div>
 			</div>
-			<picture>
-				<source media="(prefers-reduced-motion: reduce)" srcset="/landing/design-code.svg#still" />
-				<img
-					src="/landing/design-code.svg"
-					width="656"
-					height="544"
-					fetchpriority="high"
-					alt="Desain tombol Daftar dan kode React untuk komponen yang sama"
-				/>
-			</picture>
+			<div class="illustration">
+				<div class="design-background"><StarTexture /></div>
+				<picture>
+					<source media="(prefers-reduced-motion: reduce)" srcset="/landing/design-code.svg#still" />
+					<img
+						src="/landing/design-code.svg"
+						width="656"
+						height="544"
+						fetchpriority="high"
+						alt="Proses desain landing page Paper dan penulisan kode React"
+					/>
+				</picture>
+				<HeroDemo />
+			</div>
 		</section>
 		<section data-reveal>
 			<h2>Satu desain,<br />beragam layar.</h2>
@@ -161,13 +167,12 @@
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		align-items: center;
-		padding-block: min(4.583vw, 66px);
+		margin-inline: -64px;
+		padding: min(4.583vw, 66px) 64px;
 		background: white;
-		box-shadow: 0 0 0 100vmax white;
-		clip-path: inset(0 -100vmax);
 	}
 	@media (min-width: 961px) {
-		.hero > div {
+		.hero-copy {
 			padding-bottom: min(3.61vw, 52px);
 		}
 		.actions a {
@@ -177,6 +182,21 @@
 			width: 196px;
 			padding-inline: 18px;
 		}
+	}
+	.illustration {
+		position: relative;
+		isolation: isolate;
+	}
+	.design-background {
+		position: absolute;
+		z-index: -1;
+		inset: 0 auto auto 0;
+		width: calc(324 / 656 * 100%);
+		height: calc(336 / 544 * 100%);
+		border-radius: 1.235% / 1.19%;
+	}
+	.design-background :global(canvas) {
+		opacity: 0.85;
 	}
 	.hero img {
 		width: 100%;
@@ -198,19 +218,28 @@
 		color: #08794e;
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		h1 span,
-		.hero p,
-		.actions {
-			animation: hero-enter 800ms cubic-bezier(0.25, 0.55, 0.25, 1) backwards;
+		.hero {
+			--hero-ease: cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		h1 span {
+			transform-origin: left bottom;
+			animation: title-rise 950ms var(--hero-ease) backwards;
 		}
 		h1 span:last-child {
-			animation-delay: 65ms;
+			animation-delay: 150ms;
 		}
-		.hero p {
-			animation-delay: 130ms;
+		.illustration {
+			animation: assemble 1100ms var(--hero-ease) 120ms backwards;
 		}
-		.actions {
-			animation-delay: 195ms;
+		.hero p,
+		.actions a {
+			animation: hero-enter 750ms var(--hero-ease) 340ms backwards;
+		}
+		.actions a {
+			animation-delay: 460ms;
+		}
+		.actions a:last-child {
+			animation-delay: 550ms;
 		}
 		main :global([data-reveal] > :not([data-reveal])),
 		footer :global([data-reveal] > :not([data-reveal])) {
@@ -219,17 +248,37 @@
 			animation-duration: 850ms;
 			animation-timing-function: cubic-bezier(0.25, 0.55, 0.25, 1);
 		}
-		.actions:focus-within,
+		.actions:focus-within a,
 		main :global([data-reveal] > :focus-within),
 		footer :global([data-reveal] > :focus-within) {
 			opacity: 1;
 			animation: none;
 		}
 	}
+	@keyframes title-rise {
+		from {
+			opacity: 0;
+			clip-path: inset(0 0 100% 0);
+			transform: translateY(85%) rotate(4deg);
+		}
+		to {
+			clip-path: inset(-15%);
+			transform: translateY(0) rotate(0);
+		}
+	}
+	@keyframes assemble {
+		from {
+			opacity: 0;
+			transform: perspective(1100px) translateY(48px) rotateY(-14deg) rotateX(8deg) scale(0.88);
+		}
+		to {
+			transform: perspective(1100px) translateY(0) rotateY(0) rotateX(0) scale(1);
+		}
+	}
 	@keyframes hero-enter {
 		from {
 			opacity: 0;
-			transform: translateY(12px);
+			transform: translateY(32px);
 		}
 	}
 	.hero p {
@@ -414,7 +463,7 @@
 		.hero {
 			grid-template-columns: 1fr;
 			gap: 36px;
-			padding: 44px 0;
+			padding-block: 44px;
 		}
 		h1 {
 			font-size: min(11.5vw, 76px);
