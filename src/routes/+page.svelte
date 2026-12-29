@@ -20,7 +20,7 @@
 	<div class="wrap">
 		<section class="hero">
 			<div>
-				<h1><span>Desain dan</span> <span>kode selaras</span></h1>
+				<h1><span>Fondasi Produk</span> <span>Digital</span></h1>
 				<p>
 					Dari desain hingga kode, gunakan komponen yang sama untuk membangun situs web dan
 					aplikasi.
@@ -185,7 +185,7 @@
 	h1 {
 		font-family: var(--nu-font-heading);
 		text-transform: capitalize;
-		font-size: min(6.32vw, 91px);
+		font-size: min(5.42vw, 78px);
 		line-height: 1.033;
 		font-weight: 700;
 		letter-spacing: -0.04em;
@@ -417,7 +417,7 @@
 			padding: 44px 0;
 		}
 		h1 {
-			font-size: min(14.5vw, 76px);
+			font-size: min(11.5vw, 76px);
 		}
 		.hero p {
 			margin: 8px 0 26px;
