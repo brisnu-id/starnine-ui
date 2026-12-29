@@ -71,8 +71,8 @@
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
-	min-height: 44px;
-	padding: 11px 20px;
+	min-height: 40px;
+	padding: 8px 24px;
 	border: 1px solid transparent;
 	border-radius: var(--nu-radius-control);
 	background: transparent;
