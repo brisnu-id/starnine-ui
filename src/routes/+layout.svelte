@@ -14,6 +14,9 @@
 
 	let { data, children }: LayoutProps = $props();
 
+	const socialImage = $derived(page.url.origin + '/og.png?v=2');
+	const socialImageAlt =
+		'Star 9 UI — Fondasi Produk Digital. Desain layar ponsel dan kode React untuk tampilan yang sama.';
 	const home = $derived(page.route.id === '/');
 	const docs = $derived(page.route.id?.startsWith('/docs') ?? false);
 	const guide = $derived(docs || page.route.id === '/brand');
@@ -80,11 +83,13 @@
 	<meta property="og:title" content="Star 9 UI" />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={page.url.origin + page.url.pathname} />
-	<meta property="og:image" content="{page.url.origin}/og.png" />
+	<meta property="og:image" content={socialImage} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="Star 9 UI: satu fondasi untuk UI" />
+	<meta property="og:image:alt" content={socialImageAlt} />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={socialImage} />
+	<meta name="twitter:image:alt" content={socialImageAlt} />
 </svelte:head>
 
 <div class="nu-root flex min-h-screen flex-col">
