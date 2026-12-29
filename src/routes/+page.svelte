@@ -20,7 +20,7 @@
 	<div class="wrap">
 		<section class="hero">
 			<div>
-				<h1><span>Desain dan</span> <span>kode selaras.</span></h1>
+				<h1><span>Desain dan</span> <span>kode selaras</span></h1>
 				<p>
 					Dari desain hingga kode, gunakan komponen yang sama untuk membangun situs web dan
 					aplikasi.
@@ -183,10 +183,12 @@
 		height: auto;
 	}
 	h1 {
+		font-family: var(--nu-font-heading);
+		text-transform: capitalize;
 		font-size: min(6.32vw, 91px);
 		line-height: 1.033;
-		font-weight: 800;
-		letter-spacing: -0.064em;
+		font-weight: 700;
+		letter-spacing: -0.04em;
 		margin-left: -0.022em;
 	}
 	h1 span {
@@ -236,7 +238,7 @@
 		letter-spacing: -0.02em;
 		color: #46534c;
 		max-width: min(26em, 93%);
-		margin: min(2.29vw, 33px) 0 min(2.92vw, 42px);
+		margin: min(0.83vw, 12px) 0 min(2.92vw, 42px);
 	}
 	.actions {
 		display: flex;
@@ -418,7 +420,7 @@
 			font-size: min(14.5vw, 76px);
 		}
 		.hero p {
-			margin: 22px 0 26px;
+			margin: 8px 0 26px;
 			max-width: 32em;
 		}
 		.actions {
