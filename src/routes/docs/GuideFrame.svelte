@@ -6,7 +6,7 @@
 	import StarTexture from '../StarTexture.svelte';
 	import GuideNav from './GuideNav.svelte';
 	import GuideIcon from './GuideIcon.svelte';
-	import { gridIcon } from './icons/navigation';
+	import { categoryIcons, gridIcon } from './icons/navigation';
 	import type { PageProps } from './$types';
 
 	let {
@@ -34,7 +34,7 @@
 		navigation: Snippet;
 		children: Snippet;
 	} = $props();
-	const catalog = $derived(page.route.id === '/docs/components');
+	const route = $derived(page.route.id);
 	const book = 'M2 5q5-2 10 0 5-2 10 0v14q-5-2-10 0-5-2-10 0zM12 5v14';
 	const external = 'M11 4H4v16h16v-7M13 4h7v7M20 4 10 14';
 	const file = 'M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h6';
@@ -111,12 +111,18 @@
 		<nav class="tabs" aria-label="Halaman dokumentasi">
 			{#if tabs}{@render tabs()}{:else}<a
 					href={resolve('/docs')}
-					aria-current={catalog ? undefined : 'page'}
+					aria-current={route === '/docs' ? 'page' : undefined}
 				>
 					<GuideIcon path={book} /> Pengantar
 				</a>
-				<a href={resolve('/docs/components')} aria-current={catalog ? 'page' : undefined}>
+				<a
+					href={resolve('/docs/components')}
+					aria-current={route === '/docs/components' ? 'page' : undefined}
+				>
 					<GuideIcon path={gridIcon} /> Komponen
+				</a>
+				<a href={resolve('/brand')} aria-current={route === '/brand' ? 'page' : undefined}>
+					<GuideIcon path={categoryIcons.Brand} /> Brand kit
 				</a>{/if}
 			<a href={resolve('/')} target="_blank" rel="noopener">Buka situs ↗</a>
 		</nav>
@@ -206,7 +212,7 @@
 		letter-spacing: -0.018em;
 		background: linear-gradient(
 			to right,
-			#fafbfa calc(var(--rail) - 1px),
+			white calc(var(--rail) - 1px),
 			var(--line) calc(var(--rail) - 1px) var(--rail),
 			white var(--rail)
 		);
@@ -314,7 +320,7 @@
 	}
 	.tabs {
 		height: 59px;
-		gap: 54px;
+		gap: clamp(24px, 4vw, 54px);
 		padding-inline: var(--gutter);
 		color: var(--soft);
 		font-weight: 500;
@@ -545,15 +551,21 @@
 			padding-top: 30px;
 		}
 	}
-	@media (max-width: 440px) {
+	@media (max-width: 520px) {
 		.tabs > a:last-child {
 			display: none;
 		}
 		.tabs {
-			gap: 32px;
+			gap: 12px;
+			justify-content: space-between;
 		}
 		.eyebrow {
 			letter-spacing: 0.5px;
+		}
+	}
+	@media (max-width: 380px) {
+		.tabs > a :global(svg) {
+			display: none;
 		}
 	}
 </style>

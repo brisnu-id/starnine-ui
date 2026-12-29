@@ -1,6 +1,19 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Logo, PageHeader } from '#lib';
+	import { Logo } from '#lib';
+	import GuideFrame from '../docs/GuideFrame.svelte';
+	import GuideCode from '../docs/GuideCode.svelte';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+	const sections = [
+		['logo', 'Logo proyekmu'],
+		['warna', 'Warna'],
+		['tipografi', 'Tipografi'],
+		['bentuk', 'Bentuk dan tata letak'],
+		['komponen', 'Komponen'],
+		['rilis', 'Daftar periksa']
+	];
 
 	const logoGrounds = [
 		{ label: 'Hitam di atas putih', bg: 'var(--nu-canvas)', color: 'brand' },
@@ -103,15 +116,24 @@
 	<title>Brand kit · Star 9 UI</title>
 </svelte:head>
 
-<main data-reveal class="nu-container grid grid-cols-1 gap-12 py-10">
-	<PageHeader
-		eyebrow="Brand kit"
-		title="Pedoman brand"
-		description="Satu brand kit untuk banyak proyek. Halaman ini menjelaskan cara memasang logo proyekmu, memakai warna, huruf, dan bentuk supaya setiap aplikasi terlihat dari keluarga yang sama. Aturan yang tidak ada di NU-UI-RULES.md adalah usulan, bukan pedoman resmi."
-	/>
-
-	<section data-reveal class="grid gap-4">
-		<h2 id="logo" class="nu-heading text-xl">Logo proyekmu</h2>
+<GuideFrame
+	title="Pedoman brand"
+	description="Panduan penggunaan logo, warna, tipografi, dan tata letak untuk menjaga konsistensi antaraplikasi."
+	eyebrow={['Dokumentasi', 'Brand kit']}
+	docs={data.navigationDocs}
+	{sections}
+>
+	{#snippet navigation()}
+		<a href={resolve('/docs/components')}>← &nbsp; Komponen</a>
+		<a href={resolve('/docs#ai')}>Panduan AI &nbsp; →</a>
+	{/snippet}
+	<p class="nu-page-description mb-8">
+		Pedoman resmi tersedia di <a class="nu-link" href={resolve('/docs/rules.md')}>
+			NU-UI-RULES.md
+		</a>. Panduan tambahan di halaman ini bersifat usulan.
+	</p>
+	<section id="logo" data-reveal class="grid grid-cols-1 gap-4">
+		<h2>Logo proyekmu</h2>
 		<p class="nu-page-description">
 			Pilih varian logo yang terlihat jelas di atas latar proyekmu. Contoh ini memakai logo Star 9
 			UI dengan bintang berujung sembilan.
@@ -126,11 +148,13 @@
 				</figure>
 			{/each}
 		</div>
-		<pre class="nu-card nu-card-body overflow-x-auto bg-(--nu-stone) text-sm"><code
-				>{`<a href="/" class="nu-logo">
-	<img src="/logo.svg" alt="" width="20" height="20" /> Nama Proyek
-</a>`}</code
-			></pre>
+		<GuideCode
+			filename="Logo proyek"
+			label="Salin kode logo"
+			code={`<a href="/" class="nu-logo">
+  <img src="/logo.svg" alt="" width="20" height="20" /> Nama Proyek
+</a>`}
+		/>
 		<div data-reveal class="grid gap-4 md:grid-cols-2">
 			<div class="nu-card nu-card-body text-sm leading-relaxed">
 				<p class="nu-label-mono mb-2">Lakukan (usulan, bukan pedoman resmi)</p>
@@ -163,8 +187,8 @@
 		</div>
 	</section>
 
-	<section id="warna" data-reveal class="grid scroll-mt-10 gap-4">
-		<h2 class="nu-heading text-xl">Warna</h2>
+	<section id="warna" data-reveal class="grid grid-cols-1 gap-4">
+		<h2>Warna</h2>
 		<p class="nu-page-description">
 			Hijau memimpin, putih jadi latar, ungu hanya aksen. Di komponen pakai token peran, bukan hex
 			dan bukan langkah palet, supaya satu timpaan di <code>:root</code> mengubah seluruh aplikasi.
@@ -258,8 +282,8 @@
 		</p>
 	</section>
 
-	<section data-reveal class="grid gap-4">
-		<h2 id="tipografi" class="nu-heading text-xl">Tipografi</h2>
+	<section id="tipografi" data-reveal class="grid grid-cols-1 gap-4">
+		<h2>Tipografi</h2>
 		<div class="nu-card nu-card-body grid gap-5">
 			<div>
 				<p class="nu-label-mono">Sora 600, judul</p>
@@ -298,8 +322,8 @@
 		</p>
 	</section>
 
-	<section data-reveal class="grid gap-4">
-		<h2 class="nu-heading text-xl">Bentuk dan tata letak</h2>
+	<section id="bentuk" data-reveal class="grid grid-cols-1 gap-4">
+		<h2>Bentuk dan tata letak</h2>
 		<div data-reveal class="grid gap-4 sm:grid-cols-3">
 			<div class="nu-card nu-card-body text-sm">
 				<div class="mb-3 h-11 rounded-(--nu-radius-control) border border-(--nu-line-strong)"></div>
@@ -338,8 +362,8 @@
 		</ul>
 	</section>
 
-	<section data-reveal class="grid gap-4">
-		<h2 class="nu-heading text-xl">Komponen</h2>
+	<section id="komponen" data-reveal class="grid grid-cols-1 gap-4">
+		<h2>Komponen</h2>
 		<ul class="list-disc pl-5 text-sm leading-relaxed">
 			<li>
 				<strong>Tombol.</strong> Satu <code>primary</code> per tampilan untuk aksi utama.
@@ -360,14 +384,15 @@
 			</li>
 			<li>
 				<strong>Pakai yang sudah ada</strong> sebelum membuat komponen atau class baru. Komponennya
-				ada untuk React, SwiftUI, dan Jetpack Compose; di HTML biasa pakai class <code>nu-*</code>.
+				ada untuk Svelte, React, SwiftUI, dan Jetpack Compose. Di HTML biasa pakai class
+				<code>nu-*</code>.
 			</li>
 		</ul>
-		<a class="nu-link text-sm" href={resolve('/docs/components')}>View All Components</a>
+		<a class="nu-link text-sm" href={resolve('/docs/components')}>Lihat semua komponen</a>
 	</section>
 
-	<section data-reveal class="grid gap-4">
-		<h2 class="nu-heading text-xl">Daftar periksa sebelum rilis</h2>
+	<section id="rilis" data-reveal class="grid grid-cols-1 gap-4">
+		<h2>Daftar periksa sebelum rilis</h2>
 		<!-- the reveal e2e test reads this section's only <p>; keep it single and a direct child -->
 		<p class="nu-page-description">
 			Kalau semua ini terpenuhi, tampilanmu konsisten dengan proyek lain.
@@ -378,4 +403,22 @@
 			{/each}
 		</ul>
 	</section>
-</main>
+</GuideFrame>
+
+<style>
+	section {
+		scroll-margin-top: 44px;
+		overflow-wrap: anywhere;
+	}
+	section + section {
+		margin-top: 44px;
+	}
+	h2 {
+		font-size: 28px;
+		font-weight: 600;
+		letter-spacing: -0.04em;
+	}
+	table {
+		overflow-wrap: normal;
+	}
+</style>

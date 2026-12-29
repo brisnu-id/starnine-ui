@@ -16,6 +16,7 @@
 
 	const home = $derived(page.route.id === '/');
 	const docs = $derived(page.route.id?.startsWith('/docs') ?? false);
+	const guide = $derived(docs || page.route.id === '/brand');
 	const description = $derived(
 		home || docs
 			? 'Star 9 UI menyediakan komponen siap pakai untuk membangun aplikasi web, iOS, dan Android.'
@@ -54,6 +55,21 @@
 			{ href: '/docs#ai', label: 'Panduan AI', active: inAI }
 		] as const;
 	});
+
+	function positionIndicator(link: HTMLAnchorElement) {
+		const nav = link.parentElement!;
+		function update() {
+			const rect = link.getBoundingClientRect();
+			if (!rect.width) return;
+			nav.style.setProperty('--active-x', `${rect.left - nav.getBoundingClientRect().left}px`);
+			nav.style.setProperty('--active-width', `${rect.width}px`);
+		}
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(nav);
+		observer.observe(link);
+		return () => observer.disconnect();
+	}
 </script>
 
 <svelte:head>
@@ -75,7 +91,7 @@
 	<header
 		id="top"
 		class:home
-		class:guide={docs}
+		class:guide
 		class="siteNav sticky top-0 z-50 border-b px-[clamp(20px,5vw,48px)]"
 	>
 		<div class="mx-auto flex h-16 max-w-4xl items-center justify-between lg:max-w-[75rem]">
@@ -84,7 +100,11 @@
 			</a>
 			<nav class="mr-6 ml-auto hidden gap-6 md:flex" aria-label="Utama">
 				{#each links as link (link.href)}
-					<a href={resolve(link.href)} aria-current={link.active ? 'page' : undefined}>
+					<a
+						{@attach link.active ? positionIndicator : undefined}
+						href={resolve(link.href)}
+						aria-current={link.active ? 'page' : undefined}
+					>
 						{link.label}
 					</a>
 				{/each}
@@ -178,7 +198,7 @@
 	<div class="flex-1">{@render children()}</div>
 
 	<!-- the docs pages render it inside their content column -->
-	{#if !home && !docs}<Footer />{/if}
+	{#if !home && !guide}<Footer />{/if}
 </div>
 
 <style>
@@ -211,21 +231,54 @@
 		gap: 10px;
 	}
 	.siteNav nav {
+		position: relative;
 		height: 100%;
 		margin: 0 auto 0 min(7vw, 101px);
 		gap: min(3.125vw, 45px);
+	}
+	.siteNav nav:has(a[aria-current])::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: var(--active-width);
+		height: 3px;
+		background: #0c6e49;
+		transform: translateX(var(--active-x));
+		pointer-events: none;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.siteNav nav {
+			view-transition-name: primary-nav;
+		}
+		/* Keep the moving underline visible during the page cross-fade. */
+		:global(::view-transition-old(primary-nav)) {
+			display: none;
+		}
+		:global(::view-transition-new(primary-nav)) {
+			animation: none;
+			mix-blend-mode: normal;
+		}
+		.siteNav nav::after {
+			transition:
+				transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+				width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+		}
+		.siteNav nav a {
+			transition: color 180ms ease;
+		}
 	}
 	.siteNav nav a {
 		display: flex;
 		align-items: center;
 		color: inherit;
 	}
-	.siteNav nav a[aria-current],
 	.site-menu a[aria-current] .menu-label {
 		color: #0c6e49;
 		box-shadow: inset 0 -3px currentColor;
 	}
 	.siteNav nav a[aria-current] {
+		color: #0c6e49;
 		font-weight: 600;
 	}
 	.siteNav a:hover,

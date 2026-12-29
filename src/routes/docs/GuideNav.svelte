@@ -124,7 +124,9 @@
 		{/if}
 		<h2 class="identity">Identitas</h2>
 		<div>
-			<a href={resolve('/brand')}>Brand kit</a>
+			<a href={resolve('/brand')} aria-current={page.route.id === '/brand' ? 'page' : undefined}>
+				Brand kit
+			</a>
 			<a href="{resolve('/brand')}#logo">Logo</a>
 		</div>
 	</nav>
@@ -147,7 +149,7 @@
 	}
 	aside,
 	.mobile {
-		background: #fafbfa;
+		background: white;
 		border-right: 1px solid #e8e8e8;
 	}
 	.mobile {
