@@ -263,6 +263,18 @@
 		--nu-accent-bg: #edfafa;
 		--nu-accent-text: #066274;
 	}
+	.component-docs :global(.preview-panel) {
+		border: 1px solid var(--line);
+		border-radius: 4px;
+		background: #f8f8f8;
+		padding: 24px;
+		min-width: 0;
+	}
+	@media (max-width: 740px) {
+		.component-docs :global(.preview-panel) {
+			padding-inline: 16px;
+		}
+	}
 	.component-docs :global(section[id]) {
 		scroll-margin-top: 44px;
 	}

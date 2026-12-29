@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Select from '#lib/components/Select.svelte';
-	import CopyButton from '../../CopyButton.svelte';
+	import PreviewHeader from './PreviewHeader.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';
 
 	let { code }: { code: string } = $props();
@@ -80,18 +80,8 @@
 		path="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2Zm6 17h.01"
 	/>{/snippet}
 
-<section id="pratinjau" aria-label="Pratinjau">
-	<div class="header">
-		<h2 id="select-state">State</h2>
-		<CopyButton text={prompt} label="Copy for AI" size="sm" enhanced>
-			{#snippet icon()}
-				<GuideIcon
-					path="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2M6 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"
-					size={16}
-				/>
-			{/snippet}
-		</CopyButton>
-	</div>
+<section class="preview-panel" id="pratinjau" aria-label="Pratinjau">
+	<PreviewHeader title="State" id="select-state" {prompt} />
 	<div class="examples" role="group" aria-labelledby="select-state">
 		{#each states as state (state)}
 			<div>
@@ -150,18 +140,6 @@
 	section {
 		container-type: inline-size;
 		--nu-select-width: 100%;
-		border: 1px solid var(--line);
-		border-radius: 4px;
-		background: #f8f8f8;
-		padding: 12px 24px 24px;
-	}
-	.header {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-		justify-content: space-between;
-		margin-right: -12px;
-		flex-wrap: wrap;
 	}
 	section#pratinjau h2 {
 		font: 600 14px/20px var(--nu-font-sans);
@@ -190,14 +168,6 @@
 	}
 	p {
 		margin-top: var(--description-spacing, 4px);
-	}
-	@media (max-width: 740px) {
-		section {
-			padding-inline: 16px;
-		}
-		.header {
-			margin-right: -4px;
-		}
 	}
 	@container (max-width: 570px) {
 		.examples {

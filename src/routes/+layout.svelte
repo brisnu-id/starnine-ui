@@ -293,22 +293,6 @@
 	.siteNav > div > div > a {
 		margin-left: min(4.55vw, 66px);
 	}
-	.siteNav :global(button[aria-label='Cari di situs']) {
-		background: #f8faf9;
-		border-radius: 4px;
-		color: #383838;
-	}
-	.siteNav :global(kbd) {
-		border: none;
-		background: none;
-		box-shadow: none;
-	}
-	@media (min-width: 1100px) {
-		.siteNav :global(button[aria-label='Cari di situs']) {
-			width: 228px;
-			height: 42px;
-		}
-	}
 	@media (max-width: 1099px) {
 		.siteNav nav {
 			margin-inline: auto;
@@ -316,14 +300,6 @@
 		}
 		.siteNav > div > div > a {
 			margin-left: 1vw;
-		}
-		.siteNav :global(button[aria-label='Cari di situs']) {
-			width: 40px;
-			padding: 0;
-			justify-content: center;
-		}
-		.siteNav :global(button[aria-label='Cari di situs'] :is(span, kbd)) {
-			display: none;
 		}
 	}
 	@media (max-width: 950px) {

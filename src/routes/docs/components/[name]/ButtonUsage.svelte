@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { Button } from '#lib';
 	import buttonSource from '#lib/components/Button.svelte?raw';
-	import CopyButton from '../../CopyButton.svelte';
+	import PreviewHeader from './PreviewHeader.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';
 	import Examples from '../../examples/button.svelte';
 	import { buttonVariants } from '../../playground';
 
-	type Variant = (typeof buttonVariants)[number][0];
+	type Variant = (typeof buttonVariants)[number];
 	const states = ['default', 'hover', 'focus-visible', 'pressed', 'disabled', 'loading'] as const;
 	const sizes = [
 		{ size: 'sm', x: 16, icon: 10, gap: 6, height: 32, y: 6 },
@@ -67,19 +67,9 @@ npx shadcn@latest add https://star9.nuwaira.id/r/button.json
 </script>
 
 <section id="pratinjau" aria-label="Pratinjau">
-	<div class="preview">
+	<div class="preview preview-panel">
 		<div class="preview-group" role="group" aria-labelledby="preview-variants">
-			<div class="preview-header">
-				<h2 id="preview-variants">Variant</h2>
-				<CopyButton text={copyPrompt} label="Copy for AI" size="sm" enhanced>
-					{#snippet icon()}
-						<GuideIcon
-							path="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2M6 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"
-							size={16}
-						/>
-					{/snippet}
-				</CopyButton>
-			</div>
+			<PreviewHeader title="Variant" id="preview-variants" prompt={copyPrompt} />
 			<div class="preview-items">
 				{#each buttonVariants as variant (variant)}
 					<div class="preview-item">
@@ -234,25 +224,6 @@ npx shadcn@latest add https://star9.nuwaira.id/r/button.json
 </section>
 
 <style>
-	.preview {
-		border: 1px solid var(--line);
-		border-radius: 4px;
-	}
-	.preview {
-		background-color: #f8f8f8;
-		padding: 24px;
-	}
-	.preview-header {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 8px;
-	}
-	.preview-header :global(.nu-btn) {
-		margin-top: -12px;
-		position: relative;
-		right: -12px;
-	}
 	.preview-group + .preview-group {
 		margin-top: 24px;
 	}
@@ -435,12 +406,6 @@ npx shadcn@latest add https://star9.nuwaira.id/r/button.json
 		top: -5px;
 	}
 	@media (max-width: 740px) {
-		.preview {
-			padding-inline: 16px;
-		}
-		.preview-header :global(.nu-btn) {
-			right: -8px;
-		}
 		details .edit {
 			position: static;
 			margin-bottom: 8px;

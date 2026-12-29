@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { browser } from '$app/env';
-	import CopyButton from '../../CopyButton.svelte';
+	import PreviewHeader from './PreviewHeader.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';
 	import Customize from '../../Customize.svelte';
 	import Playground from '../../Playground.svelte';
@@ -28,58 +28,66 @@
 	const guide = $derived(guidance(doc.name, category));
 	let replay = $state(0);
 	let editing = $state(false);
+
+	const variants = ['badge', 'alert', 'logo', 'illustration', 'choice'];
+	const title = $derived(variants.includes(doc.name) ? 'Variant' : 'Contoh');
+	const prompt = $derived(
+		[
+			'## Star 9 UI — ' + doc.title + ' (Svelte 5)',
+			doc.description,
+			guide.access,
+			...(doc.name === 'dropdown'
+				? ['Gunakan href untuk tautan, onSelect untuk aksi, dan disabled untuk opsi nonaktif.']
+				: []),
+			...(doc.name === 'navbar'
+				? [
+						'Gunakan brand untuk logo, items untuk tautan atau submenu, current untuk href aktif, dan actions untuk aksi utama.'
+					]
+				: []),
+			...(editing ? ['Pengaturan contoh: ' + JSON.stringify(values)] : []),
+			'```svelte\n' + doc.code + '\n```',
+			'```bash\nnpx shadcn@latest add ' +
+				doc.install.map((name) => 'https://star9.nuwaira.id/r/' + name + '.json').join(' ') +
+				'\n```'
+		].join('\n\n')
+	);
 </script>
 
 {#if layout}
-	<HeroGallery {layout} />
+	<HeroGallery {layout} {prompt} />
 {:else if doc.name === 'select'}
 	<SelectPreview code={doc.code} />
 {:else}
-	<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview" class:effect={doc.effect}>
-		<div class="tools">
-			{#if doc.name === 'navbar' || doc.name === 'dropdown'}
-				{@const prompt = [
-					'## Star 9 UI — ' + doc.title + ' (Svelte 5)',
-					doc.name === 'dropdown'
-						? 'Gunakan Dropdown untuk daftar tautan atau aksi. Isi label dan items. Gunakan href untuk tautan, onSelect untuk aksi, dan disabled untuk opsi nonaktif.'
-						: 'Buat navigasi atas responsif dengan Navbar. Gunakan brand untuk logo, items untuk daftar tautan, dan actions untuk aksi utama. Isi current dengan href halaman aktif sesuai rute aplikasi.',
-					doc.name === 'dropdown'
-						? 'Pertahankan navigasi panah dan Escape untuk kembali ke pemicu.'
-						: 'Pertahankan tombol Menu di layar kecil dan dukungan tombol Escape untuk menutup menu.',
-					'```svelte\n' + doc.code + '\n```',
-					'```bash\nnpx shadcn@latest add ' +
-						doc.install.map((name) => 'https://star9.nuwaira.id/r/' + name + '.json').join(' ') +
-						'\n```'
-				].join('\n\n')}
-				<CopyButton text={prompt} label="Copy for AI" size="sm" enhanced>
-					{#snippet icon()}
+	<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview-panel">
+		<PreviewHeader {title} {prompt}>
+			{#snippet controls()}
+				{#if doc.name !== 'navbar' && doc.name !== 'dropdown'}
+					<button class="tool" aria-label="Ulangi" title="Ulangi" onclick={() => replay++}>
+						<GuideIcon path="M3 11a9 9 0 1 1 2 7M3 4v7h7" size={16} />{#if !playground}<span>
+								Ulangi
+							</span>{/if}
+					</button>
+				{/if}
+				{#if playground}
+					<button
+						class="tool"
+						aria-label={editing ? 'Tutup' : 'Atur'}
+						title={editing ? 'Tutup' : 'Atur'}
+						aria-expanded={editing}
+						aria-controls="pengaturan"
+						onclick={() => (editing = !editing)}
+					>
 						<GuideIcon
-							path="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2M6 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"
 							size={16}
+							path="M3 6h3m5 0h10M3 18h10m5 0h3M11 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"
 						/>
-					{/snippet}
-				</CopyButton>
-			{:else}
-				<button onclick={() => replay++}>
-					<GuideIcon path="M3 11a9 9 0 1 1 2 7M3 4v7h7" size={16} />Ulangi
-				</button>
-			{/if}
-			{#if playground}
-				<button
-					aria-expanded={editing}
-					aria-controls="pengaturan"
-					onclick={() => (editing = !editing)}
-				>
-					<GuideIcon
-						size={16}
-						path="M3 6h3m5 0h10M3 18h10m5 0h3M11 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"
-					/>
-					{editing ? 'Tutup' : 'Atur'}
-				</button>
-			{/if}
-		</div>
+						<span>{editing ? 'Tutup' : 'Atur'}</span>
+					</button>
+				{/if}
+			{/snippet}
+		</PreviewHeader>
 		{#key replay}
-			<div class="demo switch-in">
+			<div class="demo switch-in" class:effect={doc.effect}>
 				{#if doc.effect}
 					{#if browser}
 						{#await effects[`../../effects/${doc.name}.svelte`]()}
@@ -135,61 +143,51 @@
 </section>
 
 <style>
-	.preview,
 	dl,
 	.tips > div {
 		background: #fff;
 		border: 1px solid var(--line);
 		border-radius: 4px;
 	}
-	.preview {
-		position: relative;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: center;
-		min-height: 298px;
-		padding: 56px clamp(16px, 3vw, 40px) 44px;
-	}
-	.tools {
-		position: absolute;
-		z-index: 2;
-		top: 8px;
-		right: 10px;
-		display: flex;
-		gap: 4px;
-	}
-	.tools button {
-		background: #fff;
-		color: #486457;
-		border-radius: 4px;
-		display: flex;
+	.tool {
+		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		font-size: 14px;
-		font-weight: 500;
-		padding: 5px 8px;
+		min-height: 32px;
+		padding: 4px 8px;
+		color: var(--soft);
+		font: 500 14px/20px var(--nu-font-sans);
+		border-radius: 4px;
 	}
-	.tools button:hover,
-	.tools button[aria-expanded='true'] {
-		background: #edf7f1;
+	.tool:hover,
+	.tool[aria-expanded='true'] {
+		background: var(--nu-brand-50);
 		color: var(--green);
 	}
+	@media (max-width: 740px) {
+		.tool span {
+			display: none;
+		}
+	}
 	.demo {
+		margin-top: 8px;
 		display: flex;
-		justify-content: center;
 		min-width: 0;
 	}
 	.demo :global(> *) {
 		min-width: 0;
 		max-width: 100%;
 	}
-	.effect {
-		overflow: hidden;
-		padding: 0;
-		min-height: 320px;
+	.demo :global(> .nu-actions) {
+		gap: 12px;
 	}
-	.effect .tools button {
-		border: 1px solid var(--line);
+	.effect {
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		min-height: 320px;
+		position: relative;
+		border-radius: 4px;
 	}
 	#pengaturan {
 		margin-top: 16px;

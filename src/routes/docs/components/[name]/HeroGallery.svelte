@@ -4,9 +4,10 @@
 	import { heroLayouts, type HeroLayout } from '../../hero';
 	import GuideIcon from '../../GuideIcon.svelte';
 	import Split from '../../examples/hero-section.svelte';
+	import PreviewHeader from './PreviewHeader.svelte';
 	import HeroThumbnail from '../HeroThumbnail.svelte';
 
-	let { layout }: { layout: HeroLayout } = $props();
+	let { layout, prompt }: { layout: HeroLayout; prompt: string } = $props();
 	const previews = import.meta.glob<Component>('../../examples/hero-section/*.svelte', {
 		import: 'default',
 		eager: true
@@ -23,7 +24,8 @@
 	let mobile = $state(false);
 </script>
 
-<section id="pratinjau" aria-label="Pratinjau">
+<section id="pratinjau" class="preview-panel" aria-label="Pratinjau">
+	<PreviewHeader title="Layout" {prompt} />
 	<div class="tools">
 		<div class="switcher" data-sveltekit-reset="false" data-sveltekit-replacestate>
 			<a
@@ -108,7 +110,6 @@
 </section>
 
 <style>
-	#pratinjau,
 	li {
 		border-radius: var(--nu-radius-card);
 		border: 1px solid var(--nu-line-strong);
@@ -125,8 +126,8 @@
 	}
 	.tools {
 		gap: 12px;
-		padding: 9px 12px;
-		border-bottom: 1px solid var(--line);
+		margin: 8px 0 12px;
+		flex-wrap: wrap;
 		font-weight: 500;
 		font-size: 14px;
 	}
@@ -171,6 +172,11 @@
 	}
 	.source span {
 		margin-right: 0.23em;
+	}
+	.stage {
+		background: var(--nu-canvas);
+		border-radius: 4px;
+		overflow: clip;
 	}
 	.stage.mobile {
 		background: var(--nu-stone);
@@ -232,7 +238,7 @@
 			display: none;
 		}
 		.tools {
-			padding: 8px 6px;
+			padding: 0;
 			gap: 4px;
 			font-size: 13px;
 		}

@@ -16,8 +16,9 @@ export const load: PageServerLoad = async ({ params, url }) => {
 	const layout =
 		doc.name === 'hero-section' ? heroLayout(url.searchParams.get('layout')) : undefined;
 	const examples = await examplesFor(doc, layout, url.origin);
+	const heroExample = layout && examples.find((example) => example.language === 'svelte');
 	return {
-		doc,
+		doc: heroExample ? { ...doc, code: heroExample.code, install: heroExample.install } : doc,
 		layout,
 		previous: docs[index - 1],
 		next: docs[index + 1],

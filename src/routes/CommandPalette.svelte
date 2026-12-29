@@ -65,7 +65,7 @@
 	let dialog: HTMLDialogElement;
 	let input: HTMLInputElement;
 	let resultsPanel: HTMLDivElement;
-	let shortcut = $state('⌘K');
+	let apple = $state(true);
 	let query = $state('');
 	let activeIndex = $state(0);
 
@@ -106,7 +106,7 @@
 	});
 
 	onMount(() => {
-		if (!/Mac|iPhone|iPad/.test(navigator.platform)) shortcut = 'Ctrl K';
+		apple = /Mac|iPhone|iPad/.test(navigator.platform);
 	});
 
 	afterNavigate(() => dialog?.close());
@@ -177,19 +177,31 @@
 
 <button
 	type="button"
-	class="inline-flex size-10 cursor-pointer items-center justify-center gap-2 rounded-(--nu-radius-control) border border-(--nu-line) bg-(--nu-stone) text-sm text-(--nu-muted) transition-colors hover:border-(--nu-line-strong) hover:text-(--nu-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nu-brand-500) md:h-9 md:w-40 md:justify-start md:pr-2 md:pl-2.5"
+	class="search-trigger"
+	title={placeholder + (apple ? ' (⌘ K)' : ' (Ctrl K)')}
 	aria-label="Cari di situs"
 	aria-haspopup="dialog"
 	aria-keyshortcuts="Meta+K Control+K"
 	onclick={open}
 >
 	{@render searchIcon()}
-	<span class="hidden md:inline">{placeholder}</span>
-	<kbd
-		class="ml-auto hidden h-5 items-center rounded border border-(--nu-line) bg-(--nu-canvas) px-1.5 font-mono text-xs text-(--nu-muted) shadow-xs md:inline-flex"
-		aria-hidden="true"
-	>
-		{shortcut}
+	<span>{placeholder}</span>
+	<kbd aria-hidden="true">
+		{#if apple}
+			<svg
+				width="12"
+				height="12"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+			>
+				<path
+					d="M9 9V5.5A3.5 3.5 0 1 0 5.5 9h13A3.5 3.5 0 1 0 15 5.5v13a3.5 3.5 0 1 0 3.5-3.5h-13A3.5 3.5 0 1 0 9 18.5Z"
+				/>
+			</svg>
+		{:else}Ctrl{/if}
+		K
 	</kbd>
 </button>
 
@@ -272,12 +284,15 @@
 						role="option"
 						tabindex="-1"
 						aria-selected={index === activeIndex}
-						class="group flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-(--nu-radius-control) px-3 py-2 text-left text-sm text-(--nu-ink) hover:bg-(--nu-stone) aria-selected:bg-(--nu-success-bg)"
+						class="result flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-(--nu-radius-control) px-3 py-2 text-left text-sm text-(--nu-ink)"
+						onpointermove={(event) => {
+							if (event.pointerType === 'mouse') activeIndex = index;
+						}}
 						onclick={() => navigate(entry)}
 					>
 						<svg
 							viewBox="0 0 24 24"
-							class="size-4 shrink-0 text-(--nu-muted) group-aria-selected:text-(--nu-success-text)"
+							class="result-icon size-4 shrink-0"
 							fill="none"
 							stroke="currentColor"
 							stroke-width="1.6"
@@ -287,8 +302,24 @@
 						>
 							<path d={entry.icon} />
 						</svg>
-						<span class="min-w-0 flex-1 font-medium">{entry.title}</span>
-						<span class="shrink-0 text-xs text-(--nu-muted)">{entry.category}</span>
+						<span class="min-w-0 flex-1 font-medium wrap-anywhere">{entry.title}</span>
+						<span class="category shrink-0 text-xs">{entry.category}</span>
+						{#if index === activeIndex}
+							<kbd class="return-key" aria-hidden="true">
+								<svg
+									viewBox="0 0 20 20"
+									width="16"
+									height="16"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M16 4v6a2 2 0 0 1-2 2H4m4-4-4 4 4 4" />
+								</svg>
+							</kbd>
+						{/if}
 					</button>
 				{/each}
 			</div>
@@ -310,6 +341,94 @@
 </dialog>
 
 <style>
+	.search-trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		width: clamp(220px, 20vw, 264px);
+		height: 40px;
+		padding: 0 8px 0 12px;
+		border: 1px solid var(--nu-line-strong);
+		border-radius: var(--nu-radius-control);
+		background: #f8f9f9;
+		color: #545e59;
+		font: 400 14px/20px var(--nu-font-sans);
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			border-color 150ms,
+			background-color 150ms,
+			color 150ms;
+	}
+	.search-trigger kbd {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin-left: auto;
+		height: 24px;
+		padding-inline: 6px;
+		border: 1px solid var(--nu-line-strong);
+		border-radius: 4px;
+		background: white;
+		box-shadow: 0 1px 1px var(--nu-line);
+		font: 500 12px/1 var(--nu-font-sans);
+		letter-spacing: normal;
+	}
+	.search-trigger:hover,
+	.search-trigger:focus-visible {
+		background: white;
+		border-color: var(--nu-brand-700);
+		color: var(--nu-brand-800);
+	}
+	.search-trigger:focus-visible {
+		outline: 3px solid var(--nu-brand-100);
+		outline-offset: 1px;
+	}
+	@media (max-width: 950px) {
+		.search-trigger {
+			width: 40px;
+			padding: 0;
+			justify-content: center;
+		}
+		.search-trigger :is(span, kbd) {
+			display: none;
+		}
+	}
+
+	.result-icon,
+	.category {
+		color: var(--nu-muted);
+	}
+	.result[aria-selected='true'] {
+		background: var(--nu-brand-800);
+		color: white;
+	}
+	.result[aria-selected='true'] .result-icon,
+	.result[aria-selected='true'] .category {
+		color: inherit;
+	}
+	.return-key {
+		display: grid;
+		place-items: center;
+		width: 26px;
+		height: 22px;
+		flex: none;
+		background: rgb(255 255 255 / 12%);
+		border: 1px solid rgb(255 255 255 / 38%);
+		border-radius: 4px;
+	}
+	@media (max-width: 639px), (pointer: coarse) {
+		.return-key {
+			display: none;
+		}
+	}
+	@media (forced-colors: active) {
+		.result[aria-selected='true'] {
+			outline: 2px solid Highlight;
+			outline-offset: -2px;
+		}
+	}
 	.command-palette {
 		width: min(36rem, calc(100vw - 32px));
 		margin-block: clamp(12px, 10dvh, 6rem) auto;

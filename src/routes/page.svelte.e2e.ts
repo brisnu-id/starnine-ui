@@ -93,15 +93,33 @@ test('the sidebar filter narrows the list', async ({ page }) => {
 test('global navigation opens with Cmd+K and navigates by keyboard', async ({ page }) => {
 	await page.goto('/', { waitUntil: 'networkidle' });
 	const trigger = page.getByRole('button', { name: 'Cari di situs' });
+	await expect(trigger.locator('kbd')).toBeVisible();
 	await trigger.focus();
 	await trigger.press('Meta+k');
 	const palette = page.getByRole('dialog', { name: 'Navigasi cepat' });
 	const search = palette.getByRole('combobox');
 	await expect(search).toBeFocused();
-	await expect(palette.getByRole('option').locator('svg[aria-hidden="true"]')).toHaveCount(4);
+	const pages = palette.getByRole('option');
+	await expect(pages).toHaveCount(5);
+	for (const option of await pages.all()) {
+		await expect(option.locator('svg[aria-hidden="true"]')).toBeVisible();
+	}
+	const selected = palette.getByRole('option', { selected: true });
+	await expect(selected.locator('kbd')).toBeVisible();
+	await pages.nth(2).hover();
+	await expect(selected).toContainText('Spacing');
+	await expect(search).toBeFocused();
+	await search.press('ArrowUp');
+	await expect(selected).toContainText('Pengantar');
+	await expect(search).toHaveAttribute(
+		'aria-activedescendant',
+		(await selected.getAttribute('id'))!
+	);
 	await search.fill('button');
 	await expect(
-		palette.getByRole('option', { name: 'Button Aksi', exact: true }).locator('svg')
+		palette
+			.getByRole('option', { name: 'Button Aksi', exact: true })
+			.locator('svg[aria-hidden="true"]')
 	).toBeVisible();
 	await search.fill('tidak-ada-hasil');
 	await expect(palette.getByRole('status')).toContainText('Tidak ada hasil');
@@ -120,7 +138,9 @@ test('global navigation opens with Cmd+K and navigates by keyboard', async ({ pa
 	await page.keyboard.press('Control+k');
 	await search.fill('blur-text');
 	await expect(palette.getByRole('option', { selected: true })).toContainText('Blur Text');
-	await expect(palette.getByRole('option', { selected: true }).locator('svg')).toBeVisible();
+	await expect(
+		palette.getByRole('option', { selected: true }).locator('svg[aria-hidden="true"]')
+	).toBeVisible();
 	await search.press('Enter');
 	await expect(page).toHaveURL(/\/docs\/components\/blur-text$/);
 	await expect(palette).toBeHidden();
@@ -129,7 +149,9 @@ test('global navigation opens with Cmd+K and navigates by keyboard', async ({ pa
 test('global navigation is available from the mobile header', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
-	await page.getByRole('button', { name: 'Cari di situs' }).click();
+	const trigger = page.getByRole('button', { name: 'Cari di situs' });
+	await expect(trigger.locator('kbd')).toBeHidden();
+	await trigger.click();
 	const palette = page.getByRole('dialog', { name: 'Navigasi cepat' });
 	await palette.getByRole('option', { name: /^Brand kit/ }).click();
 	await expect(page).toHaveURL(/\/brand$/);
@@ -288,7 +310,7 @@ test('Date Picker lets visitors change month, select a date and copy its Svelte 
 	await page.setViewportSize({ width: 375, height: 850 });
 	await page.goto('/docs/components/date-picker', { waitUntil: 'networkidle' });
 	const preview = page.locator('#pratinjau');
-	await expect(preview).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+	await expect(preview).toHaveCSS('background-color', 'rgb(248, 248, 248)');
 	await expect(preview).toHaveCSS('background-image', 'none');
 	await preview.getByRole('button', { name: 'Bulan berikutnya' }).click();
 	await preview.getByRole('button', { name: '12 Januari 2027', exact: true }).click();
@@ -324,7 +346,7 @@ test('component guides keep the active section and support effect search', async
 		'aria-current',
 		'page'
 	);
-	await expect(page.locator('#pratinjau .demo > :first-child')).toBeVisible();
+	await expect(page.locator('#pratinjau .demo .blur-text')).toBeVisible();
 	await page.getByRole('tab', { name: 'Kode' }).click();
 	await expect(page.locator('#pasang pre')).toContainText('/r/blur-text.json');
 });
@@ -443,4 +465,19 @@ test('Dropdown toggles, wraps keyboard focus and dismisses outside', async ({ pa
 	await trigger.click();
 	await menu.getByRole('menuitem', { name: 'Spasi' }).click();
 	await expect(page).toHaveURL(/\/docs\/spacing\/?$/);
+});
+
+test('preview panels share Button styling and a copy action at both widths', async ({ page }) => {
+	for (const slug of ['button', 'badge', 'select', 'hero-section', 'blur-text']) {
+		await page.goto('/docs/components/' + slug);
+		const panel = page.locator('#panel-preview .preview-panel');
+		await expect(panel).toHaveCSS('background-color', 'rgb(248, 248, 248)');
+		await expect(panel).toHaveCSS('border-radius', '4px');
+		await expect(panel.getByRole('button', { name: 'Copy for AI' })).toBeVisible();
+		for (const width of [1440, 375]) {
+			await page.setViewportSize({ width, height: 900 });
+			await expect(panel).toHaveCSS('padding-left', width === 375 ? '16px' : '24px');
+			expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth), slug).toBe(true);
+		}
+	}
 });
