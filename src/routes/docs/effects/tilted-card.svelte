@@ -11,7 +11,7 @@
 		containerHeight="320px"
 		imageWidth="260px"
 		imageHeight="320px"
-		radius={16}
+		radius={4}
 	>
 		<div use:tiltedCardLayer={30}>
 			<strong style="position: absolute; left: 18px; bottom: 16px; color: #fff; font-size: 18px;">

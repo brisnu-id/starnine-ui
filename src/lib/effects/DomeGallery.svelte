@@ -117,8 +117,8 @@
 		dragDampening = 2,
 		openedImageWidth = '400px',
 		openedImageHeight = '400px',
-		imageBorderRadius = '30px',
-		openedImageBorderRadius = '30px',
+		imageBorderRadius = '4px',
+		openedImageBorderRadius = '4px',
 		grayscale = true,
 		class: className
 	}: Props = $props();
@@ -534,7 +534,7 @@
 		inset: 10px;
 		display: block;
 		overflow: hidden;
-		border-radius: var(--tile-radius, 12px);
+		border-radius: var(--tile-radius, 4px);
 		background: #e5e5e5;
 		backface-visibility: hidden;
 		cursor: pointer;

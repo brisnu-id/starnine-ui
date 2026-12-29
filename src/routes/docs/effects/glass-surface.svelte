@@ -13,7 +13,7 @@
 		style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"
 	/>
 	<div style="position: relative; display: grid; place-items: center; height: 100%;">
-		<GlassSurface width={280} height={96} borderRadius={32} {backdrop}>
+		<GlassSurface width={280} height={96} borderRadius={4} {backdrop}>
 			<span style="font-weight: 600; color: #fff; text-shadow: 0 1px 8px rgb(10 10 10 / 0.35);">
 				Laporan selesai
 			</span>

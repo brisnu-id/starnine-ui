@@ -190,7 +190,7 @@
 		sparkColor = '#3dca8f',
 		sparkBoost = 1,
 		width = 400,
-		radius = 16,
+		radius = 4,
 		maxRows = 5,
 		morphDuration = 240,
 		squash = 0.12,
@@ -823,7 +823,7 @@
 		bottom: calc(100% + 8px);
 		z-index: 2;
 		padding: 4px;
-		border-radius: 12px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: var(--pb-menu);
 		box-shadow:
 			0 10px 30px -10px rgb(0 0 0 / 0.35),
@@ -846,7 +846,7 @@
 	.glow {
 		position: absolute;
 		inset-inline: 4px;
-		border-radius: 8px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: color-mix(in srgb, var(--pb-ink) 8%, transparent);
 		opacity: 0;
 		pointer-events: none;
@@ -865,7 +865,7 @@
 		height: 36px;
 		padding: 0 8px;
 		border: 0;
-		border-radius: 8px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: transparent;
 		color: inherit;
 		font: inherit;
@@ -943,7 +943,7 @@
 		position: relative;
 		height: 22px;
 		margin-top: 8px;
-		border-radius: 11px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: color-mix(in srgb, var(--pb-ink) 8%, transparent);
 		cursor: pointer;
 		outline: none;
@@ -959,7 +959,7 @@
 		inset-block: 0;
 		left: 0;
 		width: var(--pb-effort-fill);
-		border-radius: 11px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: color-mix(in srgb, var(--pb-ink) 18%, transparent);
 		transition:
 			width 220ms cubic-bezier(0.23, 1, 0.32, 1),
@@ -981,7 +981,7 @@
 		width: 14px;
 		height: 28px;
 		margin-left: -7px;
-		border-radius: 7px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: var(--pb-ink);
 		box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
 		transition:
@@ -1045,7 +1045,7 @@
 		gap: 6px;
 		height: 26px;
 		padding: 0 4px 0 8px;
-		border-radius: 8px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: color-mix(in srgb, var(--pb-ink) 8%, transparent);
 		font-size: 12px;
 		animation: pop 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
@@ -1063,7 +1063,7 @@
 		height: 18px;
 		padding: 0;
 		border: 0;
-		border-radius: 5px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: transparent;
 		color: inherit;
 		opacity: 0.6;
@@ -1117,7 +1117,7 @@
 		height: 28px;
 		padding: 0;
 		border: 0;
-		border-radius: 8px;
+		border-radius: var(--nu-radius-control, 4px);
 		font: inherit;
 		cursor: pointer;
 		outline: none;

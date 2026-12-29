@@ -194,7 +194,7 @@
 		width = 450,
 		bend: sag = 28,
 		height = 64,
-		cornerRadius = 18,
+		cornerRadius = 4,
 		borderWidth = 1.5,
 		fontSize = 16,
 		backgroundColor,

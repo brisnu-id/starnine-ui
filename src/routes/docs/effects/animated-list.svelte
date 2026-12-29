@@ -18,7 +18,7 @@
 		{items}
 		theme="light"
 		maxHeight={380}
-		radius={16}
+		radius={4}
 		onItemSelect={(item) => typeof item === 'object' && (chosen = String(item.title))}
 	/>
 	<p class="nu-page-description" style="margin: 0;">

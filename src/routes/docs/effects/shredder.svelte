@@ -19,13 +19,13 @@
 
 {#snippet row(doc: Doc)}
 	<div
-		style="display: flex; align-items: center; gap: 12px; padding: 6px 14px 6px 6px; border-radius: 12px; background: #f4f4f4; box-sizing: border-box;"
+		style="display: flex; align-items: center; gap: 12px; padding: 6px 14px 6px 6px; border-radius: var(--nu-radius-control, 4px); background: #f4f4f4; box-sizing: border-box;"
 	>
 		<img
 			src={doc.image}
 			alt=""
 			draggable="false"
-			style="width: 48px; height: 48px; border-radius: 6px; object-fit: cover; flex: none; display: block;"
+			style="width: 48px; height: 48px; border-radius: var(--nu-radius-control, 4px); object-fit: cover; flex: none; display: block;"
 		/>
 		<div style="display: grid; gap: 4px; min-width: 0; flex: 1; text-align: left;">
 			<span style="font-size: 14px; font-weight: 500; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{doc.title}</span>

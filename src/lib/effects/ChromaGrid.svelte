@@ -120,7 +120,7 @@
 		borderGlow = 1,
 		reveal = 'spotlight',
 		aspectRatio = '3 / 2',
-		cardRadius = 22,
+		cardRadius = 4,
 		showInfo = true,
 		frame = false,
 		theme = 'dark',
@@ -343,7 +343,7 @@
 	}
 	.chroma-grid[data-frame] {
 		padding: 10px;
-		border-radius: calc(var(--chroma-radius) + 10px);
+		border-radius: var(--chroma-radius);
 		background: var(--chroma-frame);
 		box-shadow: var(--chroma-frame-shadow);
 		-webkit-backdrop-filter: blur(20px) saturate(1.6);

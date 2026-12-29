@@ -76,7 +76,7 @@
 		tileWidth = 200,
 		tileHeight = 132,
 		gap = 18,
-		radius = 14,
+		radius = 4,
 		tilt = 16,
 		turn = -14,
 		roll = 0,

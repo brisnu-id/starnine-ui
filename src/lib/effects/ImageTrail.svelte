@@ -48,7 +48,7 @@
 		items = [],
 		size = 190,
 		aspectRatio = 1.1,
-		radius = 15,
+		radius = 4,
 		threshold = 80,
 		lifetime = 0.4,
 		appearScale = 1,
@@ -245,7 +245,7 @@
 		width: 100%;
 		height: 100%;
 		overflow: visible;
-		border-radius: var(--nu-radius-control, 8px);
+		border-radius: var(--nu-radius-control, 4px);
 	}
 	.trail-image {
 		position: absolute;

@@ -20,7 +20,7 @@
 	h2 {
 		margin: 0;
 		padding: 12px 20px;
-		border-radius: 12px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: rgb(10 10 10 / 0.7);
 		color: #ffffff;
 		font-size: 28px;

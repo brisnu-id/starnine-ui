@@ -121,7 +121,7 @@
 		theme = 'dark',
 		accentColor,
 		frame = true,
-		radius = 24,
+		radius = 4,
 		width = 440,
 		class: className,
 		stepCircleContainerClassName,
@@ -533,7 +533,7 @@
 	.stepper {
 		--stepper-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 		--stepper-settle: cubic-bezier(0.22, 1, 0.36, 1);
-		--stepper-well-radius: max(6px, calc(var(--stepper-radius) - 8px));
+		--stepper-well-radius: max(4px, calc(var(--stepper-radius) - 8px));
 		--stepper-tile-radius: max(4px, calc(var(--stepper-well-radius) - 4px));
 
 		--stepper-frame: rgb(23 23 23 / 0.72);
@@ -931,7 +931,7 @@
 		height: 38px;
 		padding: 0 14px;
 		border: 0;
-		border-radius: max(8px, calc(var(--stepper-radius) * 0.5));
+		border-radius: max(4px, calc(var(--stepper-radius) * 0.5));
 		font: inherit;
 		font-size: 13.5px;
 		font-weight: 600;

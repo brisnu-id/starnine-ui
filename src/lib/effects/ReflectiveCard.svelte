@@ -711,7 +711,7 @@
 		intro = true,
 		width = 320,
 		height = 500,
-		radius = 24,
+		radius = 4,
 		class: className,
 		style
 	}: Props = $props();

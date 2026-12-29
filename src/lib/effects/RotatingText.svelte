@@ -662,7 +662,7 @@
 		justify-content: center;
 		overflow: hidden;
 		padding: 0.1em 0.28em;
-		border-radius: 0.16em;
+		border-radius: min(4px, 0.16em);
 	}
 	.content {
 		display: flex;

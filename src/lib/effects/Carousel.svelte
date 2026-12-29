@@ -215,7 +215,7 @@
 		aspectRatio = 1.25,
 		peek = 0,
 		gap = 16,
-		radius = 12,
+		radius = 4,
 		frame = true,
 		effect: transition = 'tilt',
 		indicator = 'dots',
@@ -923,7 +923,7 @@
 		backdrop-filter: blur(20px) saturate(1.6);
 	}
 	.panel {
-		border-radius: calc(var(--carousel-radius) + 10px);
+		border-radius: var(--carousel-radius);
 	}
 	.round {
 		border-radius: 9999px;

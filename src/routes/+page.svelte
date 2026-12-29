@@ -238,7 +238,7 @@
 		gap: 16px;
 		height: 54px;
 		padding: 0 clamp(12px, 1.8vw, 26px);
-		border-radius: 6px;
+		border-radius: var(--nu-radius-control, 4px);
 		border: 1px solid #11141240;
 		font-weight: 500;
 		letter-spacing: -0.02em;

@@ -381,7 +381,7 @@
 		margin: 0;
 		padding: 0;
 		border: 0;
-		border-radius: 12px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: transparent;
 		cursor: inherit;
 		outline: none;

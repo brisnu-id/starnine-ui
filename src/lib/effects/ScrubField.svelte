@@ -19,9 +19,9 @@
 	// sideways nudge in px when the value is pulled past its range
 	const lean = 4;
 	const sizes: Record<ScrubFieldSize, { height: number; font: number; radius: number; width: number }> = {
-		sm: { height: 28, font: 12, radius: 6, width: 104 },
-		md: { height: 34, font: 13, radius: 8, width: 128 },
-		lg: { height: 44, font: 16, radius: 10, width: 160 }
+		sm: { height: 28, font: 12, radius: 4, width: 104 },
+		md: { height: 34, font: 13, radius: 4, width: 128 },
+		lg: { height: 44, font: 16, radius: 4, width: 160 }
 	};
 	const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 	const decimalsOf = (n: number) => {

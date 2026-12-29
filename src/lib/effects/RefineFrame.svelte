@@ -149,7 +149,7 @@
 		children,
 		aspectRatio = '4 / 3',
 		width = 320,
-		radius = 16,
+		radius = 4,
 		background = '#f4f4f4',
 		color = '#0a0a0a',
 		stageDuration = 400,
@@ -449,7 +449,7 @@
 		gap: 6px;
 		height: 26px;
 		padding: 0 10px 0 8px;
-		border-radius: 13px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: color-mix(in srgb, var(--rf-bg) 72%, transparent);
 		backdrop-filter: blur(8px);
 		pointer-events: none;
@@ -479,7 +479,7 @@
 		height: 32px;
 		padding: 0 14px 0 12px;
 		border: 0;
-		border-radius: 16px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: color-mix(in srgb, var(--rf-ink) 14%, var(--rf-bg));
 		color: var(--rf-ink);
 		font-family: inherit;

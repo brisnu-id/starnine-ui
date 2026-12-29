@@ -789,7 +789,7 @@
 	}
 	[data-shape='rounded'] .image {
 		aspect-ratio: 3 / 2;
-		border-radius: calc(10cqh * var(--flowing-menu-band, 1));
+		border-radius: min(4px, calc(10cqh * var(--flowing-menu-band, 1)));
 	}
 	.layer {
 		position: absolute;

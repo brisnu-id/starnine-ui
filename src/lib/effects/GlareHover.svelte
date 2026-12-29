@@ -83,7 +83,7 @@
 		width = 'auto',
 		height = 'auto',
 		background = 'transparent',
-		borderRadius = '10px',
+		borderRadius = '4px',
 		borderColor = 'transparent',
 		children,
 		glareColor = '#ffffff',

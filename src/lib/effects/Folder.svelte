@@ -2640,7 +2640,7 @@
 		width: var(--folder-doc-w);
 		height: var(--folder-doc-h);
 		overflow: hidden;
-		border-radius: calc(7px * var(--folder-scale));
+		border-radius: min(4px, calc(7px * var(--folder-scale)));
 		background: var(--folder-paper);
 		box-shadow:
 			0 0 0 0.5px rgb(0 0 0 / 0.06),
@@ -2708,7 +2708,7 @@
 	.doc-block {
 		height: calc(40px * var(--folder-scale));
 		margin: calc(3px * var(--folder-scale)) 0;
-		border-radius: calc(5px * var(--folder-scale));
+		border-radius: min(4px, calc(5px * var(--folder-scale)));
 		background: var(--folder-paper-ink);
 		opacity: 0.75;
 	}
@@ -2716,7 +2716,7 @@
 		position: absolute;
 		inset: calc(5px * var(--folder-scale));
 		overflow: hidden;
-		border-radius: calc(3px * var(--folder-scale));
+		border-radius: min(4px, calc(3px * var(--folder-scale)));
 	}
 	.photo-image {
 		display: block;

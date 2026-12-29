@@ -182,7 +182,7 @@
 		parallax = 0.5,
 		hoverSpread = 0.12,
 		dim = 0.5,
-		cardRadius = 18,
+		cardRadius = 4,
 		intro = true,
 		theme = 'dark',
 		onCardClick,

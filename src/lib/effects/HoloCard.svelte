@@ -386,7 +386,7 @@ void main() {
 		glare = 0.5,
 		foilColor = '#d0f6e4',
 		width = 320,
-		radius = 14,
+		radius = 4,
 		tiltMax = 14,
 		hoverScale = 1.04,
 		idle = true,

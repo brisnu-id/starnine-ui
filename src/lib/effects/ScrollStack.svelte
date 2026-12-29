@@ -393,7 +393,7 @@
 		width: 100%;
 		height: 20rem;
 		padding: 2.5rem;
-		border-radius: calc(var(--nu-radius-card, 12px) * 2);
+		border-radius: var(--nu-radius-card, 4px);
 		background: var(--nu-canvas, #ffffff);
 		color: var(--nu-ink, #0a0a0a);
 		box-shadow:

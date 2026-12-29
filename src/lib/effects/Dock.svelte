@@ -1214,7 +1214,7 @@
 		box-sizing: border-box;
 		gap: var(--dock-gap);
 		padding: var(--dock-pad);
-		border-radius: calc(var(--dock-base) * var(--dock-round) * 0.5 + var(--dock-pad));
+		border-radius: min(4px, calc(var(--dock-base) * var(--dock-round) * 0.5 + var(--dock-pad)));
 		background: var(--dock-panel);
 		box-shadow:
 			inset 0 0 0 1px var(--dock-panel-edge),
@@ -1343,7 +1343,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: calc(var(--dock-base) * var(--dock-round) * 0.5);
+		border-radius: min(4px, calc(var(--dock-base) * var(--dock-round) * 0.5));
 		line-height: 1;
 		transition: filter 0.2s ease;
 	}
@@ -1386,7 +1386,7 @@
 		height: calc(var(--dock-base) * 0.38);
 		min-width: calc(var(--dock-base) * 0.38);
 		padding-inline: calc(var(--dock-base) * 0.1);
-		border-radius: calc(var(--dock-base) * 0.19);
+		border-radius: min(4px, calc(var(--dock-base) * 0.19));
 		font-size: calc(var(--dock-base) * 0.22);
 		line-height: calc(var(--dock-base) * 0.38);
 	}
@@ -1443,7 +1443,7 @@
 	.label {
 		position: absolute;
 		padding: 6px 10px;
-		border-radius: 8px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: var(--dock-label);
 		box-shadow:
 			inset 0 0 0 1px var(--dock-panel-edge),
@@ -1514,7 +1514,7 @@
 	.menu-shadow {
 		position: absolute;
 		inset: 0;
-		border-radius: 10px;
+		border-radius: var(--nu-radius-control, 4px);
 		box-shadow: var(--dock-menu-shadow);
 		pointer-events: none;
 	}
@@ -1555,7 +1555,7 @@
 		right: 5px;
 		left: 5px;
 		height: 24px;
-		border-radius: 6px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: var(--dock-accent);
 		opacity: 0;
 		pointer-events: none;
@@ -1575,7 +1575,7 @@
 		margin: 0;
 		padding: 0 10px 0 7px;
 		border: 0;
-		border-radius: 6px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: transparent;
 		color: inherit;
 		font: inherit;

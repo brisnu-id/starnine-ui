@@ -462,7 +462,7 @@ void main() {
 		intensity = 0.8,
 		arcs = 1,
 		flicker = 0.5,
-		borderRadius = 24,
+		borderRadius = 4,
 		offset = 0,
 		active = true,
 		intro = true,

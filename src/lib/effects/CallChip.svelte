@@ -66,7 +66,7 @@
 		status = 'running',
 		expectedMs = 2500,
 		size = 34,
-		radius = 10,
+		radius = 4,
 		color = 'var(--nu-ink, #0a0a0a)',
 		surfaceColor = 'var(--nu-stone, #f4f4f4)',
 		progressColor = 'var(--nu-brand-500, #19b378)',

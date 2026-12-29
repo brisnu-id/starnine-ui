@@ -278,7 +278,7 @@
 		isolation: isolate;
 		overflow: hidden;
 		padding: 32px;
-		border-radius: 24px;
+		border-radius: var(--nu-radius-control, 4px);
 		background-color: var(--spotlight-card-surface, var(--sc-surface));
 		box-shadow: var(--sc-shadow);
 	}

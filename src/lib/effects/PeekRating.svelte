@@ -438,7 +438,7 @@
 		}
 	}
 	.star:focus-visible {
-		border-radius: 6px;
+		border-radius: var(--nu-radius-control, 4px);
 		outline: 2px solid color-mix(in srgb, var(--pr-active) 70%, transparent);
 		outline-offset: 2px;
 	}

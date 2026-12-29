@@ -409,7 +409,7 @@
 		width: 300px;
 		max-width: 100%;
 		overflow: hidden;
-		border-radius: 16px;
+		border-radius: var(--nu-radius-control, 4px);
 		-webkit-tap-highlight-color: transparent;
 	}
 	.pixel-transition:focus-visible {

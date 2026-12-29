@@ -188,7 +188,7 @@
 		visible = 4,
 		spread = 0.5,
 		depth = 0.5,
-		radius = 16,
+		radius = 4,
 		frame = 0,
 		frameColor = '#ffffff',
 		shadow = true,

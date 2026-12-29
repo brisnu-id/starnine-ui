@@ -1202,7 +1202,7 @@
 		z-index: 1;
 		box-sizing: border-box;
 		padding: calc(var(--pn-h) + 10px) 6px 6px;
-		border-radius: 24px;
+		border-radius: var(--nu-radius-control, 4px);
 	}
 	[data-layout='joined'] .panel {
 		padding-top: calc(var(--pn-h) + 4px);
@@ -1224,7 +1224,7 @@
 		height: calc(var(--pn-h) + 2px);
 		padding: 0 16px;
 		border: 0;
-		border-radius: 18px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: none;
 		color: var(--pn-strong);
 		font: inherit;

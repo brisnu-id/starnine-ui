@@ -16,7 +16,7 @@
 			fade={0.5}
 			pixelSize={3}
 			gap={6}
-			radius={16}
+			radius={4}
 			style="width: 240px; height: 260px;"
 		>
 			<div

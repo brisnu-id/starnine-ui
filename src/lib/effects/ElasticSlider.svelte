@@ -782,7 +782,7 @@
 		bottom: calc(50% + var(--es-bubble-gap));
 		left: 0;
 		padding: 5px 8px;
-		border-radius: 8px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: var(--es-range);
 		color: var(--es-fill-ink);
 		font-size: 12px;

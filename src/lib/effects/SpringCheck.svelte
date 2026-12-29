@@ -59,7 +59,7 @@
 		fillColor = 'var(--nu-brand-500, #19b378)',
 		checkColor = '#ffffff',
 		boxSize = 28,
-		boxRadius = 9,
+		boxRadius = 4,
 		fontSize = 18,
 		bounce = 0.2,
 		strikeLag = 0.12,

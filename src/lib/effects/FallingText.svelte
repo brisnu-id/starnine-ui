@@ -679,7 +679,7 @@
 	.tile {
 		margin: 0.14em 0.06em;
 		padding: 0.24em 0.56em;
-		border-radius: 0.42em;
+		border-radius: min(4px, 0.42em);
 		line-height: 1.2;
 		color: var(--ft-tile-ink);
 		background: var(--ft-tile);

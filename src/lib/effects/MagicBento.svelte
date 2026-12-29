@@ -336,7 +336,7 @@
 		columns = 4,
 		rowHeight = 200,
 		gap = 12,
-		radius = 20,
+		radius = 4,
 		theme = 'dark',
 		glowColor,
 		textAutoHide = true,
@@ -834,7 +834,7 @@
 		untrack(() => refresh?.());
 	});
 
-	const inner = $derived(Math.round(clamp(corner * 0.5, 6, 12)));
+	const inner = $derived(Math.round(clamp(corner * 0.5, 0, 4)));
 	const rootStyle = $derived(
 		[
 			`--mb-glow-rgb: ${glow.join(', ')}`,
@@ -1614,7 +1614,7 @@
 		margin-top: 13px;
 		margin-left: -2px;
 		padding: 2px 7px;
-		border-radius: 7px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: rgb(var(--mb-accent-rgb));
 		color: var(--mb-accent-ink);
 		font-size: 10.5px;
@@ -1650,7 +1650,7 @@
 		width: 26px;
 		height: 26px;
 		place-items: center;
-		border-radius: calc(var(--mb-inner-radius) - 2px);
+		border-radius: max(0px, calc(var(--mb-inner-radius) - 2px));
 		background: var(--mb-well);
 		color: var(--mb-ink);
 	}
@@ -1792,7 +1792,7 @@
 		margin-top: calc(var(--size) * -0.5);
 		margin-left: calc(var(--size) * -0.5);
 		place-items: center;
-		border-radius: calc(var(--size) * 0.3);
+		border-radius: min(4px, calc(var(--size) * 0.3));
 		color: var(--mb-ink);
 	}
 	.packet {
@@ -1845,7 +1845,7 @@
 		width: 26px;
 		height: 16px;
 		margin-left: auto;
-		border-radius: 8px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: rgb(var(--mb-accent-rgb));
 	}
 	.switch::after {

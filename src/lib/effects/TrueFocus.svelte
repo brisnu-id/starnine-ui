@@ -322,7 +322,7 @@
 	}
 	.highlight,
 	.box {
-		border-radius: 6px;
+		border-radius: var(--nu-radius-control, 4px);
 	}
 	.corner {
 		border-style: solid;

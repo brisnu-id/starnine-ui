@@ -144,7 +144,7 @@
 		introDelay = 0,
 		noFocus,
 		theme = 'dark',
-		radius = 24,
+		radius = 4,
 		class: className,
 		style,
 		children
@@ -614,7 +614,7 @@
 		width: 300px;
 		height: 400px;
 		overflow: hidden;
-		border-radius: var(--pixel-card-radius, 24px);
+		border-radius: var(--pixel-card-radius, 4px);
 		outline: none;
 		user-select: none;
 		-webkit-tap-highlight-color: transparent;

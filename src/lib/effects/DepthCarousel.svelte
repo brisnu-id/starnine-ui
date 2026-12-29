@@ -64,7 +64,7 @@
 		items = defaultItems,
 		cardWidth = 300,
 		cardHeight = 380,
-		radius = 18,
+		radius = 4,
 		tint = '#0a0a0a',
 		depth = 220,
 		spread = 90,
@@ -380,7 +380,7 @@
 		cursor: grabbing;
 	}
 	.depth-carousel:focus-visible {
-		border-radius: var(--nu-radius-card, 12px);
+		border-radius: var(--nu-radius-card, 4px);
 		outline: 2px solid var(--nu-brand-500, #19b378);
 		outline-offset: 4px;
 	}

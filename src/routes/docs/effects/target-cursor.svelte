@@ -52,6 +52,6 @@
 		width: 300px;
 		height: 190px;
 		object-fit: cover;
-		border-radius: 20px;
+		border-radius: var(--nu-radius-control, 4px);
 	}
 </style>

@@ -68,7 +68,7 @@
 		cardsPerTurn = 7,
 		rotation = 0,
 		cardTilt = 0,
-		cardRadius = 10,
+		cardRadius = 4,
 		centerScale = 1.2,
 		edgeFade = 0.3,
 		edgeBlur = 6,

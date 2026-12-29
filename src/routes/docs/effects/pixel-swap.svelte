@@ -3,7 +3,7 @@
 </script>
 
 <div style="width: 100%; max-width: 528px; margin: 0 auto; padding: 40px 24px; box-sizing: border-box;">
-	<PixelSwap style="border-radius: 18px;">
+	<PixelSwap style="border-radius: var(--nu-radius-control, 4px);">
 		{#snippet firstContent()}
 			<img
 				src="/effects/demo/day-sky.webp"

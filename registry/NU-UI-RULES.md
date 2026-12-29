@@ -21,9 +21,9 @@ Sesuaikan path dengan letak file kamu. Pasang `class="nu-root"` pada pembungkus 
    Satu aksen ungu per tampilan; aksi utama tetap hijau. Logo tidak diubah warnanya di luar
    varian `brand`, `white`, `green`, `ink`.
 3. **Tanpa gradient**, tanpa glow, tanpa bayangan tebal.
-4. **Radius** 12px untuk kartu, dialog, dan pemberitahuan (`--nu-radius-card`), 8px untuk kontrol
-   (`--nu-radius-control`). Wadah selalu lebih bulat dari isinya. Untuk elemen yang menempel di
-   dalam elemen lain: radius dalam = radius luar − jarak (border ikut dihitung).
+4. **Radius** maksimal 4px untuk kartu, dialog, dan pemberitahuan (`--nu-radius-card`) serta
+   kontrol (`--nu-radius-control`). Bentuk lingkaran dan pil dikecualikan. Untuk elemen di dalam
+   wadah, kurangi radius luar dengan jarak termasuk border, dengan batas bawah 0px.
 5. **Isian selalu berlabel.** Pakai `Field`, atau `<label class="nu-label" for="…">`.
 6. **Status selalu dengan teks**, tidak hanya warna.
 7. **Aksi yang menghapus atau menutup** memakai tombol `danger` dan dialog konfirmasi.

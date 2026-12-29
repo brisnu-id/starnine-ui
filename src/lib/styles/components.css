@@ -348,7 +348,7 @@ select.nu-input,
 .nu-combobox-empty {
 	padding: 9px 36px 9px 12px;
 	/* panel border 1px + list padding 4px */
-	border-radius: calc(var(--nu-radius-control) - 5px);
+	border-radius: max(0px, calc(var(--nu-radius-control) - 5px));
 	font: 400 14px/20px var(--nu-font-sans);
 }
 .nu-combobox-option[data-active] {

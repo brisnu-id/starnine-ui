@@ -112,7 +112,7 @@
 		flipsPerChar = 8,
 		tileColor = 'var(--nu-ink, #0a0a0a)',
 		textColor = 'var(--nu-brand-50, #e9fbf3)',
-		tileRadius = 8,
+		tileRadius = 4,
 		gap = 6,
 		fontSize = 52,
 		loop = true,

@@ -79,7 +79,7 @@
 		onContactClick,
 		theme = 'dark',
 		backdropColor,
-		radius = 16,
+		radius = 4,
 		holo = 0.8,
 		glare = 0.5,
 		enableTilt = true,
@@ -492,7 +492,7 @@
 		flex-direction: column;
 		gap: 10px;
 		padding: 10px;
-		border-radius: calc(var(--pc-radius) + 10px);
+		border-radius: var(--pc-radius);
 		background: var(--pc-frame);
 		box-shadow: var(--pc-frame-shadow);
 		backdrop-filter: blur(20px) saturate(1.6);

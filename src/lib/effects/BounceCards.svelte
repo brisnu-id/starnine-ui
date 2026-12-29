@@ -88,7 +88,7 @@
 		hoverScale = 1.06,
 		borderWidth = 5,
 		borderColor = '#ffffff',
-		radius = 25,
+		radius = 4,
 		shadow = true,
 		transformStyles,
 		onCardClick,

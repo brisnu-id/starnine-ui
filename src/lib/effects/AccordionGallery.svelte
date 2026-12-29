@@ -70,7 +70,7 @@
 		textColor = '#ffffff',
 		height = 460,
 		gap = 10,
-		radius = 16,
+		radius = 4,
 		expandRatio = 0.52,
 		orientation = 'horizontal',
 		duration = 0.6,

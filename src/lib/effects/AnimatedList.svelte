@@ -147,7 +147,7 @@
 		frame = true,
 		theme = 'dark',
 		accentColor,
-		radius = 14,
+		radius = 4,
 		gap = 8,
 		width = 420,
 		maxHeight = 440,
@@ -582,7 +582,7 @@
 		width: min(100%, var(--al-width));
 		min-width: 0;
 		max-width: 100%;
-		border-radius: calc(var(--al-radius) + 12px);
+		border-radius: var(--al-radius);
 		color: var(--al-ink);
 		-webkit-tap-highlight-color: transparent;
 	}
@@ -637,7 +637,7 @@
 		overflow-x: hidden;
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		border-radius: calc(var(--al-radius) + 6px);
+		border-radius: var(--al-radius);
 		outline: none;
 		scrollbar-width: thin;
 		scrollbar-color: var(--al-thumb) transparent;
@@ -710,7 +710,7 @@
 		width: 36px;
 		height: 36px;
 		overflow: hidden;
-		border-radius: max(8px, calc(var(--al-radius) - 4px));
+		border-radius: max(4px, calc(var(--al-radius) - 4px));
 		background: var(--al-well);
 		color: var(--al-ink);
 	}

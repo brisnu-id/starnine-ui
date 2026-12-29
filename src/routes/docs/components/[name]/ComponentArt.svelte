@@ -160,7 +160,7 @@
 		width: 42px;
 		height: 24px;
 		background: var(--green);
-		border-radius: 24px;
+		border-radius: var(--nu-radius-control, 4px);
 		padding: 3px;
 		color: white;
 	}

@@ -218,7 +218,7 @@ void main() {
 	let {
 		children,
 		size = 'lg',
-		radius = 18,
+		radius = 4,
 		tint = '#ffffff',
 		tintOpacity = 0.04,
 		blur = 0,

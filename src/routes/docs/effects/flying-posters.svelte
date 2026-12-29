@@ -11,5 +11,5 @@
 </script>
 
 <div style="width: 100%; height: 420px; background: #0a0a0a;">
-	<FlyingPosters {items} planeWidth={200} planeHeight={260} columns={3} columnGap={32} radius={12} speed={30} />
+	<FlyingPosters {items} planeWidth={200} planeHeight={260} columns={3} columnGap={32} radius={4} speed={30} />
 </div>

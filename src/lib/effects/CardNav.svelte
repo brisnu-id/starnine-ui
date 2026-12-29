@@ -282,7 +282,7 @@
 			return;
 		const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
 		const { width, height } = el.getBoundingClientRect();
-		const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 18;
+		const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 4;
 		const animations = [
 			el.animate(
 				[
@@ -515,7 +515,7 @@
 		--cn-bar: 60px;
 		--cn-inset: 8px;
 		--cn-gap: 8px;
-		--cn-radius: 18px;
+		--cn-radius: var(--nu-radius-card, 4px);
 		--cn-logo: 24px;
 		--cn-blur: blur(20px) saturate(1.6);
 		--cn-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -755,7 +755,7 @@
 		gap: 8px;
 		padding: 3px 0;
 		border: 0;
-		border-radius: 6px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: none;
 		font: inherit;
 		font-size: 14px;

@@ -144,7 +144,7 @@
 		flipOnClick = true,
 		flipped,
 		onFlip,
-		radius = 15,
+		radius = 4,
 		perspective = 800,
 		smoothness = 0.6,
 		glare = 0.5,
@@ -769,7 +769,7 @@
 		z-index: 3;
 		margin: 16px 0 0 14px;
 		padding: 5px 9px;
-		border-radius: 7px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: #ffffff;
 		box-shadow:
 			0 0 0 1px rgb(10 10 10 / 0.08),

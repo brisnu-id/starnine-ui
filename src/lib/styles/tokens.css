@@ -69,7 +69,7 @@
 	--nu-font-heading: 'Sora Variable', 'Sora', var(--nu-font-sans);
 	--nu-font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
 
-	/* Surfaces are rounder than what sits inside them. Nested pieces: inner = outer - gap (border included). */
-	--nu-radius-card: 12px;
-	--nu-radius-control: 8px;
+	/* Keep surface and control corners at 4px or less, except circles and pills. */
+	--nu-radius-card: 4px;
+	--nu-radius-control: 4px;
 }

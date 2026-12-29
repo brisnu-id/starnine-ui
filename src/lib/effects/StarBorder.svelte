@@ -180,7 +180,7 @@
 		trailColor,
 		duration = 4,
 		thickness = 1,
-		radius = 12,
+		radius = 4,
 		trailLength = 0.3,
 		stars = 1,
 		glow = 0.6,

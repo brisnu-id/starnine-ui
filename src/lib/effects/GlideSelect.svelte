@@ -86,7 +86,7 @@
 		highlightColor = '#e4e4e4',
 		textColor = 'var(--nu-ink, #0a0a0a)',
 		size = 'md',
-		radius = 10,
+		radius = 4,
 		menuWidth = 176,
 		placement = 'bottom',
 		align = 'left',

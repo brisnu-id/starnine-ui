@@ -20,7 +20,7 @@
 		duration={30}
 		itemSize={90}
 		depth={0.6}
-		itemRadius={14}
+		itemRadius={4}
 		showPath
 	>
 		{#snippet centerContent()}

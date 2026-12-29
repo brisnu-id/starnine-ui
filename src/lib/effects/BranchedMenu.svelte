@@ -112,7 +112,7 @@
 		rowHeight = 36,
 		indent = 40,
 		trunk = 14,
-		radius = 10,
+		radius = 4,
 		lineWidth = 1.5,
 		fontSize = 14,
 		drawDuration = 400,
@@ -415,7 +415,7 @@
 	}
 	.head:focus-visible,
 	.leaf:focus-visible {
-		border-radius: 6px;
+		border-radius: var(--nu-radius-control, 4px);
 		outline: 2px solid var(--bm-accent);
 		outline-offset: 1px;
 	}

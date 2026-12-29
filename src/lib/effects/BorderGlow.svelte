@@ -110,7 +110,7 @@
 		edgeSensitivity = 30,
 		glowColor = '157 70 60',
 		backgroundColor = '#0a0a0a',
-		borderRadius = 28,
+		borderRadius = 4,
 		glowRadius = 40,
 		glowIntensity = 1,
 		coneSpread = 25,

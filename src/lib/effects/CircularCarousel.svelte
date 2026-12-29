@@ -326,7 +326,7 @@
 		depthFade = 0.55,
 		fadeColor = 'var(--nu-canvas, #ffffff)',
 		innerShade = 0.6,
-		cornerRadius = 12,
+		cornerRadius = 4,
 		captions = false,
 		onChange,
 		onItemClick,

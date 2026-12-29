@@ -221,7 +221,7 @@
 		easing = 'linear',
 		paused = false,
 		depth = 0.5,
-		itemRadius = 12,
+		itemRadius = 4,
 		shadow = 0.3,
 		hoverScale = 1.08,
 		hoverSpeed = 0.3,

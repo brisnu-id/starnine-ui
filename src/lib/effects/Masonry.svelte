@@ -243,7 +243,7 @@
 		columns = 'auto',
 		columnWidth = 240,
 		gap = 12,
-		radius = 12,
+		radius = 4,
 		animateFrom = 'bottom',
 		stagger = 0.05,
 		duration = 0.6,
@@ -1151,7 +1151,7 @@
 		height: 100%;
 		padding: 0;
 		border: 0;
-		border-radius: var(--masonry-radius, 12px);
+		border-radius: var(--masonry-radius, 4px);
 		background: transparent;
 		color: inherit;
 		font: inherit;
@@ -1202,7 +1202,7 @@
 		width: 100%;
 		height: 100%;
 		overflow: hidden;
-		border-radius: var(--masonry-radius, 12px);
+		border-radius: var(--masonry-radius, 4px);
 		background: rgb(127 127 127 / 0.14);
 	}
 	.parallax {

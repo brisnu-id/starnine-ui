@@ -235,7 +235,7 @@ void main() {
 		autoplay = false,
 		autoplayDelay = 4,
 		loop = true,
-		radius = 16,
+		radius = 4,
 		overlayColor = '#0a0a0a',
 		showCaptions = true,
 		showControls = true,
@@ -640,7 +640,7 @@ void main() {
 		grid-area: 1 / 1;
 		justify-self: start;
 		padding: 8px 14px;
-		border-radius: 10px;
+		border-radius: var(--nu-radius-control, 4px);
 		background: rgb(10 10 12 / 0.42);
 		backdrop-filter: blur(8px);
 		color: #fff;

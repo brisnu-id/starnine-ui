@@ -55,7 +55,7 @@
 		scrollHint = '',
 		startWidth = 42,
 		startHeight = 58,
-		startRadius = 24,
+		startRadius = 4,
 		endRadius = 0,
 		mediaZoom = 1.35,
 		scrollDistance = 1.2,

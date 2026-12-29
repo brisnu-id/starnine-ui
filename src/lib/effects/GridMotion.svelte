@@ -99,7 +99,7 @@
 		rows = 4,
 		aspectRatio = 1.33,
 		gap = 16,
-		radius = 14,
+		radius = 4,
 		angle = -12,
 		tilt = 0,
 		speed = 24,
