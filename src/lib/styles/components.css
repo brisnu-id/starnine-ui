@@ -66,12 +66,14 @@
 
 /* Button */
 .nu-btn {
+	--nu-btn-height: 40px;
+	--nu-btn-icon-padding: 16px;
 	box-sizing: border-box;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
-	min-height: 40px;
+	min-height: var(--nu-btn-height);
 	padding: 8px 24px;
 	border: 1px solid transparent;
 	border-radius: var(--nu-radius-control);
@@ -83,6 +85,42 @@
 		background-color 0.2s,
 		border-color 0.2s,
 		transform 0.16s ease-out;
+}
+.nu-btn-sm {
+	--nu-btn-height: 32px;
+	--nu-btn-icon-padding: 10px;
+	gap: 6px;
+	padding: 6px 16px;
+	font-size: 13px;
+	line-height: 18px;
+}
+.nu-btn-lg {
+	--nu-btn-height: 48px;
+	--nu-btn-icon-padding: 20px;
+	padding: 12px 28px;
+	font-size: 16px;
+	line-height: 22px;
+}
+.nu-btn:is([data-leading-icon], [aria-busy='true']),
+.nu-btn:has(> svg:first-child:not(:only-child)) {
+	padding-inline-start: var(--nu-btn-icon-padding);
+}
+.nu-btn[data-trailing-icon],
+.nu-btn:has(> svg:last-child:not(:only-child)) {
+	padding-inline-end: var(--nu-btn-icon-padding);
+}
+.nu-btn[data-icon-only],
+.nu-btn:not([data-leading-icon], [data-trailing-icon]):has(> svg:only-child) {
+	inline-size: var(--nu-btn-height);
+	padding: 0;
+}
+.nu-btn > svg,
+.nu-btn[aria-busy='true']::before {
+	flex-shrink: 0;
+}
+.nu-btn[aria-busy='true']:not([data-trailing-icon]) > svg:first-child,
+.nu-btn[aria-busy='true'][data-leading-icon] > svg:first-child {
+	display: none;
 }
 .nu-btn:active:not(:disabled) {
 	transform: scale(0.96);

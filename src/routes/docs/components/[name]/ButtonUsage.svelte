@@ -1,71 +1,225 @@
 <script lang="ts">
-	import { tick } from 'svelte';
 	import { Button } from '#lib';
+	import buttonSource from '#lib/components/Button.svelte?raw';
+	import CopyButton from '../../CopyButton.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';
-	import Customize from '../../Customize.svelte';
-	import Playground from '../../Playground.svelte';
 	import Examples from '../../examples/button.svelte';
-	import { playgrounds, type Values } from '../../playground';
-	let { values = $bindable() }: { values: Values } = $props();
-	const variants = [
-		['primary', 'Simpan', 'Tindakan utama pada halaman atau dialog.'],
-		['accent', 'Daftar', 'Tindakan khusus yang perlu ditonjolkan.'],
-		['outline', 'Batal', 'Pilihan kedua di samping tindakan utama.'],
-		['ghost', 'Lewati', 'Tindakan opsional dengan prioritas rendah.'],
-		['danger', 'Hapus', 'Tindakan yang menghapus data.']
+	import { buttonVariants } from '../../playground';
+
+	type Variant = (typeof buttonVariants)[number][0];
+	const states = ['default', 'hover', 'focus-visible', 'pressed', 'disabled', 'loading'] as const;
+	const sizes = [
+		{ size: 'sm', x: 16, icon: 10, gap: 6, height: 32, y: 6 },
+		{ size: 'md', x: 24, icon: 16, gap: 8, height: 40, y: 8 },
+		{ size: 'lg', x: 28, icon: 20, gap: 8, height: 48, y: 12 }
 	] as const;
+
 	let replay = $state(0);
-	async function configure(variant: string, text: string) {
-		values = { ...playgrounds.button.values, variant, text };
-		await tick();
-		document.getElementById('pratinjau')?.scrollIntoView();
-	}
+	let selectedVariant = $state<Variant>('primary');
+	let text = $state('Simpan');
+	const label = $derived(text.trim() || 'Simpan');
+	const copyPrompt = $derived(`## Integrate the <Button /> component from Star 9 UI
+
+You are helping integrate a Svelte component into an existing application.
+
+### Component: Button
+### Variant: Svelte 5 + TypeScript + CSS
+
+### Usage Example
+\`\`\`svelte
+<${'script'} lang="ts">
+  import Button from '$lib/nu-ui/components/Button.svelte';
+</${'script'}>
+
+<Button variant="${selectedVariant}" size="md">{${JSON.stringify(label)}}</Button>
+\`\`\`
+
+### Props
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| children | Snippet | — | Button text, icon, or both. |
+| variant | 'primary', 'accent', 'outline', 'ghost', 'danger' | 'primary' | Visual style. |
+| size | 'sm', 'md', 'lg' | 'md' | Button padding and font size. |
+| loading | boolean | false | Shows a spinner and disables the button. Sets aria-busy. |
+| disabled | boolean | false | Disables the button. |
+| type | 'button', 'submit', 'reset' | 'button' | Native button type. |
+| onclick | (event: MouseEvent) => void | — | Native click handler. |
+| class | HTMLButtonAttributes['class'] | — | Additional CSS classes. |
+| aria-label | string | — | Accessible name for an icon-only button. |
+
+Other native button attributes are forwarded to the underlying button.
+
+### Full Component Source
+\`\`\`svelte
+${buttonSource.trim()}
+\`\`\`
+
+### Integration Instructions
+1. Install the component and its shared CSS with the registry command below.
+2. Import \`$lib/nu-ui/styles/tokens.css\` and then \`$lib/nu-ui/styles/components.css\` once in the root layout.
+3. Use the import and markup from the example. Adjust the import path if the project uses a different alias.
+4. Use \`type="submit"\` for form submissions and provide an accessible label for icon-only buttons.
+
+\`\`\`bash
+npx shadcn@latest add https://star9.nuwaira.id/r/button.json
+\`\`\`
+`);
 </script>
 
 <section id="pratinjau" aria-label="Pratinjau">
 	<div class="preview">
-		<div class="w-full min-w-0"><Playground name="button" {values} /></div>
-	</div>
-	<div id="pengaturan">
-		<Customize playground={playgrounds.button} bind:values showCode={false} />
-	</div>
-</section>
-
-<section id="varian">
-	<h2>Varian tombol</h2>
-	<div class="variants">
-		{#each variants as [variant, text, note] (variant)}
-			<div>
-				<Button {variant} onclick={() => configure(variant, text)} title={'Atur varian ' + variant}>
-					{text}
-				</Button>
-				<code>{variant}</code>
-				<span>{note}</span>
+		<div class="preview-group" role="group" aria-labelledby="preview-variants">
+			<div class="preview-header">
+				<h2 id="preview-variants">Variant</h2>
+				<CopyButton text={copyPrompt} label="Copy for AI" size="sm" enhanced>
+					{#snippet icon()}
+						<GuideIcon
+							path="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2M6 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"
+							size={16}
+						/>
+					{/snippet}
+				</CopyButton>
 			</div>
-		{/each}
-		<div>
-			<Button disabled>Nonaktif</Button>
-			<code>disabled</code>
-			<span>Gunakan prop ini pada varian apa pun saat tindakan belum tersedia.</span>
+			<div class="preview-items">
+				{#each buttonVariants as variant (variant)}
+					<div class="preview-item">
+						<Button
+							{variant}
+							aria-label={label + ' (' + variant + ')'}
+							aria-pressed={selectedVariant === variant}
+							onclick={() => (selectedVariant = variant)}
+							class="max-w-full wrap-anywhere"
+						>
+							{label}
+						</Button>
+						<span class:current={selectedVariant === variant}>{variant}</span>
+					</div>
+				{/each}
+			</div>
 		</div>
+		<div class="preview-group" role="group" aria-labelledby="preview-states">
+			<h2 id="preview-states">State</h2>
+			<div class="preview-items">
+				{#each states as state (state)}
+					<div class="preview-item">
+						<Button
+							variant={selectedVariant}
+							disabled={state === 'disabled'}
+							loading={state === 'loading'}
+							data-preview-state={state}
+							aria-label={label + ' (' + state + ')'}
+							class="max-w-full wrap-anywhere"
+						>
+							{label}
+						</Button>
+						<span>{state}</span>
+					</div>
+				{/each}
+			</div>
+		</div>
+		<div class="preview-group" role="group" aria-labelledby="preview-sizes">
+			<h2 id="preview-sizes">Size</h2>
+			<div class="preview-items size-items">
+				{#each sizes as { size } (size)}
+					<div class="preview-item">
+						<Button
+							variant={selectedVariant}
+							{size}
+							aria-label={label + ' (' + size + ')'}
+							class="max-w-full wrap-anywhere"
+						>
+							{label}
+						</Button>
+						<span>{size}</span>
+					</div>
+				{/each}
+			</div>
+		</div>
+		<div class="preview-group" role="group" aria-labelledby="preview-icons">
+			<h2 id="preview-icons">Icon</h2>
+			<div class="preview-items">
+				<div class="preview-item">
+					<Button variant={selectedVariant} class="max-w-full wrap-anywhere">
+						<GuideIcon path="m4 12 5 5L20 6" />
+						{label}
+					</Button>
+					<span>Leading icon</span>
+				</div>
+				<div class="preview-item">
+					<Button variant={selectedVariant} class="max-w-full wrap-anywhere">
+						{label}
+						<GuideIcon path="M4 12h16m-6-6 6 6-6 6" />
+					</Button>
+					<span>Trailing icon</span>
+				</div>
+				<div class="preview-item">
+					<Button variant={selectedVariant} aria-label="Bookmark draft">
+						<GuideIcon path="M6 4h12v16l-6-4-6 4z" />
+					</Button>
+					<span>Icon only</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="preview-editor nu-field">
+		<label class="nu-label" for="button-preview-text">Text</label>
+		<input class="nu-input" id="button-preview-text" bind:value={text} />
 	</div>
 </section>
 
-<section id="label">
-	<h2>Label tombol</h2>
-	<div class="labels">
-		<div>
-			<strong><GuideIcon path="m4 12 5 5L20 6" />Disarankan</strong>
-			<span>Simpan profil</span>
-			Sebutkan tindakan dan objeknya.
-		</div>
-		<div>
-			<strong><GuideIcon path="M6 6l12 12M6 18 18 6" />Hindari</strong>
-			<span>Ya</span>
-			“Ya” tidak menjelaskan hasil tindakan.
-		</div>
+<section id="padding">
+	<h2>Padding</h2>
+	<p>
+		X menunjukkan padding horizontal dan Y menunjukkan padding vertikal. Sisi yang memuat ikon atau
+		spinner memakai padding yang lebih kecil.
+	</p>
+	<div class="padding-grid">
+		{#each sizes as { size, x, y, icon, gap, height } (size)}
+			<figure class="padding-card">
+				<figcaption><code>{size}</code>{size === 'md' ? ' · Default' : ''}</figcaption>
+				{#each ['Text only', 'Leading icon', 'Trailing icon', 'Icon only'] as kind (kind)}
+					{@const leading = kind === 'Leading icon'}
+					{@const trailing = kind === 'Trailing icon'}
+					{@const iconOnly = kind === 'Icon only'}
+					<div class="padding-example">
+						<span class="diagram-label">{kind}</span>
+						<div
+							class={['nu-btn', 'nu-btn-' + size, 'padding-diagram']}
+							data-leading-icon={leading || undefined}
+							data-trailing-icon={trailing || undefined}
+							data-icon-only={iconOnly || undefined}
+							style:--py={y + 'px'}
+							aria-hidden="true"
+						>
+							{#if iconOnly}
+								<GuideIcon path="M6 4h12v16l-6-4-6 4z" />
+							{:else}
+								<span class="diagram-content">
+									{#if leading}<GuideIcon path="m4 12 5 5L20 6" />{/if}
+									<span>Simpan</span>
+									{#if trailing}<GuideIcon path="M4 12h16m-6-6 6 6-6 6" />{/if}
+								</span>
+							{/if}
+						</div>
+						<div class="padding-values">
+							{#if iconOnly}
+								<span class="padding-x">{height} × {height} px</span>
+							{:else if leading || trailing}
+								<span class="padding-x">Left {leading ? icon : x} px</span>
+								<span class="padding-x">Right {trailing ? icon : x} px</span>
+								<span class="padding-gap">Gap {gap} px</span>
+							{:else}
+								<span class="padding-x">X {x} px</span>
+								<span class="padding-y">Y {y} px</span>
+							{/if}
+						</div>
+					</div>
+				{/each}
+			</figure>
+		{/each}
 	</div>
 </section>
+
 <section id="aksesibilitas">
 	<h2>Aksesibilitas</h2>
 	<p>
@@ -80,19 +234,86 @@
 </section>
 
 <style>
-	.preview,
-	.variants,
-	.labels > div {
+	.preview {
 		border: 1px solid var(--line);
 		border-radius: 4px;
 	}
 	.preview {
-		min-height: 298px;
-		display: grid;
-		place-items: center;
-		position: relative;
 		background-color: #f8f8f8;
-		padding: 46px 16px;
+		padding: 24px;
+	}
+	.preview-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+	.preview-header :global(.nu-btn) {
+		position: relative;
+		top: -12px;
+		right: -12px;
+	}
+	.preview-group + .preview-group {
+		margin-top: 20px;
+	}
+	.preview-group h2 {
+		font: 600 14px/20px var(--nu-font-sans);
+		text-align: left;
+	}
+	.preview-items {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 12px;
+		margin-top: 8px;
+	}
+	.preview-item {
+		display: grid;
+		justify-items: center;
+		align-content: end;
+		gap: 6px;
+		min-width: 0;
+		max-width: 100%;
+	}
+	.size-items {
+		align-items: end;
+	}
+	.preview-item span {
+		color: var(--soft);
+		font: 400 12px/16px var(--nu-font-mono);
+	}
+	.preview-item .current {
+		color: var(--nu-ink);
+		font-weight: 600;
+	}
+	.preview :global([data-preview-state='hover'].nu-btn-primary) {
+		background: var(--nu-primary-hover);
+	}
+	.preview :global([data-preview-state='hover'].nu-btn-accent) {
+		background: var(--nu-accent-hover);
+	}
+	.preview :global([data-preview-state='hover'].nu-btn-outline) {
+		border-color: rgb(10 10 10 / 0.4);
+	}
+	.preview :global([data-preview-state='hover'].nu-btn-ghost) {
+		background: var(--nu-stone);
+	}
+	.preview :global([data-preview-state='hover'].nu-btn-danger) {
+		background: var(--nu-danger-text);
+	}
+	.preview :global([data-preview-state='focus-visible']) {
+		outline: 2px solid var(--nu-primary);
+		outline-offset: 2px;
+	}
+	.preview :global([data-preview-state='focus-visible'].nu-btn-accent) {
+		outline-color: var(--nu-accent);
+	}
+	.preview :global([data-preview-state='pressed']) {
+		transform: scale(0.96);
+	}
+	.preview-editor {
+		width: min(192px, 100%);
+		margin-top: 16px;
 	}
 	.edit {
 		display: flex;
@@ -110,82 +331,93 @@
 	.edit:hover {
 		background: #e3eee8;
 	}
-	.variants :global(button),
-	.labels span {
-		font: 600 16px/22px var(--nu-font-sans);
-		letter-spacing: -0.018em;
-		padding: 10px 26px;
-		min-height: 46px;
-	}
-	#pengaturan {
+	.padding-grid {
+		--padding-x: #49c99c;
+		--padding-y: #ffbf47;
+		--icon-gap: #a89aff;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 204px), 1fr));
+		gap: 12px;
 		margin-top: 16px;
 	}
-	.variants {
-		margin-top: 24px;
-	}
-	.variants > div {
+	.padding-card {
 		display: grid;
-		grid-template-columns: 122px 166px 1fr;
-		align-items: center;
-		padding: 16px 21px;
-		min-height: 78px;
-	}
-	.variants > div + div {
-		border-top: 1px solid var(--line);
-	}
-	.variants :global(button) {
-		min-height: 44px;
-		padding-inline: 12px;
-	}
-	.variants :global(.nu-btn-danger:not(:hover)) {
-		background: #bd1d1d;
-	}
-	code {
-		padding-left: 40px;
-		color: var(--green);
-		font: 500 15px/20px var(--nu-font-mono);
-	}
-	.variants span {
-		color: var(--soft);
-		line-height: 22px;
-	}
-	.labels {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 20px;
-		margin-top: 24px;
-	}
-	.labels > div {
-		display: flex;
-		align-items: flex-start;
-		flex-direction: column;
-		padding: 17px 21px 20px;
-		background: #f2faf6;
-		font-size: 15px;
-		color: var(--soft);
-	}
-	.labels > div + div {
-		background: #fff6f6;
-	}
-	.labels strong {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		color: var(--green);
-		font-size: 16px;
-		font-weight: 500;
-	}
-	.labels > div + div strong {
-		color: #b91c1c;
-	}
-	.labels span {
-		background: var(--green);
+		justify-items: start;
+		align-content: space-between;
+		gap: 14px;
+		margin: 0;
+		padding: 16px;
+		border: 1px solid var(--line);
 		border-radius: 4px;
-		color: white;
+		background: var(--nu-canvas);
+		font-size: 14px;
+	}
+	.padding-card figcaption {
+		color: var(--soft);
+	}
+	.padding-card code {
+		color: var(--nu-ink);
+		font-weight: 600;
+	}
+	.padding-example {
 		display: grid;
-		place-items: center;
-		min-width: 152px;
-		margin: 15px 0;
+		justify-items: start;
+		gap: 7px;
+	}
+	.diagram-label {
+		font-weight: 600;
+	}
+	.padding-diagram {
+		cursor: default;
+		pointer-events: none;
+		border-color: #56645e;
+		color: var(--nu-ink);
+		background: linear-gradient(
+			to bottom,
+			var(--padding-y) 0 var(--py),
+			var(--padding-x) var(--py) calc(100% - var(--py)),
+			var(--padding-y) calc(100% - var(--py))
+		);
+		background-origin: padding-box;
+		background-repeat: no-repeat;
+	}
+	.padding-diagram[data-icon-only] {
+		background: var(--padding-x);
+	}
+	.diagram-content {
+		display: inline-flex;
+		align-items: center;
+		gap: inherit;
+	}
+	.diagram-content,
+	.padding-gap {
+		background: var(--icon-gap);
+	}
+	.diagram-content > span,
+	.padding-diagram :global(svg) {
+		background: var(--nu-canvas);
+	}
+	.diagram-content :global(svg) {
+		height: 1lh;
+	}
+	.padding-values {
+		font-size: 12px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	.padding-values span {
+		padding: 3px 6px;
+		font-weight: 500;
+		border-radius: 4px;
+		color: var(--nu-ink);
+		white-space: nowrap;
+	}
+	.padding-x {
+		background: var(--padding-x);
+	}
+	.padding-y {
+		background: var(--padding-y);
 	}
 	details {
 		position: relative;
@@ -204,24 +436,10 @@
 	}
 	@media (max-width: 740px) {
 		.preview {
-			min-height: 260px;
-			padding-inline: 12px;
+			padding-inline: 16px;
 		}
-		.variants > div {
-			grid-template-columns: 104px 1fr;
-			gap: 12px;
-			padding: 16px;
-		}
-		.variants span {
-			grid-column: 1/-1;
-			font-size: 15px;
-		}
-		code {
-			padding-left: 8px;
-		}
-		.labels {
-			grid-template-columns: 1fr;
-			gap: 12px;
+		.preview-header :global(.nu-btn) {
+			right: -8px;
 		}
 		details .edit {
 			position: static;

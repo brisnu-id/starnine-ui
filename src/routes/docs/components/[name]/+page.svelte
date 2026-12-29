@@ -37,10 +37,7 @@
 			['pratinjau', 'Pratinjau'],
 			...(data.layout ? [['pilihan', 'Pilihan layout']] : []),
 			...(isButton
-				? [
-						['varian', 'Varian tombol'],
-						['label', 'Label tombol']
-					]
+				? [['padding', 'Padding']]
 				: [
 						['panduan', 'Panduan penggunaan'],
 						['praktik', 'Praktik yang disarankan']
@@ -153,7 +150,7 @@
 				aria-labelledby="tab-preview"
 				hidden={tab !== 'preview'}
 			>
-				{#if isButton}<ButtonUsage bind:values={settings.button} />
+				{#if isButton}<ButtonUsage />
 				{:else if !data.doc.effect || tab === 'preview'}<ComponentUsage
 						doc={data.doc}
 						layout={data.layout}

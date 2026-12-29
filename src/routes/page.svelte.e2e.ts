@@ -30,24 +30,24 @@ test('component page shows a working preview next to its code', async ({ page })
 	);
 });
 
-test('the controls change the Button preview without showing a code block', async ({ page }) => {
+test('the Button preview groups variants, states and sizes', async ({ page }) => {
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
-	await expect(page.getByRole('group', { name: 'Varian Button' })).toBeVisible();
-	await expect(page.locator('#pengaturan')).toBeVisible();
-	await page.getByRole('combobox', { name: 'Varian', exact: true }).click();
-	await page.getByRole('option', { name: 'outline', exact: true }).click();
-	await page.getByLabel('Teks', { exact: true }).fill('Kirim');
-	const panel = page.getByRole('tabpanel');
-	await expect(panel.getByRole('button', { name: 'Kirim (outline)', exact: true })).toHaveClass(
-		/nu-btn-outline/
-	);
-	const disabled = panel.getByRole('button', { name: 'Kirim (disabled)', exact: true });
-	await expect(disabled).toBeVisible();
+	const preview = page.locator('#pratinjau');
+	await expect(preview.getByRole('group', { name: 'Variant' })).toBeVisible();
+	await expect(preview.getByRole('group', { name: 'State' })).toBeVisible();
+	await expect(preview.getByRole('group', { name: 'Size' })).toBeVisible();
+	await expect(page.locator('#pengaturan')).toHaveCount(0);
+	await preview.getByRole('button', { name: 'Simpan (outline)', exact: true }).click();
+	await preview.getByLabel('Text', { exact: true }).fill('Kirim');
+	const disabled = preview.getByRole('button', { name: 'Kirim (disabled)', exact: true });
 	await expect(disabled).toBeDisabled();
 	await expect(disabled).toHaveClass(/nu-btn-outline/);
-	await expect(panel.locator('#pengaturan pre')).toHaveCount(0);
-	await page.getByRole('button', { name: 'Kembalikan' }).click();
-	await expect(panel.getByRole('button', { name: 'Simpan (primary)', exact: true })).toBeVisible();
+	await expect(preview.getByRole('button', { name: 'Kirim (loading)' })).toHaveAttribute(
+		'aria-busy',
+		'true'
+	);
+	await expect(preview.getByRole('button', { name: 'Kirim (sm)' })).toHaveClass(/nu-btn-sm/);
+	await expect(preview.getByRole('button', { name: 'Kirim (lg)' })).toHaveClass(/nu-btn-lg/);
 });
 
 test('picking a framework switches the code and the install command', async ({ page }) => {
@@ -268,14 +268,6 @@ test('mobile documentation menu closes and the chosen section clears the header'
 	expect((await page.locator('#pasang h2').boundingBox())!.y).toBeGreaterThan(64);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 	await expect(page.getByRole('link', { name: 'Buka Markdown' })).toBeVisible();
-});
-
-test('Button usage configures a variant from the variant list', async ({ page }) => {
-	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
-	await expect(page.getByText('Contoh konfirmasi perubahan')).toHaveCount(0);
-	await page.locator('#varian').getByRole('button', { name: 'Hapus' }).click();
-	await expect(page.getByRole('combobox', { name: 'Varian', exact: true })).toHaveText('danger');
-	await expect(page.getByLabel('Teks', { exact: true })).toHaveValue('Hapus');
 });
 
 test('Button deep links open the right panel on a narrow screen', async ({ page }) => {
