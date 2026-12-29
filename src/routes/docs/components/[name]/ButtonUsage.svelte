@@ -91,7 +91,7 @@
 		display: grid;
 		place-items: center;
 		position: relative;
-		background-color: #fff;
+		background-color: #f8f8f8;
 		padding: 46px 16px;
 	}
 	.edit {

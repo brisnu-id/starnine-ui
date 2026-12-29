@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Button from '#lib/components/Button.svelte';
+	import Select from '#lib/components/Select.svelte';
 	import Code from './Code.svelte';
 	import type { Playground, Values } from './playground';
 
@@ -45,11 +46,14 @@
 							{/if}
 						</label>
 						{#if control.type === 'select'}
-							<select class="nu-input" id={inputId} bind:value={values[control.prop]}>
-								{#each control.options as option (option)}
-									<option>{option}</option>
-								{/each}
-							</select>
+							<Select
+								--nu-select-width="100%"
+								id={inputId}
+								options={control.options.map((option) => ({ value: option, label: option }))}
+								bind:value={
+									() => String(values[control.prop]), (value) => (values[control.prop] = value)
+								}
+							/>
 						{:else if control.type === 'range'}
 							<input
 								class="h-11 accent-(--nu-primary)"

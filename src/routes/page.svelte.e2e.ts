@@ -34,7 +34,8 @@ test('the controls change the Button preview without showing a code block', asyn
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
 	await expect(page.getByRole('group', { name: 'Varian Button' })).toBeVisible();
 	await expect(page.locator('#pengaturan')).toBeVisible();
-	await page.getByLabel('Varian', { exact: true }).selectOption('outline');
+	await page.getByRole('combobox', { name: 'Varian', exact: true }).click();
+	await page.getByRole('option', { name: 'outline', exact: true }).click();
 	await page.getByLabel('Teks', { exact: true }).fill('Kirim');
 	const panel = page.getByRole('tabpanel');
 	await expect(panel.getByRole('button', { name: 'Kirim (outline)', exact: true })).toHaveClass(
@@ -273,7 +274,7 @@ test('Button usage configures a variant from the variant list', async ({ page })
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
 	await expect(page.getByText('Contoh konfirmasi perubahan')).toHaveCount(0);
 	await page.locator('#varian').getByRole('button', { name: 'Hapus' }).click();
-	await expect(page.getByLabel('Varian', { exact: true })).toHaveValue('danger');
+	await expect(page.getByRole('combobox', { name: 'Varian', exact: true })).toHaveText('danger');
 	await expect(page.getByLabel('Teks', { exact: true })).toHaveValue('Hapus');
 });
 
