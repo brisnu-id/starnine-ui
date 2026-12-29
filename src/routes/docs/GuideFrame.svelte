@@ -46,7 +46,9 @@
 					? resolve(`/docs/components/[name].md?layout=${layout}`, { name: component })
 					: component
 						? resolve('/docs/components/[name].md', { name: component })
-						: resolve('/docs.md'),
+						: route === '/docs/spacing'
+							? resolve('/docs/spacing.md')
+							: resolve('/docs.md'),
 			icon: file,
 			title: 'Buka Markdown'
 		},
@@ -90,7 +92,11 @@
 <div class="guide-layout">
 	<GuideNav active={active || sections[0][0]} {component} {docs} />
 	<main>
-		<div class="hero" class:long={title.length > 14}>
+		<div
+			class="hero"
+			class:compact-hero={component === 'button' || route === '/docs/spacing'}
+			class:long={title.length > 14}
+		>
 			<div class="hero-text">
 				<p class="eyebrow">{eyebrow[0]} <span>/</span> {eyebrow[1]}</p>
 				<h1>{title}</h1>
@@ -271,6 +277,9 @@
 		font-size: 56px;
 		line-height: 70px;
 		margin: 13px 0 12px -2px;
+	}
+	.compact-hero h1 {
+		margin-block: 12px 8px;
 	}
 	.long h1 {
 		font-size: clamp(36px, 3.4vw, 48px);

@@ -244,17 +244,17 @@ npx shadcn@latest add https://star9.nuwaira.id/r/button.json
 	}
 	.preview-header {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		justify-content: space-between;
 		gap: 8px;
 	}
 	.preview-header :global(.nu-btn) {
+		margin-top: -12px;
 		position: relative;
-		top: -12px;
 		right: -12px;
 	}
 	.preview-group + .preview-group {
-		margin-top: 20px;
+		margin-top: 24px;
 	}
 	.preview-group h2 {
 		font: 600 14px/20px var(--nu-font-sans);
@@ -271,7 +271,7 @@ npx shadcn@latest add https://star9.nuwaira.id/r/button.json
 		display: grid;
 		justify-items: center;
 		align-content: end;
-		gap: 6px;
+		gap: 4px;
 		min-width: 0;
 		max-width: 100%;
 	}
@@ -344,7 +344,7 @@ npx shadcn@latest add https://star9.nuwaira.id/r/button.json
 		display: grid;
 		justify-items: start;
 		align-content: space-between;
-		gap: 14px;
+		gap: 16px;
 		margin: 0;
 		padding: 16px;
 		border: 1px solid var(--line);
@@ -362,7 +362,7 @@ npx shadcn@latest add https://star9.nuwaira.id/r/button.json
 	.padding-example {
 		display: grid;
 		justify-items: start;
-		gap: 7px;
+		gap: 8px;
 	}
 	.diagram-label {
 		font-weight: 600;
@@ -421,7 +421,7 @@ npx shadcn@latest add https://star9.nuwaira.id/r/button.json
 	}
 	details {
 		position: relative;
-		margin-top: 12px;
+		margin-top: 16px;
 	}
 	summary {
 		color: var(--green);
@@ -429,7 +429,7 @@ npx shadcn@latest add https://star9.nuwaira.id/r/button.json
 		font-weight: 500;
 	}
 	details[open] summary {
-		margin-bottom: 18px;
+		margin-bottom: 16px;
 	}
 	details .edit {
 		top: -5px;

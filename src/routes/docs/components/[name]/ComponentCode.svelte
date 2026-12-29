@@ -233,7 +233,7 @@ export function SaveButton({ saving }: { saving: boolean }) {
 	#contoh > h2,
 	#contoh .heading,
 	#props h2 {
-		margin-bottom: 20px;
+		margin-bottom: var(--description-spacing, 20px);
 	}
 	#class code {
 		display: block;
@@ -285,13 +285,13 @@ export function SaveButton({ saving }: { saving: boolean }) {
 		color: var(--green);
 	}
 	section > p {
-		margin-bottom: 20px;
+		margin-bottom: var(--content-spacing, 20px);
 	}
 	.table-wrap {
 		border: 1px solid var(--line);
 		border-radius: 4px;
 		overflow: auto;
-		margin-top: 24px;
+		margin-top: var(--content-spacing, 24px);
 	}
 	table {
 		width: 100%;

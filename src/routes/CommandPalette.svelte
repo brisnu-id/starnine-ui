@@ -10,6 +10,7 @@
 		route:
 			| ['/']
 			| ['/docs']
+			| ['/docs/spacing']
 			| ['/docs/components']
 			| ['/brand']
 			| ['/docs/components/[name]', { name: string }];
@@ -36,6 +37,13 @@
 			route: ['/docs'],
 			icon: 'M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14M8 7h8m-8 4h6',
 			keywords: 'docs dokumentasi install instalasi'
+		},
+		{
+			title: 'Spacing',
+			category: 'Halaman',
+			route: ['/docs/spacing'],
+			icon: 'M3 4h18M3 20h18M12 7v10m-3-7 3-3 3 3m-6 4 3 3 3-3',
+			keywords: 'jarak kelompok judul subtitle proximity'
 		},
 		{
 			title: 'All Components',

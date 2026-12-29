@@ -266,6 +266,7 @@ export function llms(origin: string) {
 		'',
 		'## Mulai',
 		'',
+		link('/docs/spacing.md', 'Spacing', 'Jarak antarjudul, konten, dan kelompok.'),
 		link('/docs/rules.md', 'Aturan', 'Cara import, aturan warna dan bentuk, daftar class.'),
 		link('/docs', 'Pengantar', 'Cara pasang dan ganti tema.'),
 		link('/brand', 'Brand kit', 'Aturan pakai logo, warna, tipografi, dan bentuk.'),

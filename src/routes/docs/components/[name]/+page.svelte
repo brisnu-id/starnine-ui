@@ -142,7 +142,7 @@
 		{/if}
 	{/snippet}
 
-	{#key data.doc.name}<div class="component-docs">
+	{#key data.doc.name}<div class="component-docs" class:button-docs={isButton}>
 			<div
 				class="switch-in"
 				role="tabpanel"
@@ -260,7 +260,7 @@
 		scroll-margin-top: 44px;
 	}
 	.component-docs :global(section[id] ~ section[id]) {
-		margin-top: 44px;
+		margin-top: var(--section-spacing, 44px);
 	}
 	.component-docs :global(section[id] > h2),
 	.component-docs :global(section[id] > .heading > h2) {
@@ -273,7 +273,12 @@
 		line-height: 27px;
 		color: var(--soft);
 		letter-spacing: -0.2px;
-		margin-top: 17px;
+		margin-top: var(--description-spacing, 17px);
+	}
+	.button-docs {
+		--section-spacing: 48px;
+		--description-spacing: 8px;
+		--content-spacing: 16px;
 	}
 	@media (max-width: 980px) {
 		.sample {
@@ -297,7 +302,10 @@
 			display: none;
 		}
 		.component-docs :global(section[id] ~ section[id]) {
-			margin-top: 36px;
+			margin-top: var(--section-spacing, 36px);
+		}
+		.button-docs {
+			--section-spacing: 40px;
 		}
 		.component-docs :global(section[id] > h2),
 		.component-docs :global(section[id] > .heading > h2) {

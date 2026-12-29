@@ -63,6 +63,12 @@
 					{title}
 				</a>
 			{/each}
+			<a
+				href={resolve('/docs/spacing')}
+				aria-current={page.route.id === '/docs/spacing' ? 'page' : undefined}
+			>
+				Spacing
+			</a>
 		</div>
 		<h2>Komponen</h2>
 		{#if catalog}
