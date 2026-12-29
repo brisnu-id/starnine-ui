@@ -4,7 +4,7 @@
 	import GuideIcon from '../../GuideIcon.svelte';
 	import Customize from '../../Customize.svelte';
 	import Playground from '../../Playground.svelte';
-	import SelectExample from '../../examples/select.svelte';
+	import SelectPreview from './SelectPreview.svelte';
 	import HeroGallery from './HeroGallery.svelte';
 	import type { HeroLayout } from '../../hero';
 	import { playgrounds, type Values } from '../../playground';
@@ -22,9 +22,7 @@
 		eager: true
 	});
 	const effects = import.meta.glob<Component>('../../effects/*.svelte', { import: 'default' });
-	const Preview = $derived(
-		doc.name === 'select' ? SelectExample : previews[`../../examples/${doc.name}.svelte`]
-	);
+	const Preview = $derived(previews[`../../examples/${doc.name}.svelte`]);
 	const playground = $derived(playgrounds[doc.name]);
 	const guide = $derived(guidance(doc.name, category));
 	let replay = $state(0);
@@ -33,6 +31,8 @@
 
 {#if layout}
 	<HeroGallery {layout} />
+{:else if doc.name === 'select'}
+	<SelectPreview code={doc.code} />
 {:else}
 	<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview" class:effect={doc.effect}>
 		<div class="tools">
@@ -171,7 +171,7 @@
 	}
 	dl,
 	.tips {
-		margin-top: 22px;
+		margin-top: var(--content-spacing, 22px);
 		line-height: 1.6;
 		color: var(--soft);
 	}
@@ -201,7 +201,7 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
-		margin-bottom: 10px;
+		margin-bottom: var(--description-spacing, 10px);
 	}
 	.tips > div + div h3 {
 		color: #b32424;
@@ -212,7 +212,7 @@
 			grid-template-columns: 1fr;
 		}
 		dl > div {
-			gap: 6px;
+			gap: var(--description-spacing, 6px);
 			padding: 16px;
 		}
 		.tips > div {

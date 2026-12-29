@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import Combobox from './Combobox.svelte';
+import Select from './Select.svelte';
 import Dialog from './Dialog.svelte';
 import Field from './Field.svelte';
 import HeroSection from './HeroSection.svelte';
@@ -24,6 +25,27 @@ describe('Field', () => {
 		const box = page.getByLabelText('Email');
 		await expect.element(box).toHaveAttribute('aria-invalid', 'true');
 		await expect.element(box).toHaveAccessibleDescription('Wajib diisi');
+	});
+});
+
+describe('Select', () => {
+	it('keeps disabled options visible but skips them on click and keyboard navigation', async () => {
+		await render(Select, {
+			'aria-label': 'Aplikasi',
+			options: [
+				{ value: 'a', label: 'A' },
+				{ value: 'b', label: 'B', disabled: true },
+				{ value: 'c', label: 'C' }
+			]
+		});
+		const trigger = page.getByRole('combobox', { name: 'Aplikasi' });
+		await trigger.click();
+		const disabled = page.getByRole('option', { name: 'B' });
+		await expect.element(disabled).toHaveAttribute('aria-disabled', 'true');
+		disabled.element().dispatchEvent(new MouseEvent('click', { bubbles: true }));
+		await expect.element(trigger).toHaveAttribute('aria-expanded', 'true');
+		await userEvent.keyboard('{ArrowDown}{Enter}');
+		await expect.element(trigger).toHaveTextContent('C');
 	});
 });
 

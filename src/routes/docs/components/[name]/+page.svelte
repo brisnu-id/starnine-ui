@@ -142,7 +142,11 @@
 		{/if}
 	{/snippet}
 
-	{#key data.doc.name}<div class="component-docs" class:button-docs={isButton}>
+	{#key data.doc.name}<div
+			class="component-docs"
+			class:button-docs={isButton}
+			class:select-docs={data.doc.name === 'select'}
+		>
 			<div
 				class="switch-in"
 				role="tabpanel"
@@ -275,10 +279,17 @@
 		letter-spacing: -0.2px;
 		margin-top: var(--description-spacing, 17px);
 	}
-	.button-docs {
+	.button-docs,
+	.select-docs {
 		--section-spacing: 48px;
 		--description-spacing: 8px;
 		--content-spacing: 16px;
+	}
+	.select-docs {
+		--description-spacing: 4px;
+	}
+	.select-docs :global(section[id] > .switch-in + p) {
+		margin-top: var(--content-spacing);
 	}
 	@media (max-width: 980px) {
 		.sample {
@@ -304,7 +315,8 @@
 		.component-docs :global(section[id] ~ section[id]) {
 			margin-top: var(--section-spacing, 36px);
 		}
-		.button-docs {
+		.button-docs,
+		.select-docs {
 			--section-spacing: 40px;
 		}
 		.component-docs :global(section[id] > h2),

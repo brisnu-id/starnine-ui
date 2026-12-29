@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { tick, untrack } from 'svelte';
+	import { tick, untrack, type Snippet } from 'svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
+	import { fly } from 'svelte/transition';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
 	interface Option {
@@ -7,6 +9,9 @@
 		label: string;
 		/** Options with the same group are listed together under its name. */
 		group?: string;
+		/** Decorative icon shown beside the label in the list and selected value. */
+		icon?: Snippet;
+		disabled?: boolean;
 	}
 
 	interface Props extends Omit<HTMLButtonAttributes, 'value' | 'type'> {
@@ -53,14 +58,14 @@
 		);
 		return [...Map.groupBy(matching, (option) => option.group)];
 	});
-	/** The same options flat, in screen order, for the keyboard. */
-	const shown = $derived(groups.flatMap(([, items]) => items));
+	/** Keyboard navigation skips disabled options. */
+	const enabled = $derived(groups.flatMap(([, items]) => items).filter((item) => !item.disabled));
 
 	function show() {
 		query = '';
 		if (!searchable) trigger?.focus();
 		open = true;
-		active = Math.max(0, shown.indexOf(selected!));
+		active = Math.max(0, enabled.indexOf(selected!));
 		void tick().then(() => move(active));
 	}
 
@@ -75,12 +80,13 @@
 	}
 
 	function choose(option: Option) {
+		if (option.disabled) return;
 		value = option.value;
 		close(true);
 	}
 
 	function move(index: number) {
-		active = Math.min(Math.max(index, 0), shown.length - 1);
+		active = Math.min(Math.max(index, 0), enabled.length - 1);
 		// scroll only the list: scrollIntoView would also move the page
 		const item = document.getElementById(`${id}-${active}`);
 		if (list && item) {
@@ -95,9 +101,9 @@
 			ArrowDown: () => move(active + 1),
 			ArrowUp: () => move(active - 1),
 			Home: () => move(0),
-			End: () => move(shown.length - 1),
-			Enter: () => shown[active] && choose(shown[active]),
-			' ': () => shown[active] && choose(shown[active]),
+			End: () => move(enabled.length - 1),
+			Enter: () => enabled[active] && choose(enabled[active]),
+			' ': () => enabled[active] && choose(enabled[active]),
 			Escape: () => close(true),
 			Tab: () => close()
 		};
@@ -109,20 +115,29 @@
 
 <svelte:window onclick={closeOnOutsideClick} />
 
+{#snippet optionLabel(option: Option)}
+	{#if option.icon}<span class="option-icon" aria-hidden="true">
+			{@render option.icon()}
+		</span>{/if}{option.label}
+{/snippet}
+
 {#snippet item(option: Option)}
-	{@const index = shown.indexOf(option)}
+	{@const index = enabled.indexOf(option)}
 	<!-- svelte-ignore a11y_click_events_have_key_events (keyboard selection is handled by the focused combobox) -->
 	<li
 		class="nu-combobox-option"
-		id="{id}-{index}"
+		id={index >= 0 ? id + '-' + index : undefined}
+		aria-disabled={option.disabled || undefined}
 		role="option"
 		aria-selected={option.value === value}
-		data-active={index === active || undefined}
+		data-active={(index >= 0 && index === active) || undefined}
 		onmousedown={(event) => event.preventDefault()}
 		onclick={() => choose(option)}
-		onmousemove={() => (active = index)}
+		onmousemove={() => {
+			if (index >= 0) active = index;
+		}}
 	>
-		{option.label}
+		{@render optionLabel(option)}
 	</li>
 {/snippet}
 
@@ -143,7 +158,7 @@
 		class={['nu-input', 'nu-combobox-trigger', className]}
 		aria-haspopup="listbox"
 		aria-expanded={open && !disabled}
-		aria-activedescendant={!searchable && open && !disabled && shown[active]
+		aria-activedescendant={!searchable && open && !disabled && enabled[active]
 			? id + '-' + active
 			: undefined}
 		aria-controls={open && !disabled ? `${id}-list` : undefined}
@@ -158,7 +173,7 @@
 		}}
 	>
 		<span class={selected ? undefined : 'nu-combobox-placeholder'}>
-			{selected?.label ?? placeholder}
+			{#if selected}{@render optionLabel(selected)}{:else}{placeholder}{/if}
 		</span>
 	</button>
 	{#if name || !searchable}
@@ -184,7 +199,11 @@
 		/>
 	{/if}
 	{#if open && !disabled}
-		<div class="nu-combobox-panel">
+		<div
+			class="nu-combobox-panel"
+			style:animation={searchable ? undefined : 'none'}
+			transition:fly={{ y: -4, duration: searchable || prefersReducedMotion.current ? 0 : 150 }}
+		>
 			{#if searchable}
 				<input
 					class="nu-combobox-search"
@@ -195,7 +214,7 @@
 					aria-autocomplete="list"
 					aria-expanded="true"
 					aria-controls="{id}-list"
-					aria-activedescendant={shown[active] ? `${id}-${active}` : undefined}
+					aria-activedescendant={enabled[active] ? `${id}-${active}` : undefined}
 					placeholder={search}
 					bind:value={query}
 					oninput={() => move(0)}
@@ -228,3 +247,26 @@
 		</div>
 	{/if}
 </div>
+
+<style>
+	.option-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.125em;
+		height: 1.125em;
+		margin-inline-end: 8px;
+		vertical-align: -0.2em;
+	}
+	.option-icon :global(svg) {
+		width: 100%;
+		height: 100%;
+	}
+	.nu-combobox-option[aria-disabled='true'] .option-icon {
+		opacity: 0.5;
+	}
+	.nu-combobox-option[aria-disabled='true'] {
+		color: var(--nu-faint);
+		cursor: not-allowed;
+	}
+</style>

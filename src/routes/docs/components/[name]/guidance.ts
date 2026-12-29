@@ -53,9 +53,21 @@ const guides: Record<string, Guidance> = {
 	select: {
 		parts: [
 			['Label', 'Sebutkan informasi yang perlu dipilih.'],
-			['Pilihan', 'Tampilkan satu nilai terpilih saat daftar tertutup.']
+			['Pilihan', 'Tampilkan satu nilai terpilih saat daftar tertutup.'],
+			[
+				'Ikon',
+				'Tambahkan snippet icon pada opsi. Ikon muncul di daftar dan di samping nilai terpilih. Tetap gunakan label teks yang jelas.'
+			],
+			[
+				'Ukuran',
+				'Ukuran kontrol dan opsi dropdown mengikuti size. Tinggi opsi adalah 32 px untuk sm, 38 px untuk md (standar), dan 48 px untuk lg.'
+			],
+			[
+				'Nonaktif',
+				'Gunakan disabled pada Select untuk menonaktifkan seluruh kontrol, atau disabled: true pada satu opsi agar pilihan lain tetap tersedia.'
+			]
 		],
-		good: 'Gunakan Select untuk daftar singkat, seperti jenis aplikasi.',
+		good: 'Gunakan Select untuk daftar singkat, seperti pilihan warna.',
 		avoid: 'Untuk daftar panjang yang perlu dicari, gunakan Combobox.',
 		access:
 			'Gunakan panah untuk menelusuri pilihan, Enter atau Spasi untuk memilih, dan Escape untuk menutup daftar.'

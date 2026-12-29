@@ -94,7 +94,9 @@
 	<main>
 		<div
 			class="hero"
-			class:compact-hero={component === 'button' || route === '/docs/spacing'}
+			class:compact-hero={component === 'button' ||
+				component === 'select' ||
+				route === '/docs/spacing'}
 			class:long={title.length > 14}
 		>
 			<div class="hero-text">

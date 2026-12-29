@@ -225,15 +225,22 @@ export function SaveButton({ saving }: { saving: boolean }) {
 		{:else}
 			<p>Tidak ada paket tambahan yang diperlukan.</p>
 		{/if}
-		<div class="mt-5"><CopyButton text={data.markdown} label="Salin halaman" /></div>
+		<div class="copy-page"><CopyButton text={data.markdown} label="Salin halaman" /></div>
 	</section>
 {/if}
 
 <style>
+	.copy-page {
+		margin-top: var(--content-spacing, 20px);
+	}
 	#contoh > h2,
 	#contoh .heading,
 	#props h2 {
 		margin-bottom: var(--description-spacing, 20px);
+	}
+	#contoh > h2:has(+ .switch-in),
+	#props h2:has(+ :global(.source)) {
+		margin-bottom: var(--content-spacing, 20px);
 	}
 	#class code {
 		display: block;
