@@ -1151,3 +1151,88 @@ input.nu-switch:disabled {
 		min-height: 44px;
 	}
 }
+
+/* Dropdown */
+.nu-dropdown {
+	display: inline-flex;
+}
+.nu-dropdown-trigger[aria-expanded='true'] svg {
+	transform: rotate(180deg);
+}
+.nu-nav .nu-dropdown-trigger {
+	width: 100%;
+	padding: 0 12px;
+	justify-content: space-between;
+	border: 0;
+	background: transparent;
+	color: var(--nu-ink-soft);
+	font-weight: 400;
+}
+.nu-nav .nu-dropdown-trigger[data-current='true'] {
+	background: var(--nu-brand-50);
+	color: var(--nu-brand-800);
+	font-weight: 500;
+}
+.nu-nav .nu-dropdown-trigger:is(:hover, [aria-expanded='true']) {
+	background: var(--nu-stone);
+}
+.nu-dropdown-menu {
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	padding: 4px;
+	box-sizing: border-box;
+	width: max-content;
+	min-width: min(12rem, 100vw - 16px);
+	max-width: min(22rem, 100vw - 16px);
+	overflow: auto;
+	overscroll-behavior: contain;
+	background: var(--nu-canvas);
+	border: 1px solid var(--nu-line-strong);
+	border-radius: var(--nu-radius-card);
+	box-shadow: 0 6px 20px rgb(0 0 0 / 10%);
+}
+.nu-dropdown-menu [role='menuitem'] {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 32px;
+	padding: 6px 12px;
+	border: 0;
+	border-radius: var(--nu-radius-control);
+	color: var(--nu-ink-soft);
+	background: transparent;
+	font: 400 14px/20px var(--nu-font-sans);
+	text-align: start;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+.nu-dropdown-menu [role='menuitem'][aria-current='page'] {
+	color: var(--nu-brand-800);
+	background: var(--nu-brand-50);
+	font-weight: 500;
+}
+.nu-dropdown-menu [role='menuitem']:is(:hover, :focus):not(:disabled) {
+	background: var(--nu-stone);
+}
+.nu-dropdown-menu [role='menuitem']:focus-visible {
+	outline: 2px solid var(--nu-primary);
+	outline-offset: -2px;
+}
+.nu-dropdown-menu button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+@media (max-width: 40rem) {
+	.nu-dropdown-menu [role='menuitem'] {
+		min-height: 44px;
+	}
+}
+@container nu-navbar (max-width: 40rem) {
+	.nu-dropdown-menu [role='menuitem'],
+	.nu-nav .nu-dropdown-trigger {
+		min-height: 44px;
+	}
+}

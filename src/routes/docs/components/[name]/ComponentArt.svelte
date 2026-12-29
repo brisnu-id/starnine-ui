@@ -4,6 +4,7 @@
 	import { categoryIcons } from '../../icons/navigation';
 	let { name, category }: { name: string; category: string } = $props();
 	const symbols: Record<string, string> = {
+		dropdown: 'M3 4h18v6H3zM15 6l2 2 2-2M5 14h14M5 18h10',
 		dialog: 'M3 4h18v16H3zM7 8h7M7 11h10m-4 5h4',
 		form: 'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',
 		'date-picker': 'M4 5h16v16H4ZM8 3v4M16 3v4M4 10h16M9 15l2 2 4-4',
@@ -72,6 +73,8 @@
 	{:else if name === 'range'}
 		<div class="range"></div>
 		60%
+	{:else if name === 'dropdown'}
+		<b>Sumber daya</b><GuideIcon path="m6 9 6 6 6-6" />
 	{:else if name === 'navbar'}
 		<Logo color="green" wordmark={false} size={20} /> <b>Beranda</b> Artikel <span>Agenda</span>
 	{:else if name === 'nav'}

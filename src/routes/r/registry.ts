@@ -7,6 +7,7 @@ const sources = import.meta.glob<string>(
 		'/src/lib/components/*.svelte',
 		'/src/lib/components/*.tsx',
 		'/src/lib/components/illustrations.js',
+		'/src/lib/components/dropdownMenu.ts',
 		'/src/lib/swift/*.swift',
 		'/src/lib/kotlin/*.kt',
 		'/src/lib/effects/*.svelte',
@@ -68,6 +69,7 @@ export const components: Record<string, [string, string]> = {
 	button: ['Button', 'Tombol untuk menjalankan tindakan.'],
 	combobox: ['Combobox', 'Select dengan kotak cari, untuk daftar pilihan yang panjang.'],
 	card: ['Card', 'Kotak bergaris dengan judul dan aksi.'],
+	dropdown: ['Dropdown', 'Menu berisi tautan atau aksi yang terbuka dari satu tombol.'],
 	dialog: ['Dialog', 'Dialog modal dari elemen dialog bawaan browser.'],
 	'empty-state': ['EmptyState', 'Keadaan kosong dengan ajakan bertindak.'],
 	field: ['Field', 'Label, petunjuk, dan pesan salah untuk input, select, atau textarea.'],
@@ -90,6 +92,7 @@ export const svelteComponents = {
 const component = (name: string) => lib(`components/${name}.svelte`);
 /** What a component needs besides its own file and the styles. */
 const extras: Record<string, { files: RegistryFile[]; dependencies: string[] }> = {
+	dropdown: { files: [lib('components/dropdownMenu.ts')], dependencies: [] },
 	illustration: {
 		files: [lib('components/illustrations.js')],
 		dependencies: ['@lucasmarkes/hairline']
@@ -153,7 +156,12 @@ const platformItems = [
 			`${name}-react`,
 			`${svelte} (React)`,
 			description,
-			[lib(`components/${svelte}.tsx`), ...(extras[name]?.files ?? []), ...styles],
+			[
+				lib(`components/${svelte}.tsx`),
+				...(name === 'navbar' ? [lib('components/Dropdown.tsx'), ...extras.dropdown.files] : []),
+				...(extras[name]?.files ?? []),
+				...styles
+			],
 			extras[name]?.dependencies
 		)
 	),
@@ -214,6 +222,7 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			description,
 			[
 				component(svelte),
+				...(name === 'navbar' ? [component('Dropdown'), ...extras.dropdown.files] : []),
 				...(name === 'select' ? [component('Combobox')] : []),
 				...(extras[name]?.files ?? []),
 				...styles

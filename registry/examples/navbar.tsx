@@ -12,7 +12,13 @@ export function Example() {
 			items={[
 				{ label: 'Beranda', href: '/' },
 				{ label: 'Komponen', href: '/docs/components' },
-				{ label: 'Spasi', href: '/docs/spacing' }
+				{
+					label: 'Lainnya',
+					items: [
+						{ label: 'Spasi', href: '/docs/spacing' },
+						{ label: 'Pedoman brand', href: '/brand' }
+					]
+				}
 			]}
 			current="/docs/components"
 			actions={

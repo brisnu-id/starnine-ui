@@ -47,10 +47,8 @@
 	.select[data-size='sm'] {
 		--option-font: 13px;
 		--option-line: 20px;
-		--option-padding: 6px;
 		--option-inset: 8px;
 		--option-check: 14px;
-		--list-height: 208px;
 	}
 	.select[data-size='lg'] {
 		--option-font: 16px;
@@ -60,8 +58,14 @@
 		--option-check: 18px;
 		--list-height: 304px;
 	}
+	@media (max-width: 40rem) {
+		.select:not([data-size='lg']) {
+			--option-padding: 12px;
+			--list-height: 280px;
+		}
+	}
 	.select :global(.nu-combobox-list) {
-		max-height: var(--list-height, 248px);
+		max-height: var(--list-height, 208px);
 	}
 	.select :global(.nu-combobox-group) {
 		padding-inline: var(--option-inset, 12px);
@@ -70,7 +74,7 @@
 	.select :global(.nu-combobox-empty) {
 		font-size: var(--option-font, 14px);
 		line-height: var(--option-line, 20px);
-		padding-block: var(--option-padding, 9px);
+		padding-block: var(--option-padding, 6px);
 		padding-inline: var(--option-inset, 12px);
 	}
 	.select :global(.nu-combobox-option) {

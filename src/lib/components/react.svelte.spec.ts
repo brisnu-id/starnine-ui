@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import Combobox from './Combobox';
 import Dialog from './Dialog';
+import Dropdown from './Dropdown';
 import HeroSection from './HeroSection';
 
 function mount(node: React.ReactNode) {
@@ -17,6 +18,31 @@ function mount(node: React.ReactNode) {
 }
 
 describe('React components', () => {
+	it('skips disabled dropdown items and runs the selected action once', async () => {
+		const actions: string[] = [];
+		const unmount = mount(
+			createElement(Dropdown, {
+				label: 'Aksi',
+				items: [
+					{ label: 'Edit', disabled: true },
+					{ label: 'Salin', onSelect: () => actions.push('Salin') },
+					{ label: 'Arsipkan' }
+				]
+			})
+		);
+		try {
+			const trigger = page.getByRole('button', { name: 'Aksi' });
+			await trigger.click();
+			await expect.element(page.getByRole('menuitem', { name: 'Salin' })).toHaveFocus();
+			await userEvent.keyboard('{ArrowUp}{ArrowDown}{Enter}');
+			await expect.element(trigger).toHaveFocus();
+			await expect.element(trigger).toHaveAttribute('aria-expanded', 'false');
+			expect(actions).toEqual(['Salin']);
+		} finally {
+			unmount();
+		}
+	});
+
 	it('renders a HeroSection with the requested heading, media and action', async () => {
 		const unmount = mount(
 			createElement(HeroSection, {

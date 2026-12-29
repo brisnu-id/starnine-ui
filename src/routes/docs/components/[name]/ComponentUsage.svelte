@@ -37,11 +37,15 @@
 {:else}
 	<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview" class:effect={doc.effect}>
 		<div class="tools">
-			{#if doc.name === 'navbar'}
+			{#if doc.name === 'navbar' || doc.name === 'dropdown'}
 				{@const prompt = [
-					'## Star 9 UI — Navbar (Svelte 5)',
-					'Buat navigasi atas responsif dengan Navbar. Gunakan brand untuk logo, items untuk daftar tautan, dan actions untuk aksi utama. Isi current dengan href halaman aktif sesuai rute aplikasi.',
-					'Pertahankan tombol Menu di layar kecil dan dukungan tombol Escape untuk menutup menu.',
+					'## Star 9 UI — ' + doc.title + ' (Svelte 5)',
+					doc.name === 'dropdown'
+						? 'Gunakan Dropdown untuk daftar tautan atau aksi. Isi label dan items. Gunakan href untuk tautan, onSelect untuk aksi, dan disabled untuk opsi nonaktif.'
+						: 'Buat navigasi atas responsif dengan Navbar. Gunakan brand untuk logo, items untuk daftar tautan, dan actions untuk aksi utama. Isi current dengan href halaman aktif sesuai rute aplikasi.',
+					doc.name === 'dropdown'
+						? 'Pertahankan navigasi panah dan Escape untuk kembali ke pemicu.'
+						: 'Pertahankan tombol Menu di layar kecil dan dukungan tombol Escape untuk menutup menu.',
 					'```svelte\n' + doc.code + '\n```',
 					'```bash\nnpx shadcn@latest add ' +
 						doc.install.map((name) => 'https://star9.nuwaira.id/r/' + name + '.json').join(' ') +

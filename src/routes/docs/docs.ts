@@ -41,6 +41,7 @@ const classes: Record<string, string> = {
 	combobox:
 		'nu-combobox, nu-combobox-list, nu-combobox-option (di HTML biasa: nu-input + <datalist>)',
 	card: 'nu-card, nu-card-header, nu-card-title, nu-card-body',
+	dropdown: 'nu-dropdown, nu-dropdown-trigger, nu-dropdown-menu',
 	dialog: 'nu-dialog, nu-dialog-title, di elemen <dialog>',
 	'empty-state': 'nu-empty, nu-empty-title, nu-empty-description',
 	field: 'nu-field, nu-label, nu-input, nu-hint, nu-error',
@@ -78,6 +79,7 @@ const symbols: Record<string, RegExp> = {
 	button: /\bNuButton(Style|Variant)?\b/,
 	combobox: /\bNu(Combobox|Option)\b/,
 	card: /\bNuCard\b/,
+	dropdown: /\bNuDropdown\b/,
 	dialog: /\b[Nn]uDialog\b/,
 	'empty-state': /\bNuEmptyState\b/,
 	field: /\b(NuField|NuTextField|nuInput)\b/,
@@ -174,7 +176,7 @@ export const patternDocs = [
 ];
 
 const groups: [string, string[]][] = [
-	['Aksi', ['button', 'dialog']],
+	['Aksi', ['button', 'dropdown', 'dialog']],
 	[
 		'Isian',
 		[

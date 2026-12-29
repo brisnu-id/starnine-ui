@@ -1,10 +1,14 @@
 'use client';
 
+import Dropdown from './Dropdown';
 import { useId, useRef, useState, type ReactNode } from 'react';
 
 interface Props {
 	brand: ReactNode;
-	items: readonly { label: string; href: string }[];
+	items: readonly (
+		| { label: string; href: string }
+		| { label: string; items: readonly { label: string; href: string }[] }
+	)[];
 	current?: string;
 	actions?: ReactNode;
 	label?: string;
@@ -52,20 +56,30 @@ export default function Navbar({
 					>
 						<path d={open ? 'M5 5l14 14M5 19L19 5' : 'M3 6h18M3 12h18M3 18h18'} />
 					</svg>
-					Menu
+					<span>Menu</span>
 				</button>
 				<div id={id} className="nu-navbar-panel" data-open={open}>
 					<div className="nu-nav">
-						{items.map((item) => (
-							<a
-								key={item.href}
-								href={item.href}
-								aria-current={current === item.href ? 'page' : undefined}
-								onClick={() => setOpen(false)}
-							>
-								{item.label}
-							</a>
-						))}
+						{items.map((item) =>
+							'items' in item ? (
+								<Dropdown
+									key={item.label}
+									label={item.label}
+									items={item.items}
+									current={current}
+									onSelect={() => setOpen(false)}
+								/>
+							) : (
+								<a
+									key={item.href}
+									href={item.href}
+									aria-current={current === item.href ? 'page' : undefined}
+									onClick={() => setOpen(false)}
+								>
+									{item.label}
+								</a>
+							)
+						)}
 					</div>
 					{actions && <div className="nu-actions">{actions}</div>}
 				</div>

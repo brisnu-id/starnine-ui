@@ -60,7 +60,7 @@ const guides: Record<string, Guidance> = {
 			],
 			[
 				'Ukuran',
-				'Ukuran kontrol dan opsi dropdown mengikuti size. Tinggi opsi adalah 32 px untuk sm, 38 px untuk md (standar), dan 48 px untuk lg.'
+				'Tinggi opsi sm dan md (standar) adalah 32 px di desktop dan 44 px di layar hingga 40rem. Opsi lg tetap 48 px.'
 			],
 			[
 				'Nonaktif',
@@ -228,6 +228,23 @@ const guides: Record<string, Guidance> = {
 		avoid: 'Menggabungkan semua informasi dalam satu kolom panjang.',
 		access:
 			'Gunakan elemen table dan th dengan scope yang sesuai. Tambahkan caption jika isi tabel tidak jelas dari judul terdekat.'
+	},
+	dropdown: {
+		parts: [
+			['Pemicu', 'Beri label singkat yang menggambarkan isi menu.'],
+			[
+				'Tujuan',
+				'Isi href untuk tautan atau onSelect untuk menjalankan aksi. Gunakan disabled jika aksi belum tersedia.'
+			],
+			[
+				'Navbar',
+				'Untuk submenu di Navbar, isi items pada satu entri dengan daftar tautan. Tandai tujuan aktif lewat current.'
+			]
+		],
+		good: 'Kelompokkan Panduan, Komponen, dan Spasi di bawah Sumber daya.',
+		avoid: 'Memakai menu aksi untuk memilih nilai formulir. Gunakan Select untuk pilihan tersebut.',
+		access:
+			'Gunakan tombol panah untuk berpindah, Enter untuk memilih, dan Escape untuk menutup menu. Home dan End menuju awal dan akhir daftar.'
 	},
 	navbar: {
 		parts: [
