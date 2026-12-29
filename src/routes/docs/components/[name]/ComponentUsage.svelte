@@ -4,6 +4,7 @@
 	import GuideIcon from '../../GuideIcon.svelte';
 	import Customize from '../../Customize.svelte';
 	import Playground from '../../Playground.svelte';
+	import SelectExample from '../../examples/select.svelte';
 	import HeroGallery from './HeroGallery.svelte';
 	import type { HeroLayout } from '../../hero';
 	import { playgrounds, type Values } from '../../playground';
@@ -21,7 +22,9 @@
 		eager: true
 	});
 	const effects = import.meta.glob<Component>('../../effects/*.svelte', { import: 'default' });
-	const Preview = $derived(previews[`../../examples/${doc.name}.svelte`]);
+	const Preview = $derived(
+		doc.name === 'select' ? SelectExample : previews[`../../examples/${doc.name}.svelte`]
+	);
 	const playground = $derived(playgrounds[doc.name]);
 	const guide = $derived(guidance(doc.name, category));
 	let replay = $state(0);

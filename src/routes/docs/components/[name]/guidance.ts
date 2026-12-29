@@ -50,6 +50,16 @@ const guides: Record<string, Guidance> = {
 		access:
 			'Gunakan Tab untuk berpindah tombol dan Enter untuk memilih. Escape menutup kalender dan mengembalikan fokus ke kolom tanggal.'
 	},
+	select: {
+		parts: [
+			['Label', 'Sebutkan informasi yang perlu dipilih.'],
+			['Pilihan', 'Tampilkan satu nilai terpilih saat daftar tertutup.']
+		],
+		good: 'Gunakan Select untuk daftar singkat, seperti jenis aplikasi.',
+		avoid: 'Untuk daftar panjang yang perlu dicari, gunakan Combobox.',
+		access:
+			'Gunakan panah untuk menelusuri pilihan, Enter atau Spasi untuk memilih, dan Escape untuk menutup daftar.'
+	},
 	combobox: {
 		parts: [
 			['Label', 'Beri nama yang menjelaskan jenis pilihan.'],

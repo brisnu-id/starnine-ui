@@ -14,14 +14,7 @@
 		['ghost', 'Lewati', 'Tindakan opsional dengan prioritas rendah.'],
 		['danger', 'Hapus', 'Tindakan yang menghapus data.']
 	] as const;
-	let status = $state<'ready' | 'saving' | 'saved' | 'cancelled'>('ready');
 	let replay = $state(0);
-	async function save() {
-		if (status !== 'ready') return;
-		status = 'saving';
-		await new Promise((resolve) => setTimeout(resolve, 850));
-		status = 'saved';
-	}
 	async function configure(variant: string, text: string) {
 		values = { ...playgrounds.button.values, variant, text };
 		await tick();
@@ -34,46 +27,8 @@
 		<div class="w-full min-w-0"><Playground name="button" {values} /></div>
 	</div>
 	<div id="pengaturan">
-		<Customize playground={playgrounds.button} bind:values />
+		<Customize playground={playgrounds.button} bind:values showCode={false} />
 	</div>
-	<details>
-		<summary>Contoh konfirmasi perubahan</summary>
-		<div class="prompt">
-			<div aria-live="polite">
-				<h3>
-					{status === 'saved'
-						? 'Perubahan tersimpan'
-						: status === 'cancelled'
-							? 'Perubahan dibatalkan'
-							: 'Simpan perubahan?'}
-				</h3>
-				<p>
-					{status === 'saved'
-						? 'Nama dan foto profil telah diperbarui.'
-						: status === 'cancelled'
-							? 'Nama dan foto profil tetap sama.'
-							: 'Nama dan foto profil akan diperbarui.'}
-				</p>
-			</div>
-			<div class="actions">
-				{#if status === 'saved' || status === 'cancelled'}
-					<Button variant="outline" onclick={() => (status = 'ready')}>Ulangi</Button>
-				{:else}
-					<Button disabled>Nonaktif</Button>
-					<Button
-						variant="outline"
-						disabled={status === 'saving'}
-						onclick={() => (status = 'cancelled')}
-					>
-						Batal
-					</Button>
-					<Button loading={status === 'saving'} onclick={save}>
-						{status === 'saving' ? 'Menyimpan…' : 'Simpan perubahan'}
-					</Button>
-				{/if}
-			</div>
-		</div>
-	</details>
 </section>
 
 <section id="varian">
@@ -126,7 +81,6 @@
 
 <style>
 	.preview,
-	.prompt,
 	.variants,
 	.labels > div {
 		border: 1px solid var(--line);
@@ -156,39 +110,12 @@
 	.edit:hover {
 		background: #e3eee8;
 	}
-	.prompt {
-		background: white;
-		width: min(464px, 100%);
-		padding: 24px;
-	}
-	h3 {
-		font: 600 22px/29px var(--nu-font-heading);
-		letter-spacing: -0.055em;
-	}
-	.prompt p {
-		color: var(--soft);
-		font-size: 16px;
-		line-height: 23px;
-		margin-top: 12px;
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 10px;
-		margin-top: 36px;
-	}
-	.actions :global(button),
 	.variants :global(button),
 	.labels span {
 		font: 600 16px/22px var(--nu-font-sans);
 		letter-spacing: -0.018em;
 		padding: 10px 26px;
 		min-height: 46px;
-	}
-	.actions :global(button) {
-		min-width: 102px;
-		padding-inline: 16px;
 	}
 	#pengaturan {
 		margin-top: 16px;
@@ -276,20 +203,6 @@
 		top: -5px;
 	}
 	@media (max-width: 740px) {
-		.prompt {
-			padding: 18px;
-		}
-		h3 {
-			font-size: 19px;
-		}
-		.actions {
-			margin-top: 24px;
-		}
-		.actions :global(button) {
-			font-size: 14px;
-			min-width: 0;
-			padding: 8px 12px;
-		}
 		.preview {
 			min-height: 260px;
 			padding-inline: 12px;

@@ -3,7 +3,11 @@
 	import Code from './Code.svelte';
 	import type { Playground, Values } from './playground';
 
-	let { playground, values = $bindable() }: { playground: Playground; values: Values } = $props();
+	let {
+		playground,
+		values = $bindable(),
+		showCode = true
+	}: { playground: Playground; values: Values; showCode?: boolean } = $props();
 
 	const id = $props.id();
 	const changed = $derived(JSON.stringify(values) !== JSON.stringify(playground.values));
@@ -63,6 +67,8 @@
 				{/if}
 			{/each}
 		</div>
-		<Code code={playground.code(values)} />
+		{#if showCode}
+			<Code code={playground.code(values)} />
+		{/if}
 	</div>
 </section>

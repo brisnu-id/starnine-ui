@@ -30,7 +30,7 @@ test('component page shows a working preview next to its code', async ({ page })
 	);
 });
 
-test('the controls change the preview and its code', async ({ page }) => {
+test('the controls change the Button preview without showing a code block', async ({ page }) => {
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
 	await expect(page.getByRole('group', { name: 'Varian Button' })).toBeVisible();
 	await expect(page.locator('#pengaturan')).toBeVisible();
@@ -40,9 +40,11 @@ test('the controls change the preview and its code', async ({ page }) => {
 	await expect(panel.getByRole('button', { name: 'Kirim (outline)', exact: true })).toHaveClass(
 		/nu-btn-outline/
 	);
-	await expect(panel.locator('pre').first()).toContainText(
-		'<Button variant="outline">Kirim</Button>'
-	);
+	const disabled = panel.getByRole('button', { name: 'Kirim (disabled)', exact: true });
+	await expect(disabled).toBeVisible();
+	await expect(disabled).toBeDisabled();
+	await expect(disabled).toHaveClass(/nu-btn-outline/);
+	await expect(panel.locator('#pengaturan pre')).toHaveCount(0);
 	await page.getByRole('button', { name: 'Kembalikan' }).click();
 	await expect(panel.getByRole('button', { name: 'Simpan (primary)', exact: true })).toBeVisible();
 });
@@ -267,19 +269,12 @@ test('mobile documentation menu closes and the chosen section clears the header'
 	await expect(page.getByRole('link', { name: 'Buka Markdown' })).toBeVisible();
 });
 
-test('Button usage previews saving, canceling and configuring a variant', async ({ page }) => {
+test('Button usage configures a variant from the variant list', async ({ page }) => {
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
-	const preview = page.locator('#pratinjau');
-	await preview.getByText('Contoh konfirmasi perubahan').click();
-	await preview.getByRole('button', { name: 'Simpan perubahan' }).click();
-	await expect(preview.getByRole('button', { name: 'Menyimpan…' })).toBeDisabled();
-	await expect(preview.getByText('Perubahan tersimpan')).toBeVisible();
-	await preview.getByRole('button', { name: 'Ulangi' }).click();
-	await preview.getByRole('button', { name: 'Batal' }).click();
-	await expect(preview.getByText('Perubahan dibatalkan')).toBeVisible();
+	await expect(page.getByText('Contoh konfirmasi perubahan')).toHaveCount(0);
 	await page.locator('#varian').getByRole('button', { name: 'Hapus' }).click();
 	await expect(page.getByLabel('Varian', { exact: true })).toHaveValue('danger');
-	await expect(preview.locator('pre')).toContainText('variant="danger"');
+	await expect(page.getByLabel('Teks', { exact: true })).toHaveValue('Hapus');
 });
 
 test('Button deep links open the right panel on a narrow screen', async ({ page }) => {

@@ -80,6 +80,7 @@ export const components: Record<string, [string, string]> = {
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
 export const svelteComponents = {
+	select: ['Select', 'Pilih satu opsi dari dropdown tanpa kolom pencarian.'],
 	'date-picker': [
 		'DatePicker',
 		'Pilih satu tanggal dari kalender untuk menentukan jadwal atau tenggat.'
@@ -210,7 +211,12 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			name,
 			svelte,
 			description,
-			[component(svelte), ...(extras[name]?.files ?? []), ...styles],
+			[
+				component(svelte),
+				...(name === 'select' ? [component('Combobox')] : []),
+				...(extras[name]?.files ?? []),
+				...styles
+			],
 			extras[name]?.dependencies
 		)
 	),

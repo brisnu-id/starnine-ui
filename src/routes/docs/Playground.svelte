@@ -50,6 +50,17 @@
 				</span>
 			</div>
 		{/each}
+		<div class="flex max-w-full min-w-24 flex-col items-center gap-2">
+			<Button
+				variant={values.variant}
+				disabled
+				aria-label="{text} (disabled)"
+				class="max-w-full wrap-anywhere"
+			>
+				{text}
+			</Button>
+			<span class="font-mono text-xs text-(--nu-muted)" aria-hidden="true">disabled</span>
+		</div>
 	</div>
 {:else if name === 'badge'}
 	<Badge tone={values.tone}>{text}</Badge>

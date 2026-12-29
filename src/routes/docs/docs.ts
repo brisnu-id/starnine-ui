@@ -174,7 +174,18 @@ const groups: [string, string[]][] = [
 	['Aksi', ['button', 'dialog']],
 	[
 		'Isian',
-		['form', 'field', 'date-picker', 'combobox', 'input-group', 'choice', 'switch', 'file', 'range']
+		[
+			'form',
+			'field',
+			'date-picker',
+			'select',
+			'combobox',
+			'input-group',
+			'choice',
+			'switch',
+			'file',
+			'range'
+		]
 	],
 	['Status', ['alert', 'badge', 'empty-state']],
 	['Tata letak', ['card', 'hero-section', 'page-header', 'table', 'nav']],
