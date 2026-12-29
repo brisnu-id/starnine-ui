@@ -544,3 +544,13 @@ test('Avatar previews switch photos and retain initials when images fail', async
 	await expect(photo.locator('img')).toBeHidden();
 	await expect(photo).toHaveText('RP');
 });
+
+test('Illustration shows all six variants on desktop and mobile', async ({ page }) => {
+	await page.goto('/docs/components/illustration');
+	const figures = page.locator('#pratinjau .nu-illustration');
+	await expect(figures).toHaveCount(6);
+	for (const width of [1440, 390]) {
+		await page.setViewportSize({ width, height: 900 });
+		for (const figure of await figures.all()) await expect(figure).toBeVisible();
+	}
+});
