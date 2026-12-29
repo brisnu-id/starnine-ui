@@ -32,7 +32,8 @@ test('component page shows a working preview next to its code', async ({ page })
 
 test('the controls change the preview and its code', async ({ page }) => {
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
-	await page.getByRole('button', { name: 'Atur', exact: true }).click();
+	await expect(page.getByRole('group', { name: 'Varian Button' })).toBeVisible();
+	await expect(page.locator('#pengaturan')).toBeVisible();
 	await page.getByLabel('Varian', { exact: true }).selectOption('outline');
 	await page.getByLabel('Teks', { exact: true }).fill('Kirim');
 	const panel = page.getByRole('tabpanel');
@@ -269,6 +270,7 @@ test('mobile documentation menu closes and the chosen section clears the header'
 test('Button usage previews saving, canceling and configuring a variant', async ({ page }) => {
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
 	const preview = page.locator('#pratinjau');
+	await preview.getByText('Contoh konfirmasi perubahan').click();
 	await preview.getByRole('button', { name: 'Simpan perubahan' }).click();
 	await expect(preview.getByRole('button', { name: 'Menyimpan…' })).toBeDisabled();
 	await expect(preview.getByText('Perubahan tersimpan')).toBeVisible();

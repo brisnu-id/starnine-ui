@@ -14,7 +14,6 @@
 		['ghost', 'Lewati', 'Tindakan opsional dengan prioritas rendah.'],
 		['danger', 'Hapus', 'Tindakan yang menghapus data.']
 	] as const;
-	let editing = $state(false);
 	let status = $state<'ready' | 'saving' | 'saved' | 'cancelled'>('ready');
 	let replay = $state(0);
 	async function save() {
@@ -25,7 +24,6 @@
 	}
 	async function configure(variant: string, text: string) {
 		values = { ...playgrounds.button.values, variant, text };
-		editing = true;
 		await tick();
 		document.getElementById('pratinjau')?.scrollIntoView();
 	}
@@ -33,60 +31,49 @@
 
 <section id="pratinjau" aria-label="Pratinjau">
 	<div class="preview">
-		<button
-			class="edit"
-			aria-expanded={editing}
-			aria-controls="pengaturan"
-			onclick={() => (editing = !editing)}
-		>
-			<GuideIcon
-				size={16}
-				path="M3 6h3m5 0h10M3 18h10m5 0h3M11 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"
-			/>
-			{editing ? 'Tutup' : 'Atur'}
-		</button>
-		{#if editing}
-			<div class="switch-in w-full"><Playground name="button" {values} /></div>
-		{:else}
-			<div class="prompt switch-in">
-				<div aria-live="polite">
-					<h3>
-						{status === 'saved'
-							? 'Perubahan tersimpan'
-							: status === 'cancelled'
-								? 'Perubahan dibatalkan'
-								: 'Simpan perubahan?'}
-					</h3>
-					<p>
-						{status === 'saved'
-							? 'Nama dan foto profil telah diperbarui.'
-							: status === 'cancelled'
-								? 'Nama dan foto profil tetap sama.'
-								: 'Nama dan foto profil akan diperbarui.'}
-					</p>
-				</div>
-				<div class="actions">
-					{#if status === 'saved' || status === 'cancelled'}
-						<Button variant="outline" onclick={() => (status = 'ready')}>Ulangi</Button>
-					{:else}
-						<Button
-							variant="outline"
-							disabled={status === 'saving'}
-							onclick={() => (status = 'cancelled')}
-						>
-							Batal
-						</Button>
-						<Button loading={status === 'saving'} onclick={save}>
-							{status === 'saving' ? 'Menyimpan…' : 'Simpan perubahan'}
-						</Button>
-					{/if}
-				</div>
-			</div>
-		{/if}
+		<div class="w-full min-w-0"><Playground name="button" {values} /></div>
 	</div>
-	<div id="pengaturan" hidden={!editing}>
+	<div id="pengaturan">
 		<Customize playground={playgrounds.button} bind:values />
 	</div>
+	<details>
+		<summary>Contoh konfirmasi perubahan</summary>
+		<div class="prompt">
+			<div aria-live="polite">
+				<h3>
+					{status === 'saved'
+						? 'Perubahan tersimpan'
+						: status === 'cancelled'
+							? 'Perubahan dibatalkan'
+							: 'Simpan perubahan?'}
+				</h3>
+				<p>
+					{status === 'saved'
+						? 'Nama dan foto profil telah diperbarui.'
+						: status === 'cancelled'
+							? 'Nama dan foto profil tetap sama.'
+							: 'Nama dan foto profil akan diperbarui.'}
+				</p>
+			</div>
+			<div class="actions">
+				{#if status === 'saved' || status === 'cancelled'}
+					<Button variant="outline" onclick={() => (status = 'ready')}>Ulangi</Button>
+				{:else}
+					<Button disabled>Nonaktif</Button>
+					<Button
+						variant="outline"
+						disabled={status === 'saving'}
+						onclick={() => (status = 'cancelled')}
+					>
+						Batal
+					</Button>
+					<Button loading={status === 'saving'} onclick={save}>
+						{status === 'saving' ? 'Menyimpan…' : 'Simpan perubahan'}
+					</Button>
+				{/if}
+			</div>
+		</div>
+	</details>
 </section>
 
 <section id="varian">
@@ -101,6 +88,11 @@
 				<span>{note}</span>
 			</div>
 		{/each}
+		<div>
+			<Button disabled>Nonaktif</Button>
+			<code>disabled</code>
+			<span>Gunakan prop ini pada varian apa pun saat tindakan belum tersedia.</span>
+		</div>
 	</div>
 </section>
 
@@ -181,6 +173,7 @@
 	}
 	.actions {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: flex-end;
 		gap: 10px;
 		margin-top: 36px;
@@ -195,6 +188,7 @@
 	}
 	.actions :global(button) {
 		min-width: 102px;
+		padding-inline: 16px;
 	}
 	#pengaturan {
 		margin-top: 16px;
@@ -290,7 +284,6 @@
 		}
 		.actions {
 			margin-top: 24px;
-			flex-wrap: wrap;
 		}
 		.actions :global(button) {
 			font-size: 14px;

@@ -124,7 +124,6 @@
 				<a href={resolve('/brand')} aria-current={route === '/brand' ? 'page' : undefined}>
 					<GuideIcon path={categoryIcons.Brand} /> Brand kit
 				</a>{/if}
-			<a href={resolve('/')} target="_blank" rel="noopener">Buka situs ↗</a>
 		</nav>
 		<div class="guide-body">
 			<article {@attach (node: HTMLElement) => trackSections(node, sections)}>
@@ -336,11 +335,6 @@
 		font-weight: 600;
 		box-shadow: inset 0 -3px currentColor;
 	}
-	.tabs > a:last-child {
-		margin-left: auto;
-		font-size: 15px;
-		color: #737373;
-	}
 	.guide-body {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 250px;
@@ -544,17 +538,11 @@
 		.tabs > a {
 			gap: 6px;
 		}
-		.tabs > a:last-child {
-			font-size: 13px;
-		}
 		.guide-body {
 			padding-top: 30px;
 		}
 	}
 	@media (max-width: 520px) {
-		.tabs > a:last-child {
-			display: none;
-		}
 		.tabs {
 			gap: 12px;
 			justify-content: space-between;
