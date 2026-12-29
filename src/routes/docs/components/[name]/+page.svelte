@@ -145,6 +145,7 @@
 	{#key data.doc.name}<div
 			class="component-docs"
 			class:button-docs={isButton}
+			class:badge-docs={data.doc.name === 'badge'}
 			class:select-docs={data.doc.name === 'select'}
 		>
 			<div
@@ -253,12 +254,14 @@
 		--nu-primary: var(--green);
 		--nu-primary-hover: #09593b;
 		--nu-accent: #08748a;
-		--nu-accent-line: #abdfe6;
-		--nu-accent-bg: #edfafa;
-		--nu-accent-text: #066274;
 		--nu-accent-hover: #065d70;
 		--nu-radius-control: 4px;
 		--nu-radius-card: 4px;
+	}
+	.component-docs:not(.badge-docs) {
+		--nu-accent-line: #abdfe6;
+		--nu-accent-bg: #edfafa;
+		--nu-accent-text: #066274;
 	}
 	.component-docs :global(section[id]) {
 		scroll-margin-top: 44px;

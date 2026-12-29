@@ -231,10 +231,10 @@
 
 		<h3 class="nu-heading mt-4 text-base">Status</h3>
 		<p class="nu-page-description">
-			Setiap status berwarna punya tiga token: <code>--nu-&lt;status&gt;-bg</code>,
-			<code>-line</code>, dan
-			<code>-text</code>. Selalu pakai ketiganya bersama, dan selalu sertakan teks: warna saja tidak
-			cukup. <code>neutral</code> memakai garis dan teks bawaan.
+			Badge memadukan <code>--nu-&lt;status&gt;-bg</code> dan <code>-line</code> untuk latar lembut
+			tanpa garis tepi. Teks memakai <code>-text</code> yang digelapkan dengan
+			<code>--nu-ink</code>. Badge netral memakai latar <code>--nu-stone</code>. Sertakan nama
+			status agar maknanya tetap jelas tanpa warna.
 		</p>
 		<div class="nu-card nu-table-wrap">
 			<table class="nu-table">

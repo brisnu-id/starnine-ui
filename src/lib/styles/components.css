@@ -540,45 +540,40 @@ input.nu-switch:disabled {
 .nu-badge {
 	display: inline-flex;
 	align-items: center;
-	padding: 4px 12px;
-	border: 1px solid var(--nu-line-strong);
+	padding: 3px 9px;
+	border: 1px solid transparent;
+	background: var(--nu-stone);
 	border-radius: 9999px;
 	color: var(--nu-ink-soft);
-	font: 400 11px/1.4 var(--nu-font-mono);
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	font: 500 12px/15.4px var(--nu-font-sans);
+	letter-spacing: normal;
+	text-transform: none;
 	white-space: nowrap;
 }
 .nu-badge-success {
-	border-color: var(--nu-success-line);
-	background: var(--nu-success-bg);
-	color: var(--nu-success-text);
+	background: color-mix(in srgb, var(--nu-success-bg) 55%, var(--nu-success-line));
+	color: color-mix(in srgb, var(--nu-success-text) 85%, var(--nu-ink));
 }
 .nu-badge-info {
-	border-color: var(--nu-info-line);
-	background: var(--nu-info-bg);
-	color: var(--nu-info-text);
+	background: color-mix(in srgb, var(--nu-info-bg) 55%, var(--nu-info-line));
+	color: color-mix(in srgb, var(--nu-info-text) 85%, var(--nu-ink));
 }
 .nu-badge-cyan {
-	border-color: var(--nu-cyan-line);
-	background: var(--nu-cyan-bg);
-	color: var(--nu-cyan-text);
+	background: color-mix(in srgb, var(--nu-cyan-bg) 55%, var(--nu-cyan-line));
+	color: color-mix(in srgb, var(--nu-cyan-text) 85%, var(--nu-ink));
 }
 .nu-badge-warning {
-	border-color: var(--nu-warning-line);
-	background: var(--nu-warning-bg);
-	color: var(--nu-warning-text);
+	background: color-mix(in srgb, var(--nu-warning-bg) 55%, var(--nu-warning-line));
+	color: color-mix(in srgb, var(--nu-warning-text) 85%, var(--nu-ink));
 }
 .nu-badge-danger {
-	border-color: var(--nu-danger-line);
-	background: var(--nu-danger-bg);
-	color: var(--nu-danger-text);
+	background: color-mix(in srgb, var(--nu-danger-bg) 55%, var(--nu-danger-line));
+	color: color-mix(in srgb, var(--nu-danger-text) 85%, var(--nu-ink));
 }
 
 .nu-badge-accent {
-	border-color: var(--nu-accent-line);
-	background: var(--nu-accent-bg);
-	color: var(--nu-accent-text);
+	background: color-mix(in srgb, var(--nu-accent-bg) 55%, var(--nu-accent-line));
+	color: color-mix(in srgb, var(--nu-accent-text) 85%, var(--nu-ink));
 }
 
 /* Alert */
