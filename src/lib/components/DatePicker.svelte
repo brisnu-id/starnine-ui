@@ -70,6 +70,15 @@
 			(_, i) => new Date(month.getFullYear(), month.getMonth(), i + 1 - offset)
 		);
 	});
+	function dismissOutside(calendar: HTMLElement) {
+		if (!floating) return;
+		function handleClick(event: MouseEvent) {
+			const path = event.composedPath();
+			if (!path.includes(calendar) && !path.includes(trigger)) open = false;
+		}
+		document.addEventListener('click', handleClick, true);
+		return () => document.removeEventListener('click', handleClick, true);
+	}
 	function close() {
 		open = false;
 		trigger.focus();
@@ -126,6 +135,7 @@
 			aria-label="Kalender"
 			style:--start={direction === 0 ? '85ms' : '0ms'}
 			style:--slide={`${direction * 24}px`}
+			{@attach dismissOutside}
 			transition:reveal
 		>
 			<div class="month">

@@ -304,6 +304,23 @@ test('Button deep links open the right panel on a narrow screen', async ({ page 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
+test('Date Picker closes on outside clicks without changing the selected date', async ({ page }) => {
+	await page.goto('/docs/components/date-picker', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const field = preview.getByRole('button', { name: /Tenggat tugas/ });
+	const calendar = preview.getByRole('group', { name: 'Kalender' });
+	for (const years of [false, true]) {
+		await field.click();
+		await preview.getByRole('button', { name: 'Bulan berikutnya' }).click();
+		if (years) await preview.getByRole('button', { name: /Pilih tahun/ }).click();
+		await expect(calendar).toBeVisible();
+		await preview.click({ position: { x: 8, y: 8 } });
+		await expect(calendar).toBeHidden();
+		await expect(field).toHaveAttribute('aria-expanded', 'false');
+		await expect(field).toContainText('17 / 01 / 2003');
+	}
+});
+
 test('Date Picker navigates years without committing until a day is chosen', async ({ page }) => {
 	await page.goto('/docs/components/date-picker', { waitUntil: 'networkidle' });
 	const preview = page.locator('#pratinjau');
