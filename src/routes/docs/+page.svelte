@@ -232,11 +232,6 @@
 		margin-block: -3px;
 		color: var(--green);
 	}
-	@media (hover: hover) {
-		.platform:not(:hover, :focus-within) .copy {
-			opacity: 0;
-		}
-	}
 	#tema:not(:target) {
 		display: none;
 	}

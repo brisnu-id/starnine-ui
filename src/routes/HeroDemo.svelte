@@ -1,5 +1,15 @@
 <script lang="ts">
 	import { prefersReducedMotion } from 'svelte/motion';
+	import { Badge, Button, Card, Illustration, Logo } from '#lib';
+	import react from './docs/icons/react.svg';
+	import swift from './docs/icons/swift.svg';
+	import kotlin from './docs/icons/kotlin.svg';
+
+	const platforms = [
+		{ title: 'React', badge: 'Web', icon: react, tone: 'info' },
+		{ title: 'SwiftUI', badge: 'iOS', icon: swift, tone: 'accent' },
+		{ title: 'Kotlin', badge: 'Android', icon: kotlin, tone: 'success' }
+	] as const;
 
 	// Each edit is a single gesture in artboard coordinates.
 	const page = { focus: 162, top: 168, zoom: 0.89 };
@@ -10,12 +20,12 @@
 	const cards = { focus: 162, top: 245, zoom: 1.12 };
 	const edits = [
 		{ name: 'Desktop', tool: 'frame', x: 30, y: 40, w: 264, h: 256, camera: page },
-		{ name: 'Logo', tool: 'component', x: 41, y: 51, w: 62, h: 20, camera: nav },
+		{ name: 'Logo', tool: 'component', x: 41, y: 51, w: 84, h: 20, camera: nav },
 		{ name: 'Menu', tool: 'text', x: 160, y: 54, w: 57, h: 13, camera: nav },
 		{ name: 'Button', tool: 'component', x: 235, y: 51, w: 46, h: 20, camera: nav },
 		{ name: 'Hero', tool: 'frame', x: 38, y: 82, w: 248, h: 124, camera: hero },
-		{ name: 'Landscape', tool: 'component', x: 118, y: 99, w: 168, h: 107, camera: hero },
-		{ name: 'Heading', tool: 'text', x: 52, y: 102, w: 115, h: 28, camera: typography },
+		{ name: 'Illustration', tool: 'component', x: 172, y: 102, w: 108, h: 86, camera: hero },
+		{ name: 'Heading', tool: 'text', x: 52, y: 102, w: 62, h: 28, camera: typography },
 		{ name: 'Subtitle', tool: 'text', x: 52, y: 133, w: 115, h: 13, camera: typography },
 		{ name: 'Button', tool: 'rect', x: 52, y: 164, w: 80, h: 26, camera: button },
 		{ name: 'Label', tool: 'text', x: 61, y: 170, w: 62, h: 14, camera: button },
@@ -29,13 +39,13 @@
 	const lines = [
 		[0, 'const Landing = () => ('],
 		[0.65, '  <main>'],
-		[1.6, '    <Navbar />'],
-		[4.55, '    <Hero title="Ruang ide">'],
-		[8.3, '      <Button>'],
-		[9.35, '        Mulai gratis'],
+		[1.15, '    <Nav><Logo /></Nav>'],
+		[4.55, '    <Hero title="Kit UI">'],
+		[8.05, '      <Button variant="accent">'],
+		[9.35, '        Lihat koleksi'],
 		[9.85, '      </Button>'],
 		[10.2, '    </Hero>'],
-		[10.65, '    <Features />'],
+		[10.65, '    {kits.map(renderCard)}'],
 		[12.3, '  </main>'],
 		[13, ');']
 	] as const;
@@ -106,7 +116,7 @@
 	// Carry the cursor from the previous handle to the next drag origin.
 	function handle(i: number, t: number) {
 		const item = edits[i];
-		if (!item) return { x: 245, y: 239 };
+		if (!item) return { x: i < 0 ? 245 : 289, y: i < 0 ? 239 : 281 };
 		if (item.tool === 'copy') return { x: item.x + 40 - 84 * (1 - t), y: item.y + 37 };
 		if (item.tool === 'text') return { x: item.x + item.w * t, y: item.y + item.h * 0.65 };
 		return { x: item.x + item.w * t, y: item.y + item.h * t };
@@ -120,7 +130,7 @@
 <svg bind:this={panel} viewBox="0 0 656 336" aria-hidden="true" fill="#256fea" opacity={fade}>
 	<defs>
 		<clipPath id="design-viewport"><rect width="324" height="336" rx="4" /></clipPath>
-		<clipPath id="paper-landscape"><rect x="38" y="82" width="248" height="124" rx="6" /></clipPath>
+		<clipPath id="star-demo-hero"><rect x="38" y="82" width="248" height="124" rx="4" /></clipPath>
 	</defs>
 	<g clip-path="url(#design-viewport)">
 		<g transform="translate(162 168) scale({zoom}) translate({-focus} {-top})">
@@ -129,7 +139,7 @@
 				y="40"
 				width={264 * progress(0)}
 				height={256 * progress(0)}
-				rx="2"
+				rx="4"
 				fill="white"
 				stroke="#c9ded5"
 				opacity={progress(0, 0.38, 0.14)}
@@ -139,34 +149,26 @@
 					opacity={progress(1)}
 					transform="translate(41 51) scale({progress(1)}) translate(-41 -51)"
 				>
-					<path d="M43 54h16L49 69l-1-8-7-2 15-4-8 6" fill="#08794e" />
-					<text x="63" y="66" font-size="14" font-weight="700">Paper</text>
+					<foreignObject x="41" y="51" width="90" height="20">
+						<div class="demo-logo" inert><Logo size={18} /></div>
+					</foreignObject>
 				</g>
-				<text x="160" y="64" font-size="9">{@render typeText(2, 'Fitur　 Harga')}</text>
+				<text x="160" y="64" font-size="9">{@render typeText(2, 'Docs　 Brand')}</text>
 				<g
 					opacity={progress(3)}
 					transform="translate(235 51) scale({progress(3)}) translate(-235 -51)"
 				>
-					<rect x="235" y="51" width="46" height="20" rx="5" />
-					<text x="258" y="64" font-size="9" text-anchor="middle" fill="white">Masuk</text>
+					<foreignObject x="235" y="51" width="46" height="20">
+						<div class="demo-nav" inert><Button>GitHub</Button></div>
+					</foreignObject>
 				</g>
 			</g>
-			<g opacity={progress(4, 0.38, 0.1)} clip-path="url(#paper-landscape)">
+			<g opacity={progress(4, 0.38, 0.1)} clip-path="url(#star-demo-hero)">
 				<rect x="38" y="82" width={248 * progress(4)} height={124 * progress(4)} fill="#d9f6e8" />
-				<g
-					opacity={progress(5)}
-					transform="translate(118 99) scale({progress(5)}) translate(-118 -99)"
-				>
-					<circle cx="237" cy="120" r="21" fill="#ffbd66" />
-					<path d="M148 206Q177 167 216 158T290 119V208Z" fill="#81d9ae" />
-					<path d="M118 206Q189 146 233 175T291 160V210Z" fill="#22ae79" />
-					<path d="M170 206Q230 180 292 147V210Z" fill="#096448" />
-					<path
-						d="M182 122q5-4 10 0 5-4 10 0m-9-10q4-3 7 0 4-3 7 0"
-						fill="none"
-						stroke="#18543f"
-						stroke-width="1.3"
-					/>
+				<g opacity={progress(5)} transform="translate(172 102) scale({progress(5)})">
+					<foreignObject width="108" height="87">
+						<div inert><Illustration name="identity" /></div>
+					</foreignObject>
 				</g><text
 					x="51"
 					y="124"
@@ -175,51 +177,36 @@
 					letter-spacing="-1"
 					fill="#0a392d"
 				>
-					{@render typeText(6, 'Ruang ide')}
+					{@render typeText(6, 'Kit UI')}
 				</text>
 				<text x="52" y="143" font-size="10" fill="#205743">
-					{@render typeText(7, 'Catat ide, bagikan cerita.')}
+					{@render typeText(7, 'Untuk web dan aplikasi.')}
 				</text>
 			</g>
-			<g opacity={progress(8, 0.38, 0.1)}>
-				<rect
-					x="52"
-					y="164"
-					width={80 * progress(8)}
-					height={26 * progress(8)}
-					rx={4 * progress(8, 0.78, 0.22)}
-					fill="#744bf5"
-				/>
-				<text x="61" y="181" font-size="11" fill="white">
-					{@render typeText(9, 'Mulai gratis')}
-				</text>
+			<g opacity={progress(8, 0.38, 0.1)} transform="translate(52 164) scale({progress(8)})">
+				<foreignObject width="80" height="26">
+					<div class="demo-cta" inert>
+						<Button variant="accent">
+							<span class:typing={index === 9 && local > 0.36}>{typed(9, 'Lihat koleksi')}</span>
+						</Button>
+					</div>
+				</foreignObject>
 			</g>
-			{#each ['Catatan', 'Koleksi', 'Tim'] as label, i}
+			{#each platforms as platform, i}
 				{@const show = progress(10 + i)}
 				<g
 					transform="translate({38 + i * 84 - (i ? 84 * (1 - show) : 0)} 214) scale({i ? 1 : show})"
 					opacity={progress(10 + i, 0.38, 0.1)}
 				>
-					<rect width="80" height="74" rx="5" fill={['#eee9ff', '#fff3dc', '#e4f5ed'][i]} />
-					<path
-						d={[
-							'M12 13h13v16H12z M15 18h7m-7 5h5',
-							'M12 14h6l3 3h7v11H12z',
-							'M11 28q0-8 7-8t7 8M21 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0M24 14q6 3 1 6 5 0 5 7'
-						][i]}
-						stroke={['#7142dd', '#ae6517', '#08794e'][i]}
-						stroke-width="1.6"
-						fill="none"
-						stroke-linejoin="round"
-					/>
-					<text x="11" y="48" font-size="11" font-weight="600" fill="#152f27">{label}</text>
-					<path
-						d="M12 60h48"
-						stroke="#1c4031"
-						opacity=".2"
-						stroke-width="3"
-						stroke-linecap="round"
-					/>
+					<foreignObject width="80" height="74">
+						<div class="demo-card" inert>
+							<Card>
+								<img src={platform.icon} width="18" height="18" alt="" />
+								<strong>{platform.title}</strong>
+								<Badge tone={platform.tone}>{platform.badge}</Badge>
+							</Card>
+						</div>
+					</foreignObject>
 				</g>
 			{/each}
 		</g>
@@ -333,7 +320,7 @@
 	<g transform="translate({px} {py})" fill={color}>
 		<path d="M0 0L22 12L11 15L6 25Z" stroke="white" stroke-width="2" stroke-linejoin="round" />
 		<g
-			transform="translate({offset} {label === 'Desainer' && py > 244
+			transform="translate({offset} {label === 'Desainer' && py > 283
 				? -30
 				: 18 + Math.min(10, 13 - offset)})"
 		>
@@ -347,6 +334,8 @@
 
 <style>
 	svg {
+		--nu-radius-card: 4px;
+		--nu-radius-control: 4px;
 		position: absolute;
 		inset: 0 0 auto;
 		width: 100%;
@@ -365,6 +354,53 @@
 		to {
 			visibility: hidden;
 		}
+	}
+	.demo-logo {
+		display: flex;
+		align-items: center;
+		height: 100%;
+	}
+	.demo-logo :global(.nu-logo) {
+		font-size: 13px;
+		gap: 4px;
+	}
+	.demo-nav :global(.nu-btn),
+	.demo-cta :global(.nu-btn) {
+		/* Keep the button aligned with its frame even before it has a text baseline. */
+		display: flex;
+		width: 100%;
+		min-height: 0;
+		padding: 0;
+		font-size: 10px;
+		height: 20px;
+	}
+	.demo-cta :global(.nu-btn) {
+		height: 26px;
+		font-size: 11px;
+	}
+	.demo-cta span {
+		width: 62px;
+		text-align: left;
+		white-space: pre;
+	}
+	.typing::after {
+		content: '';
+		border-right: 1px solid currentColor;
+	}
+	.demo-card :global(.nu-card-body) {
+		padding: 7px 9px;
+		display: grid;
+		justify-items: start;
+		gap: 4px;
+		color: var(--nu-ink);
+		font: 11px/16px var(--nu-font-sans);
+	}
+	.demo-card :global(.nu-badge) {
+		border-radius: 4px;
+		font-size: 8px;
+		line-height: 12px;
+		padding: 0 5px;
+		letter-spacing: 0.03em;
 	}
 	.mono {
 		font: 400 13px var(--nu-font-mono);
