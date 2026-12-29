@@ -24,7 +24,23 @@ describe('registry', () => {
 				);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(34);
+		expect(items.all.files).toHaveLength(36);
+		for (const name of ['all', 'rich-text-editor'])
+			expect(items[name].files.map((f) => f.path)).toContain('src/lib/components/googleFonts.ts');
+		expect(items.all.files).toContainEqual(items['rich-text-editor'].files[0]);
+		for (const name of ['select', 'combobox'])
+			expect(items['rich-text-editor'].files).toContainEqual(items[name].files[0]);
+		for (const dependency of [
+			'@tiptap/core',
+			'@tiptap/pm',
+			'@tiptap/starter-kit',
+			...Object.keys(pkg.dependencies).filter((name) => name.startsWith('@tiptap/extension-')),
+			'@lucide/svelte'
+		]) {
+			expect(items['rich-text-editor'].dependencies).toContain(dependency);
+			expect(items.all.dependencies).toContain(dependency);
+			expect(items['all-react'].dependencies).not.toContain(dependency);
+		}
 		for (const slug of Object.keys(textures)) {
 			expect(items.texture.files).toContainEqual(items[slug].files[0]);
 			expect(items[slug].files).toContainEqual(items.texture.files[0]);

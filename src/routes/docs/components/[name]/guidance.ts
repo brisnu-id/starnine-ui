@@ -39,6 +39,31 @@ const guides: Record<string, Guidance> = {
 		access:
 			'Teruskan atribut control ke input, select, atau textarea agar label dan pesan terbaca bersama isian.'
 	},
+	'rich-text-editor': {
+		parts: [
+			[
+				'Format',
+				'Pilih teks lalu cari nama font di Jenis huruf. Editor memuat font dari Google Fonts saat dipilih atau saat dokumen dibuka.'
+			],
+			[
+				'Struktur',
+				'Atur judul, perataan, spasi baris, dan daftar centang. Di layar kecil, buka Format lainnya untuk melihat semua alat.'
+			],
+			[
+				'Gambar',
+				'Klik Sisipkan gambar atau tempel dengan Ctrl/⌘ + V. Pilih gambar untuk mengatur posisi dan lebar, atau tarik sudutnya. Gambar lokal disimpan sebagai Base64 di HTML.'
+			],
+			[
+				'Nilai',
+				'Gunakan bind:value untuk membaca HTML atau name untuk mengirimnya melalui formulir.'
+			]
+		],
+		good: 'Gunakan untuk isi artikel yang membutuhkan subjudul dan daftar.',
+		avoid:
+			'Untuk jawaban pendek tanpa format, gunakan isian teks biasa. Sanitasi HTML dari pengguna sebelum menampilkannya kembali.',
+		access:
+			'Beri label yang menjelaskan isi editor. Gunakan Tab untuk menjangkau tombol dan Ctrl atau Command + B untuk menebalkan teks.'
+	},
 	'date-picker': {
 		parts: [
 			['Tanggal', 'Tampilkan tanggal terpilih dengan urutan hari, bulan, dan tahun.'],

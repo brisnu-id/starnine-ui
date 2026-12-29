@@ -61,6 +61,7 @@
 	/** Keyboard navigation skips disabled options. */
 	const enabled = $derived(groups.flatMap(([, items]) => items).filter((item) => !item.disabled));
 
+	const indices = $derived(new Map(enabled.map((option, index) => [option, index])));
 	function show() {
 		query = '';
 		if (!searchable) trigger?.focus();
@@ -122,7 +123,7 @@
 {/snippet}
 
 {#snippet item(option: Option)}
-	{@const index = enabled.indexOf(option)}
+	{@const index = indices.get(option) ?? -1}
 	<!-- svelte-ignore a11y_click_events_have_key_events (keyboard selection is handled by the focused combobox) -->
 	<li
 		class="nu-combobox-option"

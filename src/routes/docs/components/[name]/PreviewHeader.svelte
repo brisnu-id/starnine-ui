@@ -12,7 +12,7 @@
 </script>
 
 <div class="preview-header">
-	<h2 {id}>{title}</h2>
+	{#if title}<h2 {id}>{title}</h2>{/if}
 	<div class="actions">
 		{@render controls?.()}
 		<CopyButton text={prompt} label="Copy for AI" size="sm" enhanced>

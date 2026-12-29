@@ -8,6 +8,7 @@ const sources = import.meta.glob<string>(
 		'/src/lib/components/*.tsx',
 		'/src/lib/components/illustrations.js',
 		'/src/lib/components/dropdownMenu.ts',
+		'/src/lib/components/googleFonts.ts',
 		'/src/lib/swift/*.swift',
 		'/src/lib/kotlin/*.kt',
 		'/src/lib/effects/*.svelte',
@@ -84,6 +85,10 @@ export const components: Record<string, [string, string]> = {
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
 export const svelteComponents = {
+	'rich-text-editor': [
+		'RichTextEditor',
+		'Atur jenis huruf, warna, perataan, dan spasi paragraf. Tambahkan judul, daftar centang, tautan, dan kutipan.'
+	],
 	select: ['Select', 'Pilih satu opsi dari dropdown tanpa kolom pencarian.'],
 	'date-picker': [
 		'DatePicker',
@@ -127,6 +132,9 @@ const packages = (content: string) => [
 			.filter((name) => name !== 'svelte')
 	)
 ];
+
+const fontCatalog = lib('components/googleFonts.ts');
+const editorDependencies = packages(component('RichTextEditor').content);
 
 /** The effects whose file is in place: slug, Svelte file name, category, description. */
 export const ported = Object.entries(effects)
@@ -248,11 +256,14 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			[
 				component(svelte),
 				...(name === 'navbar' ? [component('Dropdown'), ...extras.dropdown.files] : []),
+				...(name === 'rich-text-editor'
+					? [component('Select'), component('Combobox'), fontCatalog]
+					: []),
 				...(name === 'select' ? [component('Combobox')] : []),
 				...(extras[name]?.files ?? []),
 				...styles
 			],
-			extras[name]?.dependencies
+			name === 'rich-text-editor' ? editorDependencies : extras[name]?.dependencies
 		)
 	),
 	item('texture', 'Texture', 'Lima pola geometris untuk latar.', [
@@ -294,12 +305,17 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 		[
 			...Object.values({ ...components, ...svelteComponents }).map(([svelte]) => component(svelte)),
 			component('Texture'),
+			fontCatalog,
 			...textureFiles,
 			...Object.values(extras).flatMap((extra) => extra.files),
 			...styles,
 			...fonts.files,
 			...brand
 		],
-		[...fonts.dependencies, ...Object.values(extras).flatMap((extra) => extra.dependencies)]
+		[
+			...editorDependencies,
+			...fonts.dependencies,
+			...Object.values(extras).flatMap((extra) => extra.dependencies)
+		]
 	)
 ]);

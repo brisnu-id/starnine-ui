@@ -31,7 +31,7 @@
 
 	const variants = ['badge', 'alert', 'logo', 'illustration', 'choice', 'dropdown'];
 	const title = $derived(
-		doc.name === 'avatar' ? 'Pratinjau' : variants.includes(doc.name) ? 'Variant' : 'Contoh'
+		doc.name === 'avatar' ? 'Pratinjau' : variants.includes(doc.name) ? 'Variant' : ''
 	);
 	const prompt = $derived(
 		[

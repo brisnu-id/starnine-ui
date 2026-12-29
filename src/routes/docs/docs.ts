@@ -188,6 +188,7 @@ const groups: [string, string[]][] = [
 			'form',
 			'field',
 			'date-picker',
+			'rich-text-editor',
 			'select',
 			'combobox',
 			'input-group',
