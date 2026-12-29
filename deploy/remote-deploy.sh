@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Skrip deploy sisi server untuk nuix (nui.nuwaira.id), diadaptasi dari asset-inventaris.
+# Skrip deploy sisi server untuk nuix (star9.nuwaira.id), diadaptasi dari asset-inventaris.
+# Direktori lama dipertahankan karena dipakai oleh forced command SSH dan PM2.
 # Dipasang di /home/deploy/srv/nui.nuwaira.id/bin/remote-deploy.sh sebagai forced command
 # di ~/.ssh/authorized_keys untuk key GitHub Actions:
 #   command="/home/deploy/srv/nui.nuwaira.id/bin/remote-deploy.sh",restrict ssh-ed25519 AAAA... gha-nuix

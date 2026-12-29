@@ -1,4 +1,4 @@
-name: Deploy nui.nuwaira.id
+name: Deploy star9.nuwaira.id
 
 on:
   push:
@@ -52,3 +52,8 @@ jobs:
           # forced command di server: hanya "deploy <sha>" | "rollback" | "status"
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             deploy@103.235.72.71 "deploy $GITHUB_SHA" < release.tgz
+
+      - name: Verify public registry URL
+        run: |
+          curl -fsS --retry 3 --max-time 20 https://star9.nuwaira.id/docs -o /tmp/star9-docs.html
+          grep -Fq 'https://star9.nuwaira.id/r/all-react.json' /tmp/star9-docs.html
