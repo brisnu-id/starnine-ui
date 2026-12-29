@@ -36,12 +36,12 @@ export interface Doc {
 const classes: Record<string, string> = {
 	alert: 'nu-alert + nu-alert-success | -info | -warning | -danger, judul: nu-alert-title',
 	avatar: 'nu-avatar, nu-avatar-group, data-size, data-tone, data-shape, data-status',
-	badge: 'nu-badge + nu-badge-success | -info | -cyan | -warning | -danger',
+	badge: 'nu-badge + nu-badge-success | -info | -cyan | -warning | -danger | -accent, data-size="sm|md|lg"',
 	button:
 		'nu-btn + nu-btn-primary | -accent | -outline | -ghost | -danger, ukuran: nu-btn-sm | nu-btn-lg',
 	combobox:
 		'nu-combobox, nu-combobox-list, nu-combobox-option (di HTML biasa: nu-input + <datalist>)',
-	card: 'nu-card, nu-card-header, nu-card-title, nu-card-body',
+	card: 'nu-card, nu-card-header, nu-card-title, nu-card-body, nu-card-footer',
 	dropdown: 'nu-dropdown, nu-dropdown-trigger, nu-dropdown-menu',
 	dialog: 'nu-dialog, nu-dialog-title, di elemen <dialog>',
 	'empty-state': 'nu-empty, nu-empty-title, nu-empty-description',

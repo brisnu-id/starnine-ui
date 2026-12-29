@@ -4,10 +4,11 @@
 	interface Props {
 		title?: string;
 		actions?: Snippet;
+		footer?: Snippet;
 		children: Snippet;
 	}
 
-	let { title, actions, children }: Props = $props();
+	let { title, actions, footer, children }: Props = $props();
 </script>
 
 <div class="nu-card">
@@ -18,4 +19,5 @@
 		</div>
 	{/if}
 	<div class="nu-card-body">{@render children()}</div>
+	{#if footer}<div class="nu-card-footer">{@render footer()}</div>{/if}
 </div>

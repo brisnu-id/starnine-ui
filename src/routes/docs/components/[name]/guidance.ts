@@ -174,6 +174,10 @@ const guides: Record<string, Guidance> = {
 		parts: [
 			['Label', 'Gunakan satu atau dua kata yang mudah dipindai.'],
 			['Warna', 'Pertahankan arti warna pada semua daftar.'],
+			[
+				'Ukuran',
+				'Gunakan sm di tabel padat, md (bawaan) di daftar, dan lg untuk menonjolkan status utama.'
+			],
 			['Posisi', 'Dekatkan status dengan objek yang dijelaskan.']
 		],
 		good: '“Diterima”, “Dikerjakan”, dan “Selesai” pada daftar tiket.',
@@ -196,7 +200,10 @@ const guides: Record<string, Guidance> = {
 		parts: [
 			['Judul', 'Kenalkan satu objek atau topik pada setiap kartu.'],
 			['Isi', 'Utamakan informasi yang dibutuhkan untuk mengambil keputusan.'],
-			['Tindakan', 'Tempatkan aksi yang berkaitan langsung dengan isi kartu.']
+			[
+				'Footer',
+				'Gunakan footer untuk menampilkan ringkasan atau tindakan yang berkaitan dengan isi kartu.'
+			]
 		],
 		good: 'Satu kartu untuk satu tiket dengan ringkasan dan tautan detail.',
 		avoid: 'Menyatukan beberapa tiket dan satu tombol tanpa objek yang jelas.',
@@ -350,7 +357,7 @@ export function guidance(name: string, category: string): Guidance {
 	return {
 		parts: [
 			['Penempatan', purpose],
-			['Pratinjau', 'Pilih Ulangi untuk menjalankan contoh dari awal.'],
+			['Pratinjau', 'Muat ulang halaman untuk menjalankan contoh dari awal.'],
 			['Implementasi', 'Buka tab Kode untuk menyalin contoh Svelte dan memeriksa dependensi.']
 		],
 		good: 'Batasi efek pada bagian yang membantu pengguna memahami halaman.',

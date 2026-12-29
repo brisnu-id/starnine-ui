@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import GuideFrame from '../GuideFrame.svelte';
 	import type { PageProps } from './$types';
+	import Card from '#lib/components/Card.svelte';
 	import HeroThumbnail from './HeroThumbnail.svelte';
 	import { categories, docs } from '../docs';
 
@@ -51,6 +52,10 @@
 										>
 											Simpan
 										</span>
+									</div>
+								{:else if doc.name === 'card'}
+									<div class="w-[90%] max-w-80">
+										<Card title="Aduan saya">Akses Persuratan terkunci</Card>
 									</div>
 								{:else if doc.name === 'hero-section'}
 									<div class="w-[90%] max-w-80">

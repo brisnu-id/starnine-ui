@@ -318,11 +318,7 @@ test('Date Picker lets visitors change month, select a date and copy its Svelte 
 		'12 / 01 / 2027'
 	);
 	await expect(preview.getByRole('group', { name: 'Kalender' })).toBeHidden();
-	await preview.getByRole('button', { name: 'Ulangi' }).click();
-	await expect(preview.getByRole('button', { name: '18 Desember 2026' })).toHaveAttribute(
-		'aria-pressed',
-		'true'
-	);
+	await expect(preview.getByRole('button', { name: 'Ulangi' })).toHaveCount(0);
 	await page.getByRole('tab', { name: 'Kode' }).click();
 	await expect(page.getByLabel('Framework')).toHaveValue('Svelte');
 	await expect(page.locator('#pasang pre')).toContainText('/r/date-picker.json');

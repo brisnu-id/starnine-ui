@@ -79,20 +79,6 @@ export const playgrounds: Record<string, Playground> = {
 		],
 		{ variant: 'primary', text: 'Simpan', loading: false, disabled: false }
 	),
-	badge: simple(
-		'Badge',
-		[
-			{
-				prop: 'tone',
-				label: 'Nada',
-				type: 'select',
-				options: ['neutral', 'cyan', ...tones, 'accent'],
-				omit: 'neutral'
-			},
-			text('text', 'Teks')
-		],
-		{ tone: 'success', text: 'Selesai' }
-	),
 	alert: simple(
 		'Alert',
 		[

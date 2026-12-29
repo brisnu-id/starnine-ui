@@ -26,7 +26,6 @@
 		<img src="/effects/demo/day-landscape.webp" alt="Lanskap pagi hari" />
 	</RefineFrame>
 	<div class="nu-actions">
-		<button type="button" class="nu-btn nu-btn-outline" onclick={walk}>Ulangi</button>
 		<button type="button" class="nu-btn nu-btn-outline" onclick={() => (status = 'error')}>Gagal</button>
 	</div>
 </div>

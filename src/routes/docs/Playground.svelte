@@ -1,7 +1,6 @@
 <script lang="ts">
 	import {
 		Alert,
-		Badge,
 		Button,
 		Card,
 		Dialog,
@@ -21,9 +20,7 @@
 	const text = $derived(String(values.text ?? ''));
 </script>
 
-{#if name === 'badge'}
-	<Badge tone={values.tone}>{text}</Badge>
-{:else if name === 'alert'}
+{#if name === 'alert'}
 	<div class="w-full max-w-md">
 		<Alert tone={values.tone} title={values.title || undefined}>{text}</Alert>
 	</div>

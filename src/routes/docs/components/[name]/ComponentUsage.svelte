@@ -26,7 +26,6 @@
 	const Preview = $derived(previews[`../../examples/${doc.name}.svelte`]);
 	const playground = $derived(playgrounds[doc.name]);
 	const guide = $derived(guidance(doc.name, category));
-	let replay = $state(0);
 	let editing = $state(false);
 
 	const variants = ['badge', 'alert', 'logo', 'illustration', 'choice', 'dropdown'];
@@ -66,13 +65,6 @@
 	<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview-panel">
 		<PreviewHeader {title} {prompt}>
 			{#snippet controls()}
-				{#if doc.name !== 'navbar' && doc.name !== 'dropdown'}
-					<button class="tool" aria-label="Ulangi" title="Ulangi" onclick={() => replay++}>
-						<GuideIcon path="M3 11a9 9 0 1 1 2 7M3 4v7h7" size={16} />{#if !playground}<span>
-								Ulangi
-							</span>{/if}
-					</button>
-				{/if}
 				{#if playground}
 					<button
 						class="tool"
@@ -91,25 +83,23 @@
 				{/if}
 			{/snippet}
 		</PreviewHeader>
-		{#key replay}
-			<div class="demo switch-in" class:effect={doc.effect}>
-				{#if doc.effect}
-					{#if browser}
-						{#await effects[`../../effects/${doc.name}.svelte`]()}
-							<span role="status">Memuat contoh…</span>
-						{:then Effect}
-							<Effect />
-						{:catch}
-							<p>Contoh gagal dimuat. Pilih Ulangi untuk mencoba lagi.</p>
-						{/await}
-					{/if}
-				{:else if playground && editing}
-					<Playground name={doc.name} {values} />
-				{:else}
-					<Preview />
+		<div class="demo switch-in" class:effect={doc.effect}>
+			{#if doc.effect}
+				{#if browser}
+					{#await effects[`../../effects/${doc.name}.svelte`]()}
+						<span role="status">Memuat contoh…</span>
+					{:then Effect}
+						<Effect />
+					{:catch}
+						<p>Contoh gagal dimuat. Muat ulang halaman untuk mencoba lagi.</p>
+					{/await}
 				{/if}
-			</div>
-		{/key}
+			{:else if playground && editing}
+				<Playground name={doc.name} {values} />
+			{:else}
+				<Preview />
+			{/if}
+		</div>
 	</section>
 	{#if playground}
 		<div id="pengaturan" hidden={!editing}>
