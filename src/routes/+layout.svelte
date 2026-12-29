@@ -47,7 +47,7 @@
 			...(guide ? [{ href: '/', label: 'Beranda', active: false } as const] : []),
 			{
 				href: '/docs',
-				label: home || guide ? 'Dokumentasi' : 'Docs',
+				label: home ? 'Mulai' : guide ? 'Dokumentasi' : 'Docs',
 				active: path.startsWith(resolve('/docs')) && !inComponents
 			},
 			{ href: '/docs/components', label: 'Komponen', active: inComponents },
@@ -86,7 +86,7 @@
 	>
 		<div class="mx-auto flex h-16 max-w-4xl items-center justify-between lg:max-w-[75rem]">
 			<a class="flex [&>.nu-logo]:text-lg" href={resolve('/')}>
-				<Logo color={home ? 'white' : 'brand'} size={home ? 42 : guide ? 38 : 40} />
+				<Logo size={home ? 42 : guide ? 38 : 40} />
 			</a>
 			<nav class="mr-6 ml-auto hidden gap-6 md:flex" aria-label="Utama">
 				{#each links as link (link.href)}
@@ -105,7 +105,7 @@
 					</a>{/if}
 				<CommandPalette
 					docs={data.navigationDocs}
-					placeholder={guide ? 'Cari dokumentasi' : undefined}
+					placeholder={home || guide ? 'Cari dokumentasi' : undefined}
 				/>
 				{#if guide}
 					<a
@@ -300,61 +300,77 @@
 	}
 	header.home {
 		position: relative;
-		background: #073b32;
-		color: white;
-		border: none;
-		padding: 0;
+		background: white;
+		color: #111412;
+		padding: 0 max(20px, 4.444vw);
+		border-color: #e8e8e8;
 	}
 	.home > div {
-		height: 86px;
-		max-width: 84rem;
-		padding-inline: clamp(20px, 5vw, 48px);
+		height: 83px;
+		max-width: 1312px;
 		font-weight: 500;
-	}
-	.home > div::after {
-		content: '';
-		position: absolute;
-		bottom: 0;
-		left: 50%;
-		transform: translateX(-50%);
-		width: min(1248px, 100% - 40px);
-		border-bottom: 1px solid #2a584d;
+		letter-spacing: -0.018em;
 	}
 	.home :global(.nu-logo) {
 		font-size: 23px;
 		letter-spacing: -0.055em;
+		gap: 10px;
 	}
 	.home nav {
-		margin-inline: auto;
-		gap: clamp(18px, 3vw, 46px);
+		margin: 0 auto 0 min(7vw, 101px);
+		gap: min(3.125vw, 45px);
 	}
 	.home nav a {
 		font: inherit;
-		letter-spacing: -0.018em;
+		letter-spacing: inherit;
 		text-transform: none;
-		color: white;
+		color: inherit;
 	}
 	.home a:hover,
 	.home nav a:hover {
-		color: #baf79f;
+		color: #0c6e49;
 	}
-	.home :global(button[aria-label='Cari di situs']),
-	.home button {
-		width: 40px;
-		height: 40px;
-		padding: 0;
-		justify-content: center;
-		background: transparent;
-		border: 0;
-		color: white;
+	.home > div > div > a {
+		order: 1;
+		margin-left: min(4.55vw, 66px);
 	}
-	.home :global(button[aria-label='Cari di situs'] :is(span, kbd)) {
-		display: none;
+	.home :global(button[aria-label='Cari di situs']) {
+		background: #f8faf9;
+		border-radius: 4px;
+		color: #383838;
+	}
+	.home :global(kbd) {
+		border: none;
+		background: none;
+		box-shadow: none;
+	}
+	@media (min-width: 1100px) {
+		.home :global(button[aria-label='Cari di situs']) {
+			width: 228px;
+			height: 42px;
+		}
+	}
+	@media (max-width: 1099px) {
+		.home nav {
+			margin-inline: auto;
+			gap: 2vw;
+		}
+		.home > div > div > a {
+			margin-left: 1vw;
+		}
+		.home :global(button[aria-label='Cari di situs']) {
+			width: 40px;
+			padding: 0;
+			justify-content: center;
+		}
+		.home :global(button[aria-label='Cari di situs'] :is(span, kbd)) {
+			display: none;
+		}
 	}
 	@media (max-width: 950px) {
 		.home > div {
+			height: 71px;
 			font-size: 14px;
-			height: 72px;
 		}
 		.home :global(.nu-logo) {
 			font-size: 18px;

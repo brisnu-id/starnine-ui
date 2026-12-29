@@ -1,513 +1,463 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { Logo } from '#lib';
-	import ProductGallery from './ProductGallery.svelte';
-	import DeadlinePicker from './DeadlinePicker.svelte';
-	const github = 'https://github.com/pradityaaldi/nuix';
+	import ComponentShowcase from './ComponentShowcase.svelte';
+
+	const resources = [
+		{ label: 'Dokumentasi', image: 'docs', href: resolve('/docs') },
+		{ label: 'Komponen', image: 'components', href: resolve('/docs/components') },
+		{
+			label: 'Date Picker',
+			image: 'date',
+			href: resolve('/docs/components/[name]', { name: 'date-picker' })
+		}
+	];
 </script>
 
 <svelte:head><title>Star 9 UI — Sistem Desain Web dan Mobile</title></svelte:head>
+
 <main>
-	<section class="hero">
-		{#each ['left', 'right'] as side (side)}
-			<div class="orbits {side}" aria-hidden="true">
-				{#each [155, 224, 293, 362, 431, 500] as radius, index (radius)}
-					<div class="orbit-line" style:width={radius * 2 + 'px'} style:--index={index}></div>
-				{/each}
-				<span class="star large"><Logo size={38} wordmark={false} color="white" /></span>
-				<span class="star small"><Logo size={20} wordmark={false} color="white" /></span>
-				<span class="star medium"><Logo size={24} wordmark={false} color="white" /></span>
-				<span class="spark"></span>
-			</div>
-		{/each}
-		<div class="nu-container relative">
-			<p class="label">SISTEM DESAIN &nbsp; / &nbsp; WEB + MOBILE</p>
-			<h1>Bangun Produk Digital <span>Dengan Star 9 UI.</span></h1>
-			<p class="intro">Rangkai komponen siap pakai untuk aplikasi web, iOS, dan Android.</p>
-			<div class="actions">
-				<a href={resolve('/docs')}>Mulai sekarang <span>→</span></a>
-				<a href={resolve('/docs/components')}>Lihat komponen <span>→</span></a>
-			</div>
-		</div>
-	</section>
-	<div class="nu-container">
-		<div class="deck"><ProductGallery /></div>
-		<section id="date-picker" class="demo">
-			<div class="copy">
-				<h2>Atur Tenggat Tugas.</h2>
-				<p class="description">
-					Gunakan Date Picker untuk menentukan tenggat tugas, jadwal rapat, atau tanggal rilis. Klik
-					kolom tanggal untuk mencoba kalender.
+	<div class="wrap">
+		<section class="hero">
+			<div>
+				<h1><span>Ribuan Ide.</span> <span>Satu Bahasa.</span></h1>
+				<p>
+					Dari desain hingga kode, gunakan komponen yang sama untuk membangun situs web dan
+					aplikasi.
 				</p>
-				<details>
-					<summary>Buka panduan Date Picker &nbsp; →</summary>
-					<p>
-						Klik panah untuk berpindah bulan, lalu pilih tanggal. Gunakan Tab untuk berpindah
-						tombol, Enter untuk memilih, atau Esc untuk menutup kalender.
-						<a
-							class="mt-3 block underline underline-offset-4"
-							href={resolve('/docs/components/[name]', { name: 'date-picker' })}
+				<div class="actions">
+					<a class="start" href={resolve('/docs')}>
+						Mulai sekarang
+						<svg
+							width="20"
+							height="20"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
 						>
-							Lihat dokumentasi Date Picker →
-						</a>
-					</p>
-				</details>
-				<div class="other">
-					<p class="label">KOMPONEN LAIN</p>
-					<div class="flex flex-wrap justify-between gap-5">
-						{#each ['button', 'dialog', 'field', 'combobox'] as name (name)}
-							<a class="capitalize" href={resolve('/docs/components/[name]', { name })}>{name}</a>
-						{/each}
-					</div>
+							<path d="M3 12H21M14 5L21 12L14 19" />
+						</svg>
+					</a>
+					<a href={resolve('/docs/components')}>Lihat komponen</a>
 				</div>
 			</div>
-			<DeadlinePicker />
+			<picture>
+				<source media="(prefers-reduced-motion: reduce)" srcset="/landing/design-code.svg#still" />
+				<img
+					src="/landing/design-code.svg"
+					width="656"
+					height="544"
+					fetchpriority="high"
+					alt="Desain tombol Daftar dan kode React untuk komponen yang sama"
+				/>
+			</picture>
 		</section>
-		<section class="brand">
-			<div class="flex flex-wrap items-baseline justify-between gap-3">
-				<h2>Identitas Visual Star 9 UI</h2>
-				<a class="more" href={resolve('/brand')}>Buka brand kit ↗</a>
+		<section>
+			<h2>Satu desain,<br />beragam layar.</h2>
+			<div class="gallery">
+				<img
+					src="/landing/desktop.webp"
+					width="757"
+					height="447"
+					alt="Dokumentasi Star 9 UI di desktop"
+				/>
+				<img
+					src="/landing/report.webp"
+					width="527"
+					height="447"
+					alt="Grafik laporan dan status aduan"
+				/>
+				<img src="/landing/mobile.webp" width="348" height="447" alt="Formulir aduan di ponsel" />
+				<img src="/landing/calendar.webp" width="936" height="447" alt="Dokumentasi Date Picker" />
 			</div>
-			<div class="tiles">
-				<a href="{resolve('/brand')}#logo">
-					<div class="logo"><Logo wordmark={false} size={112} color="white" /></div>
-					Logo<span>↗</span>
-				</a>
-				<a href="{resolve('/brand')}#tipografi">
-					<div class="type"><strong>Aa</strong>Sora &nbsp; / &nbsp; Geist</div>
-					Tipografi<span>↗</span>
-				</a>
-				<a href="{resolve('/brand')}#warna">
-					<div class="palette">
-						{#each ['#ddf8e8', '#a1eac5', '#5fdaa0', '#19b378', '#0c6e49', '#073b32'] as color (color)}<i
-								style:background={color}
-							></i>{/each}
-					</div>
-					Warna<span>↗</span>
-				</a>
+		</section>
+		<section id="date-picker">
+			<h2>Dari komponen sederhana<br />ke formulir lengkap.</h2>
+			<ComponentShowcase />
+		</section>
+		<section>
+			<h2>Identitas yang konsisten<br />di setiap layanan.</h2>
+			<div class="brand">
+				<div>
+					<p>
+						Warna, tipografi, dan jarak yang sama membuat layanan NU mudah dikenali di web, iOS, dan
+						Android.
+					</p>
+					<img src="/landing/type.svg" width="492" height="389" alt="Tipografi Sora SemiBold" />
+				</div>
+				<img src="/landing/palette.svg" width="788" height="546" alt="Palet warna Star 9 UI" />
+				<img
+					src="/landing/grid.svg"
+					width="1312"
+					height="394"
+					alt="Grid 12 kolom dengan jarak 20 piksel dan margin 84 piksel"
+				/>
+			</div>
+		</section>
+		<section>
+			<h2>Mulai membangun<br />dengan Star 9 UI.</h2>
+			<div class="resources">
+				{#each resources as resource (resource.label)}
+					<a href={resource.href}>
+						<img
+							src="/landing/{resource.image}.svg"
+							width="418"
+							height="282"
+							alt=""
+						/>{resource.label}<span aria-hidden="true">→</span>
+					</a>
+				{/each}
 			</div>
 		</section>
 	</div>
 </main>
 <footer>
-	<div class="nu-container">
+	<div class="wrap">
 		<div class="links">
-			<a href={resolve('/')}><Logo color="white" size={45} /></a>
+			<a href={resolve('/')}><Logo color="white" size={44} /></a>
 			<a href={resolve('/docs')}>Dokumentasi</a>
-			<a href={resolve('/docs/components')}>Komponen</a><a href={github}>GitHub ↗</a>
+			<a href={resolve('/brand')}>Brand kit</a>
+			<a href="https://github.com/pradityaaldi/nuix">GitHub ↗</a>
 		</div>
-		<p>Sistem desain untuk membangun produk digital lintas platform.</p>
-		<div class="flex justify-between text-[15px]">
-			<span>© 2026 Star 9 UI</span><a href="#top">Kembali ke atas ↑</a>
-		</div>
+		<p>Sistem desain untuk layanan digital Nahdlatul Ulama.</p>
+		<div class="bottom">© 2026 Star 9 UI <a href="#top">Kembali ke atas ↑</a></div>
 	</div>
 </footer>
 
 <style>
-	main,
-	footer {
-		--pine: #073b32;
-		--lime: #baf79f;
-		--link: #0c6e49;
-		letter-spacing: -0.018em;
+	.wrap {
+		width: min(1312px, 100% - max(40px, 8.8889vw));
+		margin: auto;
 	}
-	.hero,
-	footer,
-	.logo {
-		background: var(--pine);
-		color: white;
+	main {
+		color: #111412;
+		background: white;
+		padding-bottom: 107px;
+		overflow: hidden;
+	}
+	main .wrap {
+		position: relative;
+		isolation: isolate;
+	}
+	main .wrap::before {
+		content: '';
+		position: absolute;
+		inset: 0 -64px -106px;
+		z-index: -1;
+		background:
+			url('/landing/motif.svg') -265px 46px,
+			url('/landing/motif.svg') 345px 1086px,
+			url('/landing/motif.svg') -265px 2126px,
+			url('/landing/motif.svg') 345px 3166px,
+			url('/landing/motif.svg') -265px 4206px;
+		background-repeat: no-repeat;
 	}
 	.hero {
-		position: relative;
-		overflow: hidden;
-		text-align: center;
-		padding: 65px 0 359px;
-	}
-	.orbits {
-		position: absolute;
-		top: 389px;
-		left: calc(50% - 750px);
-		pointer-events: none;
-		--phase: 0s;
-	}
-	.right {
-		left: calc(50% + 750px);
-		transform: rotate(180deg);
-		--phase: -5s;
-	}
-	.orbit-line {
-		position: absolute;
-		transform: translate(-50%, -50%);
-		aspect-ratio: 1;
-		border: 1px solid #27644f;
-		border-radius: 50%;
-		opacity: 0.55;
-	}
-	.star,
-	.spark {
-		position: absolute;
 		display: grid;
-		place-items: center;
-		opacity: 0.55;
-		/* Rotate about the common center, then move out to the matching ring. */
-		transform: rotate(var(--angle)) translateX(var(--radius)) translate(-50%, -50%);
-		transform-origin: 0 0;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		padding-block: min(4.583vw, 66px);
+		background: white;
+		box-shadow: 0 0 0 100vmax white;
+		clip-path: inset(0 -100vmax);
 	}
-	.large {
-		--radius: 224px;
-		--angle: -52deg;
-		--arc: 12deg;
-		--period: 11s;
-	}
-	.small {
-		--radius: 293px;
-		--angle: 8deg;
-		--arc: -16deg;
-		--period: 14s;
-	}
-	.medium {
-		--radius: 155px;
-		--angle: 48deg;
-		--arc: 18deg;
-		--period: 9s;
-	}
-	.spark {
-		--radius: 431px;
-		--angle: -47deg;
-		--arc: 12deg;
-		--period: 12s;
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--lime);
-		box-shadow: 0 0 12px #baf79f99;
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.orbit-line {
-			animation: ripple 9s ease-in-out infinite;
-			animation-delay: calc(var(--phase) - 9s + var(--index) * 0.85s);
+	@media (min-width: 961px) {
+		.hero > div {
+			padding-bottom: min(3.61vw, 52px);
 		}
-		.star,
-		.spark {
-			animation: orbit var(--period) ease-in-out calc(var(--phase) - 4s) infinite alternate;
+		.actions a {
+			min-width: 178px;
 		}
-		.small,
-		.spark {
-			animation-direction: alternate-reverse;
+		.actions .start {
+			width: 196px;
+			padding-inline: 18px;
 		}
 	}
-	@keyframes ripple {
-		0%,
-		100% {
-			opacity: 0.18;
-		}
-		42% {
-			opacity: 0.67;
-		}
-	}
-	@keyframes orbit {
-		from {
-			transform: rotate(calc(var(--angle) - var(--arc))) translateX(var(--radius))
-				translate(-50%, -50%);
-		}
-		to {
-			transform: rotate(calc(var(--angle) + var(--arc))) translateX(var(--radius))
-				translate(-50%, -50%);
-		}
-	}
-	.label {
-		font: 500 13px/20px var(--nu-font-mono);
-		letter-spacing: 1px;
-		color: var(--link);
-	}
-	.hero .label {
-		color: var(--lime);
-		font-size: 14px;
-		letter-spacing: 1.5px;
-	}
-	h1,
-	h2,
-	.type strong {
-		font: 600 clamp(46px, 5.28vw, 76px)/1.12 var(--nu-font-heading);
-		letter-spacing: -0.063em;
+	.hero img {
+		width: 100%;
+		height: auto;
 	}
 	h1 {
-		margin: 30px auto 34px;
+		font-size: min(6.32vw, 91px);
+		line-height: 1.033;
+		font-weight: 800;
+		letter-spacing: -0.064em;
+		margin-left: -0.022em;
 	}
 	h1 span {
 		display: block;
-		color: var(--lime);
 	}
-	.intro {
-		font-size: 21px;
-		color: #d7eae1;
-		line-height: 26px;
+	h1 span:last-child {
+		color: #08794e;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		h1 span,
+		.hero p,
+		.actions {
+			animation: hero-enter 560ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+		}
+		h1 span:last-child {
+			animation-delay: 80ms;
+		}
+		.hero p {
+			animation-delay: 150ms;
+		}
+		.actions {
+			animation-delay: 210ms;
+		}
+		.actions:focus-within {
+			animation: none;
+		}
+	}
+	@keyframes hero-enter {
+		from {
+			opacity: 0;
+			transform: translateY(18px);
+		}
+	}
+	.hero p {
+		font-size: clamp(16px, 1.389vw, 20px);
+		line-height: 1.5;
+		letter-spacing: -0.02em;
+		color: #46534c;
+		max-width: min(26em, 93%);
+		margin: min(2.29vw, 33px) 0 min(2.92vw, 42px);
 	}
 	.actions {
 		display: flex;
-		justify-content: center;
 		gap: 14px;
-		margin-top: 46px;
 	}
 	.actions a {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0 20px;
-		min-width: 210px;
-		height: 50px;
-		border: 1px solid #74998c;
-		border-radius: 4px;
-		font-weight: 500;
-	}
-	.actions span {
-		font-size: 22px;
-	}
-	.actions a:first-child {
-		background: var(--lime);
-		color: var(--pine);
-		border-color: transparent;
-	}
-	.actions a:hover {
-		background: white;
-		color: var(--pine);
-	}
-	.deck {
-		margin-top: -214px;
-	}
-	.demo {
-		margin: 98px auto;
-		display: grid;
-		grid-template-columns: 38% 54.5%;
-		justify-content: space-between;
-		align-items: center;
-	}
-	h2 {
-		font-size: clamp(30px, 3vw, 43px);
-		letter-spacing: -0.058em;
-		line-height: 1.26;
-	}
-	.description {
-		color: #525252;
-		font-size: 20px;
-		line-height: 1.55;
-		margin-top: 24px;
-	}
-	summary,
-	.more {
-		color: var(--link);
-		font-weight: 600;
-		font-size: 17px;
-	}
-	summary {
-		list-style: none;
-		cursor: pointer;
-		margin: 35px 0 0;
-	}
-	details p {
-		margin-top: 14px;
-	}
-	.other,
-	.brand {
-		border-top: 1px solid #dfe7e2;
-	}
-	.other {
-		margin-top: 60px;
-		padding-top: 27px;
-		font-size: 17px;
-		font-weight: 500;
-	}
-	.other .label {
-		color: #686868;
-		margin-bottom: 20px;
-	}
-	.brand {
-		padding: 58px 0 100px;
-	}
-	.tiles {
-		margin-top: 47px;
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 24px;
-		font-size: 18px;
-		font-weight: 600;
-	}
-	.tiles a > div {
-		display: flex;
+		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		aspect-ratio: 400/211;
-		border-radius: 4px;
-		margin-bottom: 19px;
-	}
-	.tiles span {
-		float: right;
-		font-size: 20px;
-	}
-	.palette {
-		background: #f5f8f6;
-		gap: 1%;
-	}
-	.palette i {
-		width: 13.25%;
-		height: 54%;
-		border-radius: 4px;
-	}
-	.type {
-		flex-direction: column;
-		color: var(--pine);
-		background: #ddf8e8;
-		font: 500 15px var(--nu-font-mono);
-		gap: 10px;
-	}
-	.type strong {
-		font-size: min(7.5vw, 107px);
-	}
-	footer {
-		padding: 51px 0 39px;
-	}
-	.links {
-		display: flex;
-		align-items: center;
-		gap: 70px;
+		gap: 16px;
+		height: 54px;
+		padding: 0 clamp(12px, 1.8vw, 26px);
+		border-radius: 6px;
+		border: 1px solid #11141240;
 		font-weight: 500;
+		letter-spacing: -0.02em;
 	}
-	.links :global(.nu-logo) {
-		font-size: 25px;
-		letter-spacing: -0.055em;
+	.actions a:hover {
+		background: #e9fbf3;
 	}
-	.links a:first-child {
-		margin-right: auto;
-		display: flex;
+	.actions .start {
+		background: #111412;
+		color: white;
 	}
-	.links a:last-child {
-		margin-left: 80px;
-	}
-	footer p {
-		margin: 19px 0 29px;
-		border-bottom: 1px solid #396157;
-		padding-bottom: 38px;
-		color: #d0e7db;
-	}
-	footer a:hover,
-	.other a:hover,
-	summary:hover,
-	.brand a:hover {
-		text-decoration: underline;
-		text-underline-offset: 4px;
+	.actions .start:hover {
+		background: #0c6e49;
 	}
 	@media (max-width: 960px) {
-		.demo {
-			grid-template-columns: 44% 52%;
+		.actions {
+			gap: 10px;
+			font-size: 14px;
+		}
+		.actions a {
+			height: 48px;
+			gap: 6px;
+			padding: 0 10px;
+		}
+	}
+	h2 {
+		font-size: clamp(29px, 3.61111vw, 52px);
+		line-height: 1.076923;
+		letter-spacing: -0.051923em;
+		margin-bottom: min(4.58333vw, 66px);
+	}
+	section:nth-child(n + 3) {
+		margin-top: min(9.236vw, 133px);
+	}
+	section:nth-child(4) {
+		margin-top: min(8.8889vw, 128px);
+	}
+	section:nth-child(5) {
+		margin-top: min(8.4722vw, 122px);
+	}
+	.gallery {
+		display: grid;
+		grid-template-columns: 348fr 381fr 527fr;
+		gap: min(1.94444vw, 28px);
+	}
+	.gallery img:first-child,
+	.gallery img:last-child {
+		grid-column: span 2;
+	}
+	img {
+		width: 100%;
+		height: auto;
+	}
+	.brand {
+		display: grid;
+		grid-template-columns: 492fr 788fr;
+		gap: min(2.222vw, 32px);
+	}
+	.brand div {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding-top: 4px;
+	}
+	.brand p {
+		max-width: 479px;
+		font-size: min(1.59722vw, 23px);
+		line-height: 1.47826;
+		letter-spacing: -0.2px;
+		color: #525252;
+	}
+	.brand > img:last-child {
+		grid-column: 1/-1;
+	}
+	.resources {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2.21%;
+		font-size: 23px;
+		font-weight: 500;
+		letter-spacing: -0.018em;
+		line-height: 30px;
+	}
+	.resources img {
+		margin-bottom: 26px;
+	}
+	.resources span {
+		float: right;
+		font-size: 30px;
+	}
+	.resources a:hover {
+		color: #0c6e49;
+	}
+	footer {
+		background: #111412;
+		color: white;
+		padding: 56px 0 41px;
+		font-weight: 500;
+		letter-spacing: -0.018em;
+	}
+	.links,
+	.bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.links {
+		font-size: 17px;
+		padding-right: 4.26%;
+	}
+	.links a:first-child {
+		display: flex;
+		margin-right: 46%;
+	}
+	.links :global(.nu-logo) {
+		font-size: 27px;
+		letter-spacing: -0.055em;
+		gap: 13px;
+	}
+	footer a:hover {
+		color: #b4f0cb;
+	}
+	footer p {
+		font-size: 18px;
+		line-height: 28px;
+		color: #dedfde;
+		margin: 25px 0 58px;
+		font-weight: 400;
+		letter-spacing: -0.2px;
+	}
+	.bottom {
+		border-top: 1px solid #404340;
+		padding-top: 32px;
+		font-size: 15px;
+		line-height: 20px;
+	}
+	@media (max-width: 1100px) {
+		.links a:first-child {
+			margin-right: auto;
 		}
 		.links {
 			gap: 30px;
+			padding: 0;
 		}
-		.links a:last-child {
-			margin: 0;
-		}
-		.orbits {
-			left: -352px;
-			top: 220px;
-		}
-		.small {
-			--radius: 362px;
-			--angle: 0deg;
-			--arc: 10deg;
-			opacity: 0.34;
-		}
-		.spark {
-			--angle: -31deg;
-			--arc: 4deg;
-		}
-		.right {
-			left: auto;
-			right: -352px;
-		}
-		.description {
-			font-size: 17px;
+		.resources {
+			font-size: 19px;
 		}
 	}
 	@media (max-width: 760px) {
-		.hero {
-			padding: 54px 0 calc(17vw + 94px);
+		main {
+			padding-bottom: 70px;
 		}
-		.hero .label {
-			font-size: 11px;
+		.hero {
+			grid-template-columns: 1fr;
+			gap: 36px;
+			padding: 44px 0;
 		}
 		h1 {
-			font-size: clamp(26px, 8.25vw, 52px);
-			margin: 24px auto;
+			font-size: min(14.5vw, 76px);
 		}
-		.intro {
-			font-size: 16px;
-			line-height: 1.55;
-			max-width: 410px;
-			margin: auto;
+		.hero p {
+			margin: 22px 0 26px;
+			max-width: 32em;
 		}
 		.actions {
-			margin-top: 28px;
-			gap: 8px;
+			flex-wrap: wrap;
+			font-size: clamp(13px, 3.75vw, 16px);
 		}
 		.actions a {
-			min-width: 0;
-			gap: 10px;
-			padding: 0 12px;
-			height: 46px;
-			font-size: 14px;
+			padding-inline: clamp(6px, 3vw, 20px);
 		}
-		.deck {
-			margin-top: -17vw;
+		h2 {
+			font-size: clamp(26px, 6.6vw, 40px);
+			margin-bottom: 32px;
 		}
-		.demo {
-			display: flex;
-			flex-direction: column;
-			align-items: stretch;
-			gap: 34px;
-			margin: 72px 0 60px;
+		section:nth-child(n + 3) {
+			margin-top: 72px;
 		}
-		.description,
-		summary,
-		.other {
-			margin-top: 20px;
+		.gallery {
+			grid-template-columns: 348fr 527fr;
+			gap: 12px;
 		}
-		.other {
-			padding-top: 18px;
-			font-size: 15px;
+		.gallery img:nth-child(2) {
+			grid-area: 2/2;
+			height: 100%;
+			object-fit: cover;
 		}
-		.brand {
-			padding: 40px 0 60px;
-		}
-		.tiles {
+		.brand,
+		.resources {
 			grid-template-columns: 1fr;
-			margin: 28px auto 0;
-			max-width: 430px;
+			gap: 20px;
 		}
-		.tiles a > div {
-			margin-bottom: 10px;
+		.brand p {
+			font-size: 18px;
+			margin-bottom: 24px;
 		}
-		.type strong {
-			font-size: 84px;
+		.brand div {
+			padding: 0;
+		}
+		.resources {
+			gap: 32px;
+		}
+		.resources img {
+			margin-bottom: 12px;
 		}
 		.links {
 			flex-wrap: wrap;
-			gap: 18px;
-			font-size: 14px;
+			gap: 20px;
+			font-size: 15px;
 		}
 		.links a:first-child {
 			width: 100%;
 		}
-		footer {
-			padding: 35px 0;
-		}
-	}
-	@media (max-width: 370px) {
-		.actions a {
-			padding: 0 8px;
-			gap: 4px;
-		}
-		.actions span {
+		footer p {
 			font-size: 16px;
+			margin-bottom: 36px;
+		}
+		.bottom {
+			font-size: 13px;
 		}
 	}
 </style>
