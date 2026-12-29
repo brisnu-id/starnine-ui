@@ -56,7 +56,7 @@
 						width="656"
 						height="544"
 						fetchpriority="high"
-						alt="Proses desain landing page Star 9 UI dan penulisan kode React"
+						alt="Proses desain tampilan mobile Star 9 UI dan penulisan kode React"
 					/>
 				</picture>
 				<HeroDemo />

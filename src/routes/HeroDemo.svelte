@@ -12,34 +12,36 @@
 	] as const;
 
 	// Each edit is a single gesture in artboard coordinates.
-	const page = { focus: 162, top: 168, zoom: 0.89 };
-	const nav = { focus: 162, top: 86, zoom: 1.08 };
-	const hero = { focus: 162, top: 143, zoom: 1.12 };
-	const typography = { focus: 112, top: 128, zoom: 1.86 };
-	const button = { focus: 100, top: 159, zoom: 2.12 };
-	const cards = { focus: 162, top: 245, zoom: 1.12 };
+	const page = { focus: 195, top: 422, zoom: 0.35 };
+	const nav = { focus: 195, top: 142, zoom: 0.76 };
+	const hero = { focus: 195, top: 338, zoom: 0.65 };
+	const typography = { focus: 184, top: 365, zoom: 1.04 };
+	const button = { focus: 195, top: 435, zoom: 0.94 };
+	const cards = { focus: 195, top: 672, zoom: 0.8 };
+	const cardGap = 12;
+	const rowHeight = 72 + cardGap;
 	const edits = [
-		{ name: 'Desktop', tool: 'frame', x: 30, y: 40, w: 264, h: 256, camera: page },
-		{ name: 'Logo', tool: 'component', x: 41, y: 51, w: 84, h: 20, camera: nav },
-		{ name: 'Menu', tool: 'text', x: 160, y: 54, w: 57, h: 13, camera: nav },
-		{ name: 'Button', tool: 'component', x: 235, y: 51, w: 46, h: 20, camera: nav },
-		{ name: 'Hero', tool: 'frame', x: 38, y: 82, w: 248, h: 124, camera: hero },
-		{ name: 'Illustration', tool: 'component', x: 172, y: 102, w: 108, h: 86, camera: hero },
-		{ name: 'Heading', tool: 'text', x: 52, y: 102, w: 62, h: 28, camera: typography },
-		{ name: 'Subtitle', tool: 'text', x: 52, y: 133, w: 115, h: 13, camera: typography },
-		{ name: 'Button', tool: 'rect', x: 52, y: 164, w: 80, h: 26, camera: button },
-		{ name: 'Label', tool: 'text', x: 61, y: 170, w: 62, h: 14, camera: button },
-		{ name: 'Card', tool: 'component', x: 38, y: 214, w: 80, h: 74, camera: cards },
-		{ name: 'Card', tool: 'copy', x: 122, y: 214, w: 80, h: 74, camera: cards },
-		{ name: 'Card', tool: 'copy', x: 206, y: 214, w: 80, h: 74, camera: cards }
+		{ name: 'Mobile', tool: 'frame', x: 0, y: 0, w: 390, h: 844, camera: page },
+		{ name: 'Logo', tool: 'component', x: 24, y: 60, w: 138, h: 32, camera: nav },
+		{ name: 'Search', tool: 'component', x: 266, y: 54, w: 44, h: 44, camera: nav },
+		{ name: 'Menu', tool: 'component', x: 322, y: 54, w: 44, h: 44, camera: nav },
+		{ name: 'Hero', tool: 'frame', x: 24, y: 124, w: 342, h: 404, camera: hero },
+		{ name: 'Illustration', tool: 'component', x: 83, y: 132, w: 224, h: 179, camera: hero },
+		{ name: 'Heading', tool: 'text', x: 48, y: 314, w: 105, h: 48, camera: typography },
+		{ name: 'Subtitle', tool: 'text', x: 48, y: 371, w: 238, h: 26, camera: typography },
+		{ name: 'Button', tool: 'rect', x: 48, y: 432, w: 294, h: 64, camera: button },
+		{ name: 'Label', tool: 'text', x: 139, y: 451, w: 112, h: 26, camera: button },
+		{ name: 'Card', tool: 'component', x: 24, y: 552, w: 342, h: 72, camera: cards },
+		{ name: 'Card', tool: 'copy', x: 24, y: 552 + rowHeight, w: 342, h: 72, camera: cards },
+		{ name: 'Card', tool: 'copy', x: 24, y: 552 + 2 * rowHeight, w: 342, h: 72, camera: cards }
 	] as const;
 	const step = 1900;
 	const finish = edits.length * step;
 	const duration = finish + 4200;
 	const lines = [
-		[0, 'const Landing = () => ('],
+		[0, 'const Mobile = () => ('],
 		[0.65, '  <main>'],
-		[1.15, '    <Nav><Logo /></Nav>'],
+		[1.15, '    <MobileNav />'],
 		[4.55, '    <Hero title="Kit UI">'],
 		[8.05, '      <Button variant="accent">'],
 		[9.35, '        Lihat koleksi'],
@@ -116,75 +118,99 @@
 	// Carry the cursor from the previous handle to the next drag origin.
 	function handle(i: number, t: number) {
 		const item = edits[i];
-		if (!item) return { x: i < 0 ? 245 : 289, y: i < 0 ? 239 : 281 };
-		if (item.tool === 'copy') return { x: item.x + 40 - 84 * (1 - t), y: item.y + 37 };
+		if (!item) return { x: i < 0 ? 245 : 386, y: i < 0 ? 239 : 822 };
+		if (item.tool === 'copy')
+			return { x: item.x + item.w / 2, y: item.y + item.h / 2 - rowHeight * (1 - t) };
 		if (item.tool === 'text') return { x: item.x + item.w * t, y: item.y + item.h * 0.65 };
 		return { x: item.x + item.w * t, y: item.y + item.h * t };
 	}
 	let from = $derived(handle(index - 1, 1));
 	let to = $derived(handle(index, typing ? Math.min(1, Math.max(0, (local - 0.38) / 0.46)) : drag));
-	let cursorX = $derived(162 + (mix(from.x, to.x, pan) - focus) * zoom);
-	let cursorY = $derived(168 + (mix(from.y, to.y, pan) - top) * zoom);
+	// Interpolate on screen so the pointer stays visible during long camera moves.
+	let cursorX = $derived(
+		162 + mix((from.x - before.focus) * before.zoom, (to.x - camera.focus) * camera.zoom, pan)
+	);
+	let cursorY = $derived(
+		168 + mix((from.y - before.top) * before.zoom, (to.y - camera.top) * camera.zoom, pan)
+	);
 </script>
 
 <svg bind:this={panel} viewBox="0 0 656 336" aria-hidden="true" fill="#256fea" opacity={fade}>
 	<defs>
 		<clipPath id="design-viewport"><rect width="324" height="336" rx="4" /></clipPath>
-		<clipPath id="star-demo-hero"><rect x="38" y="82" width="248" height="124" rx="4" /></clipPath>
+		<clipPath id="star-demo-hero"><rect x="24" y="124" width="342" height="404" rx="4" /></clipPath>
 	</defs>
 	<g clip-path="url(#design-viewport)">
 		<g transform="translate(162 168) scale({zoom}) translate({-focus} {-top})">
 			<rect
-				x="30"
-				y="40"
-				width={264 * progress(0)}
-				height={256 * progress(0)}
+				width={390 * progress(0)}
+				height={844 * progress(0)}
 				rx="4"
 				fill="white"
-				stroke="#c9ded5"
+				stroke="#b0c8be"
+				stroke-width="2"
 				opacity={progress(0, 0.38, 0.14)}
 			/>
-			<g fill="#112920">
-				<g
-					opacity={progress(1)}
-					transform="translate(41 51) scale({progress(1)}) translate(-41 -51)"
-				>
-					<foreignObject x="41" y="51" width="90" height="20">
-						<div class="demo-logo" inert><Logo size={18} /></div>
-					</foreignObject>
-				</g>
-				<text x="160" y="64" font-size="9">{@render typeText(2, 'Docs　 Brand')}</text>
-				<g
-					opacity={progress(3)}
-					transform="translate(235 51) scale({progress(3)}) translate(-235 -51)"
-				>
-					<foreignObject x="235" y="51" width="46" height="20">
-						<div class="demo-nav" inert><Button>GitHub</Button></div>
-					</foreignObject>
-				</g>
+			<g fill="#101915" opacity={progress(0, 0.8, 0.18)}>
+				<text x="28" y="29" font-size="16" font-weight="600">9:41</text>
+				<path d="M290 27v-4h3v4zm5 0v-7h3v7zm5 0V17h3v10zm5 0V14h3v13z" />
+				<path
+					d="M315 19q9-8 18 0m-15 4q6-6 12 0m-9 4q3-3 6 0"
+					stroke="#101915"
+					stroke-width="2.6"
+					fill="none"
+				/>
+				<rect x="340" y="15" width="23" height="12" rx="3" fill="none" stroke="#101915" />
+				<rect x="342" y="17" width="19" height="8" rx="1.5" />
+				<path d="M365 19v4M132 826H258" stroke="#101915" stroke-width="4" stroke-linecap="round" />
 			</g>
+			<g opacity={progress(1)} transform="translate(24 60) scale({progress(1)})">
+				<foreignObject width="146" height="32">
+					<div class="demo-logo" inert><Logo size={32} /></div>
+				</foreignObject>
+			</g>
+			{#each [2, 3] as i}
+				<g opacity={progress(i)} transform="translate({edits[i].x} 54) scale({progress(i)})">
+					<foreignObject width="44" height="44">
+						<div class="demo-nav" inert>
+							<Button
+								variant={i === 2 ? 'outline' : 'ghost'}
+								aria-label={i === 2 ? 'Cari' : 'Menu'}
+							>
+								<svg
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+								>
+									{#if i === 2}<circle cx="10" cy="10" r="7" /><path d="M15 15l6 6" />{:else}<path
+											d="M3 7h18M3 12h18M3 17h18"
+										/>{/if}
+								</svg>
+							</Button>
+						</div>
+					</foreignObject>
+				</g>
+			{/each}
 			<g opacity={progress(4, 0.38, 0.1)} clip-path="url(#star-demo-hero)">
-				<rect x="38" y="82" width={248 * progress(4)} height={124 * progress(4)} fill="#d9f6e8" />
-				<g opacity={progress(5)} transform="translate(172 102) scale({progress(5)})">
-					<foreignObject width="108" height="87">
+				<rect x="24" y="124" width={342 * progress(4)} height={404 * progress(4)} fill="#d9f6e8" />
+				<g opacity={progress(5)} transform="translate(83 132) scale({progress(5)})">
+					<foreignObject width="224" height="180">
 						<div inert><Illustration name="identity" /></div>
 					</foreignObject>
-				</g><text
-					x="51"
-					y="124"
-					font-size="25"
-					font-weight="700"
-					letter-spacing="-1"
-					fill="#0a392d"
-				>
+				</g>
+				<text x="48" y="352" font-size="42" font-weight="700" letter-spacing="-1.5" fill="#0a392d">
 					{@render typeText(6, 'Kit UI')}
 				</text>
-				<text x="52" y="143" font-size="10" fill="#205743">
+				<text x="48" y="392" font-size="20" fill="#205743">
 					{@render typeText(7, 'Untuk web dan aplikasi.')}
 				</text>
 			</g>
-			<g opacity={progress(8, 0.38, 0.1)} transform="translate(52 164) scale({progress(8)})">
-				<foreignObject width="80" height="26">
+			<g opacity={progress(8, 0.38, 0.1)} transform="translate(48 432) scale({progress(8)})">
+				<foreignObject width="294" height="64">
 					<div class="demo-cta" inert>
 						<Button variant="accent">
 							<span class:typing={index === 9 && local > 0.36}>{typed(9, 'Lihat koleksi')}</span>
@@ -195,13 +221,15 @@
 			{#each platforms as platform, i}
 				{@const show = progress(10 + i)}
 				<g
-					transform="translate({38 + i * 84 - (i ? 84 * (1 - show) : 0)} 214) scale({i ? 1 : show})"
+					transform="translate(24 {edits[10 + i].y - (i ? rowHeight * (1 - show) : 0)}) scale({i
+						? 1
+						: show})"
 					opacity={progress(10 + i, 0.38, 0.1)}
 				>
-					<foreignObject width="80" height="74">
+					<foreignObject width="342" height="72">
 						<div class="demo-card" inert>
 							<Card>
-								<img src={platform.icon} width="18" height="18" alt="" />
+								<img src={platform.icon} width="30" height="30" alt="" />
 								<strong>{platform.title}</strong>
 								<Badge tone={platform.tone}>{platform.badge}</Badge>
 							</Card>
@@ -211,8 +239,8 @@
 			{/each}
 		</g>
 		{#if edit}
-			{@const x = 162 + (edit.x - focus - (copy ? 84 * (1 - drag) : 0)) * zoom}
-			{@const y = 168 + (edit.y - top) * zoom}
+			{@const x = 162 + (edit.x - focus) * zoom}
+			{@const y = 168 + (edit.y - top - (copy ? rowHeight * (1 - drag) : 0)) * zoom}
 			{@const w = edit.w * (copy || typing ? 1 : drag) * zoom}
 			{@const h = edit.h * (copy || typing ? 1 : drag) * zoom}
 			<g opacity={ease((local - 0.29) / 0.1) * (1 - ease((local - 0.9) / 0.1))} fill={color}>
@@ -222,8 +250,8 @@
 					stroke-dasharray="3 3"
 					opacity={0.8 * (1 - ease((local - 0.75) / 0.12))}
 				>
-					<path d="M{x} 0V296M0 {y}H324" />
-					{#if !typing}<path d="M{x + w} 0V296M0 {y + h}H324" />{/if}
+					<path d="M{x} 0V336M0 {y}H324" />
+					{#if !typing}<path d="M{x + w} 0V336M0 {y + h}H324" />{/if}
 				</g>
 				{#if !typing}
 					<rect {x} {y} width={w} height={h} stroke={color} fill-opacity=".04" />
@@ -234,10 +262,22 @@
 					{/each}
 					{#if copy}
 						<g opacity={ease((local - 0.65) / 0.1)} fill="#ed4166">
-							<rect x={x - 4 * zoom} {y} width={4 * zoom} height={h} opacity=".28" />
-							<rect x={x - 11} y={y + h / 2 - 9} width="18" height="18" rx="4" />
-							<text x={x - 2} y={y + h / 2 + 4} fill="white" text-anchor="middle" font-size="12">
-								4
+							<rect {x} y={y - cardGap * zoom} width={w} height={cardGap * zoom} opacity=".28" />
+							<rect
+								x={x + w / 2 - 12}
+								y={y - (cardGap * zoom) / 2 - 9}
+								width="24"
+								height="18"
+								rx="4"
+							/>
+							<text
+								x={x + w / 2}
+								y={y - (cardGap * zoom) / 2 + 4}
+								fill="white"
+								text-anchor="middle"
+								font-size="12"
+							>
+								{cardGap}
 							</text>
 						</g>
 					{:else}
@@ -274,7 +314,7 @@
 	</g>
 
 	<g class="mono" fill="#eff7f3">
-		<text x="388" y="34">Landing.tsx</text>
+		<text x="388" y="34">Mobile.tsx</text>
 		{#each lines as [start, code], i}
 			{@const row = 85 + i * 22}
 			{@const available = ((lines[i + 1]?.[0] ?? duration / step) - start) * step}
@@ -333,7 +373,7 @@
 {/snippet}
 
 <style>
-	svg {
+	svg[aria-hidden] {
 		--nu-radius-card: 4px;
 		--nu-radius-control: 4px;
 		position: absolute;
@@ -343,7 +383,7 @@
 		font: 500 15px var(--nu-font-sans);
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		svg {
+		svg[aria-hidden] {
 			animation: demo-enter 420ms backwards;
 		}
 	}
@@ -361,8 +401,8 @@
 		height: 100%;
 	}
 	.demo-logo :global(.nu-logo) {
-		font-size: 13px;
-		gap: 4px;
+		font-size: 22px;
+		gap: 8px;
 	}
 	.demo-nav :global(.nu-btn),
 	.demo-cta :global(.nu-btn) {
@@ -371,15 +411,14 @@
 		width: 100%;
 		min-height: 0;
 		padding: 0;
-		font-size: 10px;
-		height: 20px;
+		height: 44px;
 	}
 	.demo-cta :global(.nu-btn) {
-		height: 26px;
-		font-size: 11px;
+		height: 64px;
+		font-size: 19px;
 	}
 	.demo-cta span {
-		width: 62px;
+		width: 112px;
 		text-align: left;
 		white-space: pre;
 	}
@@ -388,19 +427,18 @@
 		border-right: 1px solid currentColor;
 	}
 	.demo-card :global(.nu-card-body) {
-		padding: 7px 9px;
-		display: grid;
-		justify-items: start;
-		gap: 4px;
+		padding: 0 18px;
+		height: 70px;
+		display: flex;
+		align-items: center;
+		gap: 14px;
 		color: var(--nu-ink);
-		font: 11px/16px var(--nu-font-sans);
+		font: 18px/24px var(--nu-font-sans);
 	}
 	.demo-card :global(.nu-badge) {
+		margin-left: auto;
 		border-radius: 4px;
-		font-size: 8px;
-		line-height: 12px;
-		padding: 0 5px;
-		letter-spacing: 0.03em;
+		font-size: 13px;
 	}
 	.mono {
 		font: 400 13px var(--nu-font-mono);
