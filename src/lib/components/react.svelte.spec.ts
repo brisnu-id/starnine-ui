@@ -1,8 +1,11 @@
+import '../styles/components.css';
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import Avatar from './Avatar';
+import Tooltip from './Tooltip';
+import Breadcrumbs from './Breadcrumbs';
 import Combobox from './Combobox';
 import Dialog from './Dialog';
 import Dropdown from './Dropdown';
@@ -19,6 +22,90 @@ function mount(node: React.ReactNode) {
 }
 
 describe('React components', () => {
+	it('opens a tooltip on hover and dismisses it on Escape', async () => {
+		const unmount = mount(
+			createElement(Tooltip, {
+				text: 'Salin alamat',
+				children: 'Salin',
+				tone: 'brand',
+				delay: 0
+			})
+		);
+		try {
+			const button = page.getByRole('button', { name: 'Salin' });
+			await button.hover();
+			const tip = page.getByRole('tooltip');
+			await expect.element(tip).toHaveTextContent('Salin alamat');
+			await expect.element(tip).not.toHaveAttribute('data-motion');
+			await expect.element(tip).toHaveAttribute('data-tone', 'brand');
+			await userEvent.keyboard('{Escape}');
+			await expect.element(tip).not.toBeInTheDocument();
+		} finally {
+			unmount();
+		}
+	});
+
+	it('expands and collapses long breadcrumbs from the keyboard', async () => {
+		const unmount = mount(
+			createElement(Breadcrumbs, {
+				homeIcon: true,
+				separator: 'slash',
+				highlight: true,
+				collapsible: true,
+				items: [
+					{ label: 'Beranda', href: '/' },
+					{ label: 'Panduan', href: '/docs' },
+					{ label: 'Isian' },
+					{ label: 'Form' }
+				]
+			})
+		);
+		try {
+			const nav = page.getByRole('navigation', { name: 'Jejak navigasi' });
+			await expect.element(nav).toHaveAttribute('data-separator', 'slash');
+			await expect.element(nav).toHaveAttribute('data-highlight', 'true');
+			await expect.element(nav.getByRole('link', { name: 'Beranda' })).toHaveAttribute('href', '/');
+			await expect.element(nav.getByRole('link', { name: 'Panduan' })).not.toBeInTheDocument();
+			const home = nav.getByRole('link', { name: 'Beranda' });
+			await expect.element(home).toHaveClass('nu-btn-outline');
+			const toggle = nav.getByRole('button');
+			await expect.element(toggle).toHaveClass('nu-btn-outline');
+			await expect.element(toggle).toHaveAccessibleName('Tampilkan jalur lengkap');
+			(toggle.element() as HTMLButtonElement).focus();
+			await userEvent.keyboard('{Enter}');
+			await expect.element(toggle).toHaveAttribute('aria-expanded', 'true');
+			await expect.element(toggle).toHaveAccessibleName('Ringkas jalur');
+			await expect.element(nav.getByRole('tooltip')).toHaveTextContent('Ringkas jalur');
+			await expect.element(nav.getByText('Panduan')).toHaveAttribute('href', '/docs');
+			await expect.element(nav.getByText('Isian')).toBeVisible();
+			await userEvent.keyboard('{Enter}');
+			await expect.element(toggle).toHaveFocus();
+			await expect.element(toggle).toHaveAttribute('aria-expanded', 'false');
+			await expect.element(nav.getByRole('link', { name: 'Panduan' })).not.toBeInTheDocument();
+		} finally {
+			unmount();
+		}
+	});
+
+	it('supports a custom breadcrumb label and leaves the current page out of the links', async () => {
+		const unmount = mount(
+			createElement(Breadcrumbs, {
+				label: 'Lokasi',
+				items: [
+					{ label: 'Beranda', href: '/' },
+					{ label: 'Aduan', href: '/aduan' }
+				]
+			})
+		);
+		try {
+			const nav = page.getByRole('navigation', { name: 'Lokasi' });
+			await expect.element(nav.getByRole('link')).toHaveAttribute('href', '/');
+			await expect.element(nav.getByText('Aduan')).toHaveAttribute('aria-current', 'page');
+		} finally {
+			unmount();
+		}
+	});
+
 	it('labels an Avatar with its full name and status and shows first and last initials', async () => {
 		const unmount = mount(createElement(Avatar, { name: 'Ayu Nur Lestari', status: 'busy' }));
 		try {

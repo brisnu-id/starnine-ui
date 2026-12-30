@@ -75,7 +75,7 @@ async function build(doc: Doc, layout: HeroLayout = 'split', origin = ''): Promi
 	const examples: Example[] = [
 		{ framework: 'React', language: 'tsx', code: react, install: reactInstalls(react) }
 	];
-	if (doc.name === 'dropdown' || doc.name === 'avatar') {
+	if (['dropdown', 'avatar', 'breadcrumbs', 'tooltip'].includes(doc.name)) {
 		examples.push({
 			framework: 'Svelte',
 			language: 'svelte',

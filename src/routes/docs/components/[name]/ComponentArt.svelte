@@ -11,6 +11,7 @@
 		'diamond-texture': 'M12 2l10 10-10 10L2 12z',
 		'star-texture': 'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
 		dropdown: 'M3 4h18v6H3zM15 6l2 2 2-2M5 14h14M5 18h10',
+		tooltip: 'M3 4h18v12h-6l-3 4-3-4H3zM7 10h10',
 		dialog: 'M3 4h18v16H3zM7 8h7M7 11h10m-4 5h4',
 		form: 'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',
 		'date-picker': 'M4 5h16v16H4ZM8 3v4M16 3v4M4 10h16M9 15l2 2 4-4',
@@ -92,6 +93,21 @@
 		60%
 	{:else if name === 'dropdown'}
 		<b>Sumber daya</b><GuideIcon path="m6 9 6 6 6-6" />
+	{:else if name === 'tooltip'}
+		<div class="grid justify-items-center gap-3">
+			<div class="relative rounded bg-neutral-900 px-3 py-2 text-sm text-white">
+				Salin tautan
+				<span class="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rotate-45 bg-neutral-900"
+				></span>
+			</div>
+			<div class="rounded border border-(--nu-line) bg-white p-2">
+				<GuideIcon path="M8 8V4h12v12h-4M4 8h12v12H4z" />
+			</div>
+		</div>
+	{:else if name === 'breadcrumbs'}
+		<GuideIcon path="M3 10 12 3l9 7v11h-7v-7h-4v7H3z" />
+		<GuideIcon path="m9 6 6 6-6 6" /> Komponen <GuideIcon path="m9 6 6 6-6 6" />
+		<strong>Button</strong>
 	{:else if name === 'navbar'}
 		<Logo color="green" wordmark={false} size={20} /> <b>Beranda</b> Artikel <span>Agenda</span>
 	{:else if name === 'nav'}

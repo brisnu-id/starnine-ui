@@ -1,6 +1,7 @@
 export { default as Alert } from './components/Alert.svelte';
 export { default as Avatar } from './components/Avatar.svelte';
 export { default as Badge } from './components/Badge.svelte';
+export { default as Breadcrumbs } from './components/Breadcrumbs.svelte';
 export { default as Button } from './components/Button.svelte';
 export { default as Card } from './components/Card.svelte';
 export { default as Combobox } from './components/Combobox.svelte';
@@ -15,6 +16,7 @@ export { default as Navbar } from './components/Navbar.svelte';
 export { default as PageHeader } from './components/PageHeader.svelte';
 export { default as Select } from './components/Select.svelte';
 export { default as RichTextEditor } from './components/RichTextEditor.svelte';
+export { default as Tooltip } from './components/Tooltip.svelte';
 export { default as Texture } from './components/Texture.svelte';
 export { default as StarTexture } from './components/StarTexture.svelte';
 export { default as HoneycombTexture } from './components/HoneycombTexture.svelte';

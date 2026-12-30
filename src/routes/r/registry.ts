@@ -8,6 +8,8 @@ const sources = import.meta.glob<string>(
 		'/src/lib/components/*.tsx',
 		'/src/lib/components/illustrations.js',
 		'/src/lib/components/dropdownMenu.ts',
+		'/src/lib/components/tooltipBehavior.ts',
+		'/src/lib/components/breadcrumbMotion.ts',
 		'/src/lib/components/googleFonts.ts',
 		'/src/lib/swift/*.swift',
 		'/src/lib/kotlin/*.kt',
@@ -66,8 +68,16 @@ const brand = ['mark', 'mark-white', 'mark-green', 'mark-ink'].map((name) =>
 /** Item name to [Svelte file name, one-line description]. */
 export const components: Record<string, [string, string]> = {
 	alert: ['Alert', 'Pemberitahuan di dalam halaman: sukses, info, peringatan, atau gagal.'],
+	tooltip: [
+		'Tooltip',
+		'Keterangan singkat yang muncul saat tombol disorot, menerima fokus, atau diketuk.'
+	],
 	avatar: ['Avatar', 'Identitas pengguna dengan foto, inisial, dan indikator status.'],
 	badge: ['Badge', 'Label status kecil, selalu dengan teks.'],
+	breadcrumbs: [
+		'Breadcrumbs',
+		'Jalur dari halaman induk ke halaman aktif dengan tautan untuk kembali ke tiap tingkat.'
+	],
 	button: ['Button', 'Tombol untuk menjalankan tindakan.'],
 	combobox: ['Combobox', 'Select dengan kotak cari, untuk daftar pilihan yang panjang.'],
 	card: ['Card', 'Kotak bergaris dengan judul dan aksi.'],
@@ -117,6 +127,8 @@ export const textures = {
 const component = (name: string) => lib(`components/${name}.svelte`);
 /** What a component needs besides its own file and the styles. */
 const extras: Record<string, { files: RegistryFile[]; dependencies: string[] }> = {
+	breadcrumbs: { files: [lib('components/breadcrumbMotion.ts')], dependencies: [] },
+	tooltip: { files: [lib('components/tooltipBehavior.ts')], dependencies: [] },
 	dropdown: { files: [lib('components/dropdownMenu.ts')], dependencies: [] },
 	illustration: {
 		files: [lib('components/illustrations.js')],
@@ -192,6 +204,7 @@ const platformItems = [
 			[
 				lib(`components/${svelte}.tsx`),
 				...(name === 'navbar' ? [lib('components/Dropdown.tsx'), ...extras.dropdown.files] : []),
+				...(name === 'breadcrumbs' ? [lib('components/Tooltip.tsx'), ...extras.tooltip.files] : []),
 				...(extras[name]?.files ?? []),
 				...styles
 			],
@@ -256,6 +269,7 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			[
 				component(svelte),
 				...(name === 'navbar' ? [component('Dropdown'), ...extras.dropdown.files] : []),
+				...(name === 'breadcrumbs' ? [component('Tooltip'), ...extras.tooltip.files] : []),
 				...(name === 'rich-text-editor'
 					? [component('Select'), component('Combobox'), fontCatalog]
 					: []),

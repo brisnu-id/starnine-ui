@@ -31,7 +31,13 @@
 
 	const variants = ['badge', 'alert', 'logo', 'illustration', 'choice', 'dropdown'];
 	const title = $derived(
-		doc.name === 'avatar' ? 'Pratinjau' : variants.includes(doc.name) ? 'Variant' : ''
+		doc.name === 'tooltip'
+			? 'Variasi ' + doc.title
+			: doc.name === 'avatar'
+				? 'Pratinjau'
+				: variants.includes(doc.name)
+					? 'Variant'
+					: ''
 	);
 	const prompt = $derived(
 		[
@@ -65,7 +71,12 @@
 {:else if doc.textureSize}
 	<TexturePreview Example={Preview} size={doc.textureSize} {title} {prompt} />
 {:else}
-	<section id="pratinjau" aria-label="Pratinjau" class="nu-card preview-panel">
+	<section
+		id="pratinjau"
+		aria-label="Pratinjau"
+		class="nu-card preview-panel"
+		class:breadcrumb-preview={doc.name === 'breadcrumbs'}
+	>
 		<PreviewHeader {title} {prompt}>
 			{#snippet controls()}
 				{#if playground}
@@ -175,6 +186,18 @@
 		margin-top: 8px;
 		display: flex;
 		min-width: 0;
+	}
+	.breadcrumb-preview {
+		display: grid;
+	}
+	.breadcrumb-preview :global(.preview-header) {
+		grid-area: 1 / 1;
+		place-self: start end;
+		z-index: 1;
+	}
+	.breadcrumb-preview .demo {
+		grid-area: 1 / 1;
+		margin-top: 0;
 	}
 	.demo :global(> *) {
 		min-width: 0;

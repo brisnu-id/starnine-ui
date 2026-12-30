@@ -996,6 +996,108 @@ input.nu-switch:disabled {
 	}
 }
 
+/* Breadcrumbs */
+.nu-breadcrumbs ol {
+	position: relative;
+	align-content: flex-start;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--nu-muted);
+	font: 400 14px/24px var(--nu-font-sans);
+	overflow-wrap: anywhere;
+}
+.nu-breadcrumbs li[inert] {
+	display: none;
+}
+.nu-breadcrumbs button[aria-expanded] circle {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.nu-breadcrumbs button[aria-expanded='true'] circle:first-child {
+	transform: translateX(7px) scale(0);
+}
+.nu-breadcrumbs button[aria-expanded='true'] circle:last-child {
+	transform: translateX(-7px) scale(0);
+}
+.nu-breadcrumbs button[aria-expanded='true'] rect {
+	x: 3px;
+	y: 10.667px;
+	width: 18px;
+	height: 2.666px;
+	rx: 1.333px;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.nu-breadcrumbs button[aria-expanded] circle {
+		transition: transform 230ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.nu-breadcrumbs button[aria-expanded] rect {
+		transition-property: x, y, width, height, rx;
+		transition-duration: 350ms;
+		transition-timing-function: cubic-bezier(0.25, 1.55, 0.35, 1);
+	}
+}
+.nu-breadcrumbs li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+.nu-breadcrumbs li + li::before {
+	content: '';
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-block-start: 1.5px solid var(--nu-faint);
+	border-inline-end: 1.5px solid var(--nu-faint);
+	rotate: 45deg;
+}
+.nu-breadcrumbs[data-separator='slash'] li + li::before {
+	width: 1px;
+	height: 14px;
+	background: var(--nu-faint);
+	border: 0;
+	rotate: 20deg;
+}
+.nu-breadcrumbs[data-separator='dot'] li + li::before {
+	width: 4px;
+	height: 4px;
+	border: 0;
+	background: var(--nu-faint);
+	border-radius: 50%;
+}
+.nu-breadcrumbs[data-highlight='true'] [aria-current='page'] {
+	color: var(--nu-brand-800);
+	background: var(--nu-brand-50);
+	padding: 1px 9px;
+	border-radius: 999px;
+}
+.nu-breadcrumbs .nu-tooltip > .nu-btn {
+	inline-size: var(--nu-btn-height);
+	padding: 0;
+}
+.nu-breadcrumbs li > a {
+	color: var(--nu-ink-soft);
+	text-decoration: none;
+}
+.nu-breadcrumbs li > a:hover {
+	color: var(--nu-link);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.nu-breadcrumbs li > a:focus-visible {
+	outline: 2px solid var(--nu-primary);
+	outline-offset: 2px;
+}
+.nu-breadcrumbs [aria-current='page'] {
+	color: var(--nu-ink);
+	font-weight: 500;
+}
+
 /* Sidebar navigation: <nav class="nu-nav"><a aria-current="page">…</a></nav> */
 .nu-nav {
 	display: grid;
@@ -1368,4 +1470,180 @@ input.nu-switch:disabled {
 }
 .nu-avatar-group > .nu-avatar + .nu-avatar {
 	margin-inline-start: calc(var(--avatar-size) * -0.22);
+}
+
+/* Tooltip */
+/* Animate distance independently so the direction follows a flipped popover. */
+@property --nu-tip-offset {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 6px;
+}
+.nu-tooltip {
+	display: inline-flex;
+	vertical-align: middle;
+}
+.nu-tooltip > .nu-btn > span {
+	display: inline-flex;
+	align-items: center;
+	gap: inherit;
+}
+.nu-tooltip > button:has(svg) {
+	padding-inline: var(--nu-btn-icon-padding);
+}
+.nu-tooltip-content {
+	--surface: #17221e;
+	--dx: 0px;
+	--dy: 0px;
+	/* A quick lift, then two progressively smaller rebounds. */
+	--nu-tip-spring: linear(
+		0,
+		0.044,
+		0.152,
+		0.296,
+		0.456,
+		0.612,
+		0.756,
+		0.876,
+		0.972,
+		1.042,
+		1.088,
+		1.113,
+		1.121,
+		1.115,
+		1.1,
+		1.08,
+		1.059,
+		1.038,
+		1.02,
+		1.005,
+		0.994,
+		0.987,
+		0.983,
+		0.982,
+		0.984,
+		0.987,
+		0.991,
+		0.995,
+		0.998,
+		1,
+		1.002,
+		1.002,
+		1.001,
+		1
+	);
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(260px, 100vw - 16px);
+	padding: 7px 11px;
+	border: 0;
+	border-radius: var(--nu-radius-control);
+	color: white;
+	background: transparent;
+	font: 500 13px/19px var(--nu-font-sans);
+	text-align: left;
+	white-space: normal;
+	overflow: visible;
+	overflow-wrap: anywhere;
+	filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.13));
+	opacity: 0;
+	transform-origin: var(--ax) var(--ay);
+	scale: 0.92;
+	translate: var(--dx) var(--dy);
+	pointer-events: none;
+	transition:
+		opacity 120ms ease-out,
+		scale 160ms cubic-bezier(0.32, 0, 0.67, 0),
+		--nu-tip-offset 160ms ease-in,
+		display 160ms allow-discrete,
+		overlay 160ms allow-discrete;
+}
+.nu-tooltip-surface {
+	position: absolute;
+	inset: 0;
+	background: var(--surface);
+	border-radius: inherit;
+	overflow: hidden;
+	pointer-events: none;
+}
+.nu-tooltip-label {
+	position: relative;
+	display: block;
+}
+.nu-tooltip-previous {
+	position: absolute;
+	top: 7px;
+	left: 50%;
+	transform: translateX(-50%);
+	opacity: 0;
+}
+.nu-tooltip-previous::before {
+	content: attr(data-previous);
+}
+.nu-tooltip-content[data-tone='brand'] {
+	--surface: var(--nu-brand-800);
+}
+.nu-tooltip-content[data-tone='accent'] {
+	--surface: var(--nu-accent-700);
+}
+.nu-tooltip-content[data-tone='light'] {
+	--surface: var(--nu-canvas);
+	color: var(--nu-ink);
+}
+.nu-tooltip-content[data-side='top'] {
+	--dy: var(--nu-tip-offset);
+	--ax: var(--tip-x);
+	--ay: 100%;
+}
+.nu-tooltip-content[data-side='bottom'] {
+	--dy: calc(-1 * var(--nu-tip-offset));
+	--ax: var(--tip-x);
+	--ay: 0%;
+}
+.nu-tooltip-content[data-side='left'] {
+	--dx: var(--nu-tip-offset);
+	--ax: 100%;
+	--ay: var(--tip-y);
+}
+.nu-tooltip-content[data-side='right'] {
+	--dx: calc(-1 * var(--nu-tip-offset));
+	--ax: 0%;
+	--ay: var(--tip-y);
+}
+.nu-tooltip-content[data-arrow='true']::after {
+	content: '';
+	position: absolute;
+	width: 9px;
+	height: 9px;
+	left: var(--ax);
+	top: var(--ay);
+	transform: translate(-50%, -50%) rotate(45deg);
+	background: var(--surface);
+	border-radius: 1px;
+}
+.nu-tooltip-content:popover-open {
+	opacity: 1;
+	scale: 1;
+	--nu-tip-offset: 0px;
+	pointer-events: auto;
+	transition:
+		opacity 105ms ease-out,
+		scale 480ms var(--nu-tip-spring),
+		--nu-tip-offset 390ms var(--nu-tip-spring);
+}
+@starting-style {
+	.nu-tooltip-content:popover-open {
+		opacity: 0;
+		scale: 0.78;
+		--nu-tip-offset: 6px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.nu-tooltip-content,
+	.nu-tooltip-content:popover-open {
+		transition: none;
+	}
 }

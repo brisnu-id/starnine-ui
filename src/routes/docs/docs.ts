@@ -36,9 +36,12 @@ export interface Doc {
 
 const classes: Record<string, string> = {
 	alert: 'nu-alert + nu-alert-success | -info | -warning | -danger, judul: nu-alert-title',
+	tooltip: 'nu-tooltip, nu-tooltip-content, data-side, data-tone, data-arrow',
 	avatar: 'nu-avatar, nu-avatar-group, data-size, data-tone, data-shape, data-status',
 	badge:
 		'nu-badge + nu-badge-success | -info | -cyan | -warning | -danger | -accent, data-size="sm|md|lg"',
+	breadcrumbs:
+		'nu-breadcrumbs > ol > li, data-separator="chevron|slash|dot", data-highlight="true", halaman aktif: aria-current="page"',
 	button:
 		'nu-btn + nu-btn-primary | -accent | -outline | -ghost | -danger, ukuran: nu-btn-sm | nu-btn-lg',
 	combobox:
@@ -78,8 +81,10 @@ export const installed = `${FOLDER.replace('~/src/lib', '#lib')}/`;
 /** Component name to what an example mentions when it uses the native version. */
 const symbols: Record<string, RegExp> = {
 	alert: /\bNuAlert\b/,
+	tooltip: /\bNuTooltip\b/,
 	avatar: /\bNuAvatar(Status)?\b/,
 	badge: /\bNuBadge\b/,
+	breadcrumbs: /\bNuBreadcrumbs\b/,
 	button: /\bNuButton(Style|Variant)?\b/,
 	combobox: /\bNu(Combobox|Option)\b/,
 	card: /\bNuCard\b/,
@@ -198,8 +203,8 @@ const groups: [string, string[]][] = [
 			'range'
 		]
 	],
-	['Status', ['avatar', 'alert', 'badge', 'empty-state']],
-	['Tata letak', ['card', 'hero-section', 'page-header', 'table', 'navbar', 'nav']],
+	['Status', ['avatar', 'alert', 'badge', 'tooltip', 'empty-state']],
+	['Tata letak', ['card', 'hero-section', 'page-header', 'table', 'navbar', 'breadcrumbs', 'nav']],
 	['Brand', ['logo', 'illustration']],
 	['Texture', Object.keys(textures)],
 	...['Teks bergerak', 'Animasi', 'Latar', 'Interaktif', 'Mikro'].map(

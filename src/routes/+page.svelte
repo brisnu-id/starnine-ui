@@ -16,16 +16,16 @@
 	];
 </script>
 
-<svelte:head><title>Star 9 UI — Sistem Desain Web dan Mobile</title></svelte:head>
+<svelte:head><title>Star 9 UI — Sistem Desain untuk Layanan Digital NU</title></svelte:head>
 
 <main>
 	<div class="wrap">
 		<section class="hero">
 			<div class="hero-copy">
-				<h1><span>Fondasi Produk</span> <span>Digital</span></h1>
+				<h1><span>Fondasi Produk</span> <span>Digital NU</span></h1>
 				<p>
-					Dari desain hingga kode, gunakan komponen yang sama untuk membangun situs web dan
-					aplikasi.
+					Bangun situs web dan aplikasi Nahdlatul Ulama dengan komponen Star 9 UI, dari desain
+					hingga kode.
 				</p>
 				<div class="actions">
 					<a class="start" href={resolve('/docs')}>
@@ -50,7 +50,10 @@
 			<div class="illustration">
 				<div class="design-background"><Texture /></div>
 				<picture>
-					<source media="(prefers-reduced-motion: reduce)" srcset="/landing/design-code.svg#still" />
+					<source
+						media="(prefers-reduced-motion: reduce)"
+						srcset="/landing/design-code.svg#still"
+					/>
 					<img
 						src="/landing/design-code.svg"
 						width="656"
@@ -60,6 +63,27 @@
 					/>
 				</picture>
 				<HeroDemo />
+			</div>
+		</section>
+		<section id="brisnu" data-reveal>
+			<div>
+				<h2>Motif bintang BRISNU</h2>
+				<p>
+					Star 9 UI membawa motif bintang BRISNU ke layar lewat komponen Star Texture. Gunakan pola
+					ini sebagai latar untuk menyambut pengguna layanan NU.
+				</p>
+				<a href={resolve('/docs/components/[name]', { name: 'star-texture' })}>
+					Jelajahi Star Texture <span aria-hidden="true">→</span>
+				</a>
+			</div>
+			<div class="character">
+				<Texture background="transparent" lineColor="rgb(7 59 50 / 0.25)" paused />
+				<img
+					src="/landing/karakter-nu.svg"
+					width="400"
+					height="400"
+					alt="Karakter NU berpeci hitam dan berbaju koko hijau melambaikan tangan"
+				/>
 			</div>
 		</section>
 		<section data-reveal>
@@ -335,11 +359,58 @@
 	section:nth-child(n + 3) {
 		margin-top: min(9.236vw, 133px);
 	}
-	section:nth-child(4) {
+	section:nth-child(5) {
 		margin-top: min(8.8889vw, 128px);
 	}
-	section:nth-child(5) {
+	section:nth-child(6) {
 		margin-top: min(8.4722vw, 122px);
+	}
+	#brisnu {
+		display: grid;
+		grid-template-columns: 55fr 45fr;
+		align-items: center;
+		background: #e4f7ed;
+		border-radius: var(--nu-radius-card);
+		overflow: hidden;
+	}
+	#brisnu > div:first-child {
+		padding: clamp(24px, 4.5vw, 64px);
+	}
+	#brisnu h2 {
+		margin-bottom: 16px;
+		color: #073b32;
+	}
+	#brisnu p {
+		font-size: clamp(16px, 1.389vw, 20px);
+		line-height: 1.5;
+		color: #344d43;
+	}
+	#brisnu a {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		margin-top: 24px;
+		font-weight: 600;
+		color: #086643;
+	}
+	#brisnu a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.character {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-self: stretch;
+		place-items: end center;
+		padding-top: 20px;
+	}
+	.character :global(.nu-texture) {
+		mask-image: linear-gradient(to right, transparent, black 30%);
+	}
+	.character img {
+		width: min(90%, 400px);
 	}
 	.gallery {
 		display: grid;
@@ -495,9 +566,19 @@
 			height: 100%;
 			object-fit: cover;
 		}
+		#brisnu,
 		.brand,
 		.resources {
 			grid-template-columns: 1fr;
+		}
+		.character {
+			padding-top: 0;
+		}
+		.character :global(.nu-texture) {
+			mask-image: linear-gradient(transparent, black 30%);
+		}
+		.character img {
+			width: min(78%, 300px);
 		}
 		.brand p {
 			font-size: 18px;

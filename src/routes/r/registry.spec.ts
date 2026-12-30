@@ -24,7 +24,27 @@ describe('registry', () => {
 				);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(36);
+		expect(items.all.files).toHaveLength(40);
+		for (const suffix of ['', '-react']) {
+			for (const group of ['breadcrumbs', 'all'])
+				expect(items[group + suffix].files.map((file) => file.path)).toContain(
+					'src/lib/components/breadcrumbMotion.ts'
+				);
+			expect(items['breadcrumbs' + suffix].files).toContainEqual(
+				items['tooltip' + suffix].files[0]
+			);
+		}
+		for (const name of [
+			'tooltip',
+			'tooltip-react',
+			'breadcrumbs',
+			'breadcrumbs-react',
+			'all',
+			'all-react'
+		])
+			expect(items[name].files.map((file) => file.path)).toContain(
+				'src/lib/components/tooltipBehavior.ts'
+			);
 		for (const name of ['all', 'rich-text-editor'])
 			expect(items[name].files.map((f) => f.path)).toContain('src/lib/components/googleFonts.ts');
 		expect(items.all.files).toContainEqual(items['rich-text-editor'].files[0]);
@@ -52,6 +72,9 @@ describe('registry', () => {
 		for (const platform of ['', '-react', '-swift', '-kotlin']) {
 			expect(items['all' + platform].files).toContainEqual(items['dropdown' + platform].files[0]);
 			expect(items['all' + platform].files).toContainEqual(items['navbar' + platform].files[0]);
+			expect(items['all' + platform].files).toContainEqual(
+				items['breadcrumbs' + platform].files[0]
+			);
 			expect(items['all' + platform].files).toContainEqual(
 				items['hero-section' + platform].files[0]
 			);

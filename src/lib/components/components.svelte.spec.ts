@@ -1,9 +1,12 @@
+import '../styles/components.css';
 import { createRawSnippet } from 'svelte';
 import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
+import Breadcrumbs from './Breadcrumbs.svelte';
 import Combobox from './Combobox.svelte';
 import Select from './Select.svelte';
+import Tooltip from './Tooltip.svelte';
 import Dialog from './Dialog.svelte';
 import Field from './Field.svelte';
 import HeroSection from './HeroSection.svelte';
@@ -18,6 +21,85 @@ const input = createRawSnippet<[Control]>((control) => ({
 			if (value !== undefined) node.setAttribute(name, String(value));
 	}
 }));
+
+describe('Tooltip', () => {
+	it('links the description, flips at the top edge, and closes on Escape', async () => {
+		await render(Tooltip, {
+			text: 'Hanya anggota tim',
+			children: createRawSnippet(() => ({ render: () => '<span>Akses</span>' }))
+		});
+		const button = page.getByRole('button', { name: 'Akses' });
+		const trigger = button.element() as HTMLButtonElement;
+		const tip = document.getElementById(trigger.getAttribute('aria-describedby')!)!;
+		expect(tip.getAttribute('role')).toBe('tooltip');
+		expect(tip.matches(':popover-open')).toBe(false);
+		await userEvent.keyboard('{Tab}');
+		await expect.element(button).toHaveFocus();
+		expect(tip.matches(':popover-open')).toBe(true);
+		expect(tip.dataset.side).toBe('bottom');
+		await userEvent.keyboard('{Escape}');
+		expect(tip.matches(':popover-open')).toBe(false);
+		await expect.element(button).toHaveFocus();
+	});
+});
+
+describe('Breadcrumbs', () => {
+	it('expands and collapses long breadcrumbs from the keyboard', async () => {
+		await render(Breadcrumbs, {
+			homeIcon: true,
+			separator: 'slash',
+			highlight: true,
+			collapsible: true,
+			items: [
+				{ label: 'Beranda', href: '/' },
+				{ label: 'Panduan', href: '/docs' },
+				{ label: 'Isian' },
+				{ label: 'Form' }
+			]
+		});
+		const nav = page.getByRole('navigation', { name: 'Jejak navigasi' });
+		await expect.element(nav).toHaveAttribute('data-separator', 'slash');
+		await expect.element(nav).toHaveAttribute('data-highlight', 'true');
+		await expect.element(nav.getByRole('link', { name: 'Beranda' })).toHaveAttribute('href', '/');
+		await expect.element(nav.getByRole('link', { name: 'Panduan' })).not.toBeInTheDocument();
+		const home = nav.getByRole('link', { name: 'Beranda' });
+		await expect.element(home).toHaveClass('nu-btn-outline');
+		const toggle = nav.getByRole('button');
+		await expect.element(toggle).toHaveClass('nu-btn-outline');
+		await expect.element(toggle).toHaveAccessibleName('Tampilkan jalur lengkap');
+		(toggle.element() as HTMLButtonElement).focus();
+		await userEvent.keyboard('{Enter}');
+		await expect.element(toggle).toHaveAttribute('aria-expanded', 'true');
+		await expect.element(toggle).toHaveAccessibleName('Ringkas jalur');
+		await expect.element(nav.getByRole('tooltip')).toHaveTextContent('Ringkas jalur');
+		await expect.element(nav.getByText('Panduan')).toHaveAttribute('href', '/docs');
+		await expect.element(nav.getByText('Isian')).toBeVisible();
+		await userEvent.keyboard('{Enter}');
+		await expect.element(toggle).toHaveFocus();
+		await expect.element(toggle).toHaveAttribute('aria-expanded', 'false');
+		await expect.element(nav.getByRole('link', { name: 'Panduan' })).not.toBeInTheDocument();
+	});
+
+	it('links ancestors and marks only the final label as current, even with a URL', async () => {
+		await render(Breadcrumbs, {
+			items: [
+				{ label: 'Beranda', href: '/' },
+				{ label: 'Layanan' },
+				{ label: 'Aduan', href: '/aduan' }
+			]
+		});
+		const nav = page.getByRole('navigation', { name: 'Jejak navigasi' });
+		await expect.element(nav.getByRole('link')).toHaveAttribute('href', '/');
+		expect(nav.getByRole('listitem').elements()).toHaveLength(3);
+		expect(nav.element().querySelectorAll('[aria-current]')).toHaveLength(1);
+		await expect.element(nav.getByText('Aduan')).toHaveAttribute('aria-current', 'page');
+	});
+
+	it('omits the navigation landmark for an empty path', async () => {
+		await render(Breadcrumbs, { items: [] });
+		await expect.element(page.getByRole('navigation')).not.toBeInTheDocument();
+	});
+});
 
 describe('Field', () => {
 	it('ties the label and error to the control', async () => {

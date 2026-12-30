@@ -308,6 +308,55 @@ const guides: Record<string, Guidance> = {
 		access:
 			'Gunakan tombol panah untuk berpindah, Enter untuk memilih, dan Escape untuk menutup menu. Home dan End menuju awal dan akhir daftar.'
 	},
+	tooltip: {
+		parts: [
+			[
+				'Pemicu',
+				'Masukkan teks atau ikon ke dalam Tooltip. Komponen web menyediakan tombol atau tautan jika href diisi. Gunakan label untuk menamai tombol yang hanya berisi ikon.'
+			],
+			[
+				'Posisi',
+				'Pilih top, right, bottom, atau left lewat side. Tooltip berpindah sisi bila ruang tidak cukup. Gunakan arrow={false} untuk menyembunyikan panah.'
+			],
+			[
+				'Warna',
+				'Atur tone ke dark, light, brand, atau accent. Pastikan teks tetap kontras dengan latarnya.'
+			],
+			[
+				'Gerakan',
+				'Tooltip mengembang dari arah tombol dengan pantulan ringan. Atur jeda lewat delay dalam milidetik. Jeda bawaan 180 milidetik hanya berlaku untuk kursor. Fokus keyboard langsung menampilkan keterangan.'
+			]
+		],
+		good: 'Jelaskan siapa yang bisa membaca dokumen lewat keterangan di tombol Akses.',
+		avoid: 'Menyembunyikan instruksi wajib, pesan kesalahan, atau tautan di dalam tooltip.',
+		access:
+			'Tombol terhubung ke keterangan lewat aria-describedby. Tekan Escape untuk menutup tanpa memindahkan fokus. Animasi dinonaktifkan saat pengguna memilih gerakan terbatas.'
+	},
+	breadcrumbs: {
+		parts: [
+			['Urutan', 'Susun items dari halaman induk paling atas hingga halaman yang sedang dibuka.'],
+			[
+				'Tautan',
+				'Isi label dengan nama halaman dan href dengan alamatnya. Tanpa href, label tampil sebagai teks.'
+			],
+			[
+				'Tampilan',
+				'Pilih separator berupa chevron, slash, atau dot. Gunakan homeIcon jika tautan pertama menuju beranda.'
+			],
+			[
+				'Halaman aktif',
+				'Item terakhir selalu tampil sebagai teks. Aktifkan highlight untuk memberi latar hijau pada halaman aktif.'
+			],
+			[
+				'Jalur panjang',
+				'Aktifkan collapsible untuk meringkas jalur dengan empat item atau lebih. Tekan tombol tiga titik untuk menampilkan semua tingkat, lalu tombol minus untuk meringkasnya kembali.'
+			]
+		],
+		good: 'Gunakan jalur “Dokumentasi › Komponen › Breadcrumbs” agar pembaca bisa kembali ke daftar komponen.',
+		avoid: 'Menampilkan riwayat klik pengguna yang bisa berbeda untuk halaman yang sama.',
+		access:
+			'Gunakan label yang membedakan navigasi ini dari menu lain. Pembaca layar mengenali halaman aktif melalui aria-current="page".'
+	},
 	navbar: {
 		parts: [
 			['Identitas', 'Letakkan logo atau nama situs di awal baris.'],
