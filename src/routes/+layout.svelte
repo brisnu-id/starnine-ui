@@ -216,7 +216,6 @@
 		max-width: 1538px;
 	}
 	header.home {
-		position: relative;
 		padding: 0 max(20px, 4.444vw);
 	}
 	.home > div {
