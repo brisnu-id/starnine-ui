@@ -13,7 +13,7 @@ module.exports = {
 				NODE_ENV: 'production',
 				HOST: '127.0.0.1',
 				PORT: '3016',
-				ORIGIN: 'https://star9.nuwaira.id'
+				ORIGIN: 'https://starnine.nuwaira.id'
 			}
 		}
 	]

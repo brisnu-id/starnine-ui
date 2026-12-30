@@ -1,34 +1,40 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import { Logo } from '#lib';
-	import HeroDemo from './HeroDemo.svelte';
-	import Texture from '#lib/components/Texture.svelte';
-	import ComponentShowcase from './ComponentShowcase.svelte';
+	import { resolve } from "$app/paths";
+	import { Logo } from "#lib";
+	import HeroDemo from "./HeroDemo.svelte";
+	import Texture from "#lib/components/Texture.svelte";
+	import ComponentShowcase from "./ComponentShowcase.svelte";
 
 	const resources = [
-		{ label: 'Dokumentasi', image: 'docs', href: resolve('/docs') },
-		{ label: 'Komponen', image: 'components', href: resolve('/docs/components') },
+		{ label: "Dokumentasi", image: "docs", href: resolve("/docs") },
 		{
-			label: 'Date Picker',
-			image: 'date',
-			href: resolve('/docs/components/[name]', { name: 'date-picker' })
-		}
+			label: "Komponen",
+			image: "components",
+			href: resolve("/docs/components"),
+		},
+		{
+			label: "Date Picker",
+			image: "date",
+			href: resolve("/docs/components/[name]", { name: "date-picker" }),
+		},
 	];
 </script>
 
-<svelte:head><title>Starnine UI — Sistem Desain untuk Layanan Digital NU</title></svelte:head>
+<svelte:head>
+	<title>Starnine UI — Sistem Desain untuk Layanan Digital NU</title>
+</svelte:head>
 
 <main>
 	<div class="wrap">
 		<section class="hero">
 			<div class="hero-copy">
-				<h1><span>Fondasi Produk</span> <span>Digital NU</span></h1>
+				<h1><span>NU</span> <span>Design System</span></h1>
 				<p>
-					Bangun situs web dan aplikasi Nahdlatul Ulama dengan komponen Starnine UI, dari desain
-					hingga kode.
+					Bangun situs web dan aplikasi Nahdlatul Ulama dengan
+					komponen Starnine UI, dari desain hingga kode.
 				</p>
 				<div class="actions">
-					<a class="start" href={resolve('/docs')}>
+					<a class="start" href={resolve("/docs")}>
 						Mulai sekarang
 						<svg
 							width="20"
@@ -44,7 +50,7 @@
 							<path d="M3 12H21M14 5L21 12L14 19" />
 						</svg>
 					</a>
-					<a href={resolve('/docs/components')}>Lihat komponen</a>
+					<a href={resolve("/docs/components")}>Lihat komponen</a>
 				</div>
 			</div>
 			<div class="illustration">
@@ -80,8 +86,18 @@
 					height="447"
 					alt="Grafik laporan dan status aduan"
 				/>
-				<img src="/landing/mobile.webp" width="348" height="447" alt="Formulir aduan di ponsel" />
-				<img src="/landing/calendar.webp" width="936" height="447" alt="Dokumentasi Date Picker" />
+				<img
+					src="/landing/mobile.webp"
+					width="348"
+					height="447"
+					alt="Formulir aduan di ponsel"
+				/>
+				<img
+					src="/landing/calendar.webp"
+					width="936"
+					height="447"
+					alt="Dokumentasi Date Picker"
+				/>
 			</div>
 		</section>
 		<section id="date-picker" data-reveal>
@@ -93,12 +109,22 @@
 			<div class="brand" data-reveal>
 				<div>
 					<p>
-						Warna, tipografi, dan jarak yang sama membuat layanan NU mudah dikenali di web, iOS, dan
-						Android.
+						Warna, tipografi, dan jarak yang sama membuat layanan NU
+						mudah dikenali di web, iOS, dan Android.
 					</p>
-					<img src="/landing/type.svg" width="492" height="389" alt="Tipografi Sora SemiBold" />
+					<img
+						src="/landing/type.svg"
+						width="492"
+						height="389"
+						alt="Tipografi Sora SemiBold"
+					/>
 				</div>
-				<img src="/landing/palette.svg" width="788" height="546" alt="Palet warna Starnine UI" />
+				<img
+					src="/landing/palette.svg"
+					width="788"
+					height="546"
+					alt="Palet warna Starnine UI"
+				/>
 				<img
 					src="/landing/grid.svg"
 					width="1312"
@@ -127,13 +153,15 @@
 <footer>
 	<div class="wrap" data-reveal>
 		<div class="links">
-			<a href={resolve('/')}><Logo color="white" size={44} /></a>
-			<a href={resolve('/docs')}>Dokumentasi</a>
-			<a href={resolve('/brand')}>Brand kit</a>
+			<a href={resolve("/")}><Logo color="white" size={44} /></a>
+			<a href={resolve("/docs")}>Dokumentasi</a>
+			<a href={resolve("/brand")}>Brand kit</a>
 			<a href="https://github.com/pradityaaldi/nuix">GitHub ↗</a>
 		</div>
 		<p>Sistem desain untuk layanan digital Nahdlatul Ulama.</p>
-		<div class="bottom">© 2026 Starnine UI <a href="#top">Kembali ke atas ↑</a></div>
+		<div class="bottom">
+			© 2026 Starnine UI <a href="#top">Kembali ke atas ↑</a>
+		</div>
 	</div>
 </footer>
 
@@ -154,16 +182,16 @@
 		isolation: isolate;
 	}
 	main .wrap::before {
-		content: '';
+		content: "";
 		position: absolute;
 		inset: 0 -64px -106px;
 		z-index: -1;
 		background:
-			url('/landing/motif.svg') -265px 46px,
-			url('/landing/motif.svg') 345px 1086px,
-			url('/landing/motif.svg') -265px 2126px,
-			url('/landing/motif.svg') 345px 3166px,
-			url('/landing/motif.svg') -265px 4206px;
+			url("/landing/motif.svg") -265px 46px,
+			url("/landing/motif.svg") 345px 1086px,
+			url("/landing/motif.svg") -265px 2126px,
+			url("/landing/motif.svg") 345px 3166px,
+			url("/landing/motif.svg") -265px 4206px;
 		background-repeat: no-repeat;
 	}
 	.hero {
@@ -206,10 +234,11 @@
 		height: auto;
 	}
 	h1 {
+		color: #000;
 		font-family: var(--nu-font-heading);
 		text-transform: capitalize;
-		font-size: min(5.42vw, 78px);
-		line-height: 1.033;
+		font-size: min(6.11vw, 88px);
+		line-height: 1.14;
 		font-weight: 700;
 		letter-spacing: -0.04em;
 		margin-left: -0.022em;
@@ -218,7 +247,7 @@
 		display: block;
 	}
 	h1 span:last-child {
-		color: #08794e;
+		color: var(--nu-accent);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.hero {
@@ -272,10 +301,12 @@
 	@keyframes assemble {
 		from {
 			opacity: 0;
-			transform: perspective(1100px) translateY(48px) rotateY(-14deg) rotateX(8deg) scale(0.88);
+			transform: perspective(1100px) translateY(48px) rotateY(-14deg)
+				rotateX(8deg) scale(0.88);
 		}
 		to {
-			transform: perspective(1100px) translateY(0) rotateY(0) rotateX(0) scale(1);
+			transform: perspective(1100px) translateY(0) rotateY(0) rotateX(0)
+				scale(1);
 		}
 	}
 	@keyframes hero-enter {
@@ -285,12 +316,12 @@
 		}
 	}
 	.hero p {
-		font-size: clamp(16px, 1.389vw, 20px);
+		font-size: clamp(16px, 1.597vw, 23px);
 		line-height: 1.5;
-		letter-spacing: -0.02em;
-		color: #46534c;
-		max-width: min(26em, 93%);
-		margin: min(0.83vw, 12px) 0 min(2.92vw, 42px);
+		letter-spacing: normal;
+		color: #454b4f;
+		max-width: min(27em, 93%);
+		margin: min(2.5vw, 36px) 0 min(2.92vw, 42px);
 	}
 	.actions {
 		display: flex;
@@ -472,7 +503,7 @@
 			font-size: min(11.5vw, 76px);
 		}
 		.hero p {
-			margin: 8px 0 26px;
+			margin: 18px 0 26px;
 			max-width: 32em;
 		}
 		.actions {
