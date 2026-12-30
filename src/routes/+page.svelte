@@ -158,9 +158,16 @@
 			<a href={resolve("/brand")}>Brand kit</a>
 			<a href="https://github.com/brisnu-id/starnine-ui">GitHub ↗</a>
 		</div>
-		<p>Sistem desain untuk layanan digital Nahdlatul Ulama.</p>
+		<p class="footer-description">Sistem desain untuk layanan digital Nahdlatul Ulama.</p>
 		<div class="bottom">
-			© 2026 Starnine UI <a href="#top">Kembali ke atas ↑</a>
+			<span>© 2026 Starnine UI</span>
+			<p class="credit">
+				Dikembangkan oleh
+				<a href="https://bris.nu.id" target="_blank" rel="noopener">
+					Badan Riset &amp; Inovasi Strategis NU (BRISNU)
+				</a>
+			</p>
+			<a class="back-to-top" href="#top">Kembali ke atas ↑</a>
 		</div>
 	</div>
 </footer>
@@ -445,13 +452,10 @@
 		font-weight: 500;
 		letter-spacing: -0.018em;
 	}
-	.links,
-	.bottom {
+	.links {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-	}
-	.links {
 		font-size: 17px;
 		padding-right: 4.26%;
 	}
@@ -467,7 +471,7 @@
 	footer a:hover {
 		color: #b4f0cb;
 	}
-	footer p {
+	.footer-description {
 		font-size: 18px;
 		line-height: 28px;
 		color: #dedfde;
@@ -476,10 +480,25 @@
 		letter-spacing: -0.2px;
 	}
 	.bottom {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 2fr minmax(0, 1fr);
+		align-items: center;
+		gap: 16px;
 		border-top: 1px solid #404340;
 		padding-top: 32px;
 		font-size: 15px;
 		line-height: 20px;
+	}
+	.credit {
+		text-align: center;
+		text-wrap: balance;
+		font-weight: 400;
+	}
+	.credit a {
+		font-weight: 600;
+	}
+	.back-to-top {
+		justify-self: end;
 	}
 	@media (max-width: 1100px) {
 		.links a:first-child {
@@ -557,12 +576,17 @@
 		.links a:first-child {
 			width: 100%;
 		}
-		footer p {
+		.footer-description {
 			font-size: 16px;
 			margin-bottom: 36px;
 		}
 		.bottom {
+			grid-template-columns: 1fr;
+			justify-items: center;
 			font-size: 13px;
+		}
+		.back-to-top {
+			justify-self: center;
 		}
 	}
 </style>

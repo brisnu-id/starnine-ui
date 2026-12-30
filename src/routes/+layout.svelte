@@ -9,7 +9,6 @@
 	import Logo from '#lib/components/Logo.svelte';
 	import CommandPalette from './CommandPalette.svelte';
 	import Footer from './Footer.svelte';
-	import BrisnuFooter from './BrisnuFooter.svelte';
 	import { fadeBetweenPages, revealOnScroll } from './reveal';
 	import type { LayoutProps } from './$types';
 
@@ -206,7 +205,6 @@
 
 	<!-- the docs pages render it inside their content column -->
 	{#if !home && !guide}<Footer />{/if}
-	<BrisnuFooter />
 </div>
 
 <style>
