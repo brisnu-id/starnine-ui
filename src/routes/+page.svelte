@@ -503,7 +503,7 @@
 			padding-block: 44px;
 		}
 		h1 {
-			font-size: min(11.5vw, 76px);
+			font-size: min(15.5vw, 108px);
 		}
 		.hero p {
 			margin: 18px 0 26px;
