@@ -7,7 +7,7 @@
 	<div>
 		<p>
 			Starnine UI dibuat oleh <strong>BRISNU</strong>
-			<span>Badan Riset dan Inovasi Strategis Nahdlatul Ulama</span>
+			<span>Badan Riset dan Inovasi Strategis PBNU</span>
 		</p>
 		<a href="https://bris.nu.id" target="_blank" rel="noopener" aria-label="BRISNU">
 			<span class="letters" aria-hidden="true">
