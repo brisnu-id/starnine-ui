@@ -8,5 +8,5 @@ import id.nu.ui.NuNavbar
 @Composable
 fun Example() {
     var current by remember { mutableStateOf("Beranda") }
-    NuNavbar("Star 9 UI", listOf("Beranda", "Komponen", "Spasi"), current) { current = it }
+    NuNavbar("Starnine UI", listOf("Beranda", "Komponen", "Spasi"), current) { current = it }
 }

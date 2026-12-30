@@ -1,6 +1,6 @@
-# Star 9 UI
+# Starnine UI
 
-Star 9 UI, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Mengikuti tampilan nu.id.
+Starnine UI, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Mengikuti tampilan nu.id.
 
 ## Pasang di proyek lain
 

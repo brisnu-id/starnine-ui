@@ -31,7 +31,7 @@
 	const selected = $derived(examples.find((item) => item.value === example) ?? examples[0]);
 	const copyPrompt = $derived(
 		[
-			'Terapkan panduan spacing Star 9 UI pada antarmuka yang sedang dikerjakan. Pertahankan isi dan perilaku komponen.',
+			'Terapkan panduan spacing Starnine UI pada antarmuka yang sedang dikerjakan. Pertahankan isi dan perilaku komponen.',
 			spacingMarkdown,
 			'## Contoh penerapan — ' + selected.label,
 			selected.rule,
@@ -46,7 +46,7 @@
 	];
 </script>
 
-<svelte:head><title>Spacing · Star 9 UI</title></svelte:head>
+<svelte:head><title>Spacing · Starnine UI</title></svelte:head>
 
 <GuideFrame
 	title="Spacing"

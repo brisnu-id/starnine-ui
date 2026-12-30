@@ -110,13 +110,13 @@ public struct NuLogo: View {
             }
             .frame(width: size, height: size)
             if wordmark {
-                Text("Star 9 UI")
+                Text("Starnine UI")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundColor(color == .white ? .white : Nu.ink)
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Star 9 UI")
+        .accessibilityLabel("Starnine UI")
         .accessibilityAddTraits(.isImage)
     }
 }

@@ -16,7 +16,7 @@
 </script>
 
 <svelte:head>
-	<title>Komponen · Star 9 UI</title>
+	<title>Komponen · Starnine UI</title>
 </svelte:head>
 
 <GuideFrame

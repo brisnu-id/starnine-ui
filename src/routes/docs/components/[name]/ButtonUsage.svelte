@@ -18,7 +18,7 @@
 	let selectedVariant = $state<Variant>('primary');
 	let text = $state('Simpan');
 	const label = $derived(text.trim() || 'Simpan');
-	const copyPrompt = $derived(`## Integrate the <Button /> component from Star 9 UI
+	const copyPrompt = $derived(`## Integrate the <Button /> component from Starnine UI
 
 You are helping integrate a Svelte component into an existing application.
 

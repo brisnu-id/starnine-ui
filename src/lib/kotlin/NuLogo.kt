@@ -42,7 +42,7 @@ fun NuLogo(
     size: Dp = 20.dp
 ) {
     Row(
-        modifier.clearAndSetSemantics { contentDescription = "Star 9 UI" },
+        modifier.clearAndSetSemantics { contentDescription = "Starnine UI" },
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -54,7 +54,7 @@ fun NuLogo(
         }
         if (wordmark) {
             Text(
-                "Star 9 UI",
+                "Starnine UI",
                 color = if (color == NuLogoColor.White) Color.White else Nu.Ink,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold

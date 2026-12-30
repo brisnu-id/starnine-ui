@@ -1,5 +1,5 @@
 interface Props {
-	/** The default is the black Star 9 UI mark. */
+	/** The default is the black Starnine UI mark. */
 	color?: 'brand' | 'white' | 'green' | 'ink';
 	wordmark?: boolean;
 	/** Height in px of the icon; the icon is square. */
@@ -24,12 +24,12 @@ export default function Logo({ color = 'brand', wordmark = true, size = 20 }: Pr
 				viewBox="0 0 176 176"
 				fill={fills[color]}
 				role={wordmark ? undefined : 'img'}
-				aria-label={wordmark ? undefined : 'Star 9 UI'}
+				aria-label={wordmark ? undefined : 'Starnine UI'}
 				aria-hidden={wordmark ? true : undefined}
 			>
 				<path d={mark} />
 			</svg>
-			{wordmark && 'Star 9 UI'}
+			{wordmark && 'Starnine UI'}
 		</span>
 	);
 }

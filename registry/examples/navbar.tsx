@@ -5,7 +5,7 @@ export function Example() {
 	return (
 		<Navbar
 			brand={
-				<a href="/" aria-label="Star 9 UI">
+				<a href="/" aria-label="Starnine UI">
 					<Logo color="green" />
 				</a>
 			}

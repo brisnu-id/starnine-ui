@@ -22,7 +22,7 @@
 	const rowHeight = 72 + cardGap;
 	const edits = [
 		{ name: 'Mobile', tool: 'frame', x: 0, y: 0, w: 390, h: 844, camera: page },
-		{ name: 'Logo', tool: 'component', x: 24, y: 60, w: 138, h: 32, camera: nav },
+		{ name: 'Logo', tool: 'component', x: 24, y: 60, w: 160, h: 32, camera: nav },
 		{ name: 'Search', tool: 'component', x: 266, y: 54, w: 44, h: 44, camera: nav },
 		{ name: 'Menu', tool: 'component', x: 322, y: 54, w: 44, h: 44, camera: nav },
 		{ name: 'Hero', tool: 'frame', x: 24, y: 124, w: 342, h: 404, camera: hero },
@@ -51,10 +51,9 @@
 		[12.3, '  </main>'],
 		[13, ');']
 	] as const;
-	let panel: SVGSVGElement;
 	let time = $state(finish + 1800);
 
-	$effect(() => {
+	function animate(panel: SVGSVGElement) {
 		if (prefersReducedMotion.current) {
 			time = finish + 1800;
 			return;
@@ -80,7 +79,7 @@
 			observer.disconnect();
 			cancelAnimationFrame(frame);
 		};
-	});
+	}
 
 	function mix(a: number, b: number, t: number) {
 		return a + (b - a) * t;
@@ -135,7 +134,7 @@
 	);
 </script>
 
-<svg bind:this={panel} viewBox="0 0 656 336" aria-hidden="true" fill="#256fea" opacity={fade}>
+<svg {@attach animate} viewBox="0 0 656 336" aria-hidden="true" fill="#256fea" opacity={fade}>
 	<defs>
 		<clipPath id="design-viewport"><rect width="324" height="336" rx="4" /></clipPath>
 		<clipPath id="star-demo-hero"><rect x="24" y="124" width="342" height="404" rx="4" /></clipPath>
@@ -165,11 +164,11 @@
 				<path d="M365 19v4M132 826H258" stroke="#101915" stroke-width="4" stroke-linecap="round" />
 			</g>
 			<g opacity={progress(1)} transform="translate(24 60) scale({progress(1)})">
-				<foreignObject width="146" height="32">
+				<foreignObject width={edits[1].w} height={edits[1].h}>
 					<div class="demo-logo" inert><Logo size={32} /></div>
 				</foreignObject>
 			</g>
-			{#each [2, 3] as i}
+			{#each [2, 3] as i (i)}
 				<g opacity={progress(i)} transform="translate({edits[i].x} 54) scale({progress(i)})">
 					<foreignObject width="44" height="44">
 						<div class="demo-nav" inert>
@@ -218,7 +217,7 @@
 					</div>
 				</foreignObject>
 			</g>
-			{#each platforms as platform, i}
+			{#each platforms as platform, i (platform.title)}
 				{@const show = progress(10 + i)}
 				<g
 					transform="translate(24 {edits[10 + i].y - (i ? rowHeight * (1 - show) : 0)}) scale({i
@@ -255,8 +254,10 @@
 				</g>
 				{#if !typing}
 					<rect {x} {y} width={w} height={h} stroke={color} fill-opacity=".04" />
-					{#each [x, x + w] as left}
-						{#each [y, y + h] as edge}
+					{#each [0, 1] as column (column)}
+						{@const left = x + column * w}
+						{#each [0, 1] as row (row)}
+							{@const edge = y + row * h}
 							<rect x={left - 3} y={edge - 3} width="6" height="6" fill="white" stroke={color} />
 						{/each}
 					{/each}
@@ -315,7 +316,7 @@
 
 	<g class="mono" fill="#eff7f3">
 		<text x="388" y="34">Mobile.tsx</text>
-		{#each lines as [start, code], i}
+		{#each lines as [start, code], i (start)}
 			{@const row = 85 + i * 22}
 			{@const available = ((lines[i + 1]?.[0] ?? duration / step) - start) * step}
 			{@const interval = Math.min(i === 3 ? 110 : 54, (available * 0.92) / code.length)}
@@ -401,6 +402,7 @@
 		height: 100%;
 	}
 	.demo-logo :global(.nu-logo) {
+		white-space: nowrap;
 		font-size: 22px;
 		gap: 8px;
 	}

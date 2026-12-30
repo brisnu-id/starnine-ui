@@ -204,8 +204,8 @@ test('content below the fold waits, then appears on scroll', async ({ page }) =>
 test('nothing is held back with reduced motion', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/brand');
-	await page.getByRole('link', { name: 'Docs', exact: true }).first().click();
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Star 9 UI');
+	await page.getByRole('link', { name: 'Mulai', exact: true }).first().click();
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Starnine UI');
 	await expect(page.locator('.reveal-wait')).toHaveCount(0);
 });
 

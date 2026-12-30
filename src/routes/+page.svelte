@@ -16,7 +16,7 @@
 	];
 </script>
 
-<svelte:head><title>Star 9 UI — Sistem Desain untuk Layanan Digital NU</title></svelte:head>
+<svelte:head><title>Starnine UI — Sistem Desain untuk Layanan Digital NU</title></svelte:head>
 
 <main>
 	<div class="wrap">
@@ -24,7 +24,7 @@
 			<div class="hero-copy">
 				<h1><span>Fondasi Produk</span> <span>Digital NU</span></h1>
 				<p>
-					Bangun situs web dan aplikasi Nahdlatul Ulama dengan komponen Star 9 UI, dari desain
+					Bangun situs web dan aplikasi Nahdlatul Ulama dengan komponen Starnine UI, dari desain
 					hingga kode.
 				</p>
 				<div class="actions">
@@ -59,7 +59,7 @@
 						width="656"
 						height="544"
 						fetchpriority="high"
-						alt="Proses desain tampilan mobile Star 9 UI dan penulisan kode React"
+						alt="Proses desain tampilan mobile Starnine UI dan penulisan kode React"
 					/>
 				</picture>
 				<HeroDemo />
@@ -69,8 +69,8 @@
 			<div>
 				<h2>Motif bintang BRISNU</h2>
 				<p>
-					Star 9 UI membawa motif bintang BRISNU ke layar lewat komponen Star Texture. Gunakan pola
-					ini sebagai latar untuk menyambut pengguna layanan NU.
+					Starnine UI membawa motif bintang BRISNU ke layar lewat komponen Star Texture. Gunakan
+					pola ini sebagai latar untuk menyambut pengguna layanan NU.
 				</p>
 				<a href={resolve('/docs/components/[name]', { name: 'star-texture' })}>
 					Jelajahi Star Texture <span aria-hidden="true">→</span>
@@ -93,7 +93,7 @@
 					src="/landing/desktop.webp"
 					width="757"
 					height="447"
-					alt="Dokumentasi Star 9 UI di desktop"
+					alt="Dokumentasi Starnine UI di desktop"
 				/>
 				<img
 					src="/landing/report.webp"
@@ -119,7 +119,7 @@
 					</p>
 					<img src="/landing/type.svg" width="492" height="389" alt="Tipografi Sora SemiBold" />
 				</div>
-				<img src="/landing/palette.svg" width="788" height="546" alt="Palet warna Star 9 UI" />
+				<img src="/landing/palette.svg" width="788" height="546" alt="Palet warna Starnine UI" />
 				<img
 					src="/landing/grid.svg"
 					width="1312"
@@ -129,7 +129,7 @@
 			</div>
 		</section>
 		<section data-reveal>
-			<h2>Mulai membangun<br />dengan Star 9 UI.</h2>
+			<h2>Mulai membangun<br />dengan Starnine UI.</h2>
 			<div class="resources" data-reveal>
 				{#each resources as resource (resource.label)}
 					<a href={resource.href}>
@@ -154,7 +154,7 @@
 			<a href="https://github.com/pradityaaldi/nuix">GitHub ↗</a>
 		</div>
 		<p>Sistem desain untuk layanan digital Nahdlatul Ulama.</p>
-		<div class="bottom">© 2026 Star 9 UI <a href="#top">Kembali ke atas ↑</a></div>
+		<div class="bottom">© 2026 Starnine UI <a href="#top">Kembali ke atas ↑</a></div>
 	</div>
 </footer>
 

@@ -87,7 +87,7 @@
 	}
 </script>
 
-<svelte:head><title>{data.doc.title} · Star 9 UI</title></svelte:head>
+<svelte:head><title>{data.doc.title} · Starnine UI</title></svelte:head>
 <svelte:window onhashchange={followHash} />
 
 <GuideFrame

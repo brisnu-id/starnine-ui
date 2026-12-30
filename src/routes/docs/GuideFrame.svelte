@@ -168,7 +168,7 @@
 					rel="noopener"
 				>
 					<span class="eyebrow">Figma</span>
-					Komponen Star 9 UI
+					Komponen Starnine UI
 					<span>
 						{component && component !== 'button'
 							? 'Buka desain dokumentasi'
@@ -181,7 +181,7 @@
 					{@render navigation()}
 				</nav>
 				<div>
-					Star 9 UI &nbsp; / &nbsp; Dokumentasi <a href="https://github.com/pradityaaldi/nuix">
+					Starnine UI &nbsp; / &nbsp; Dokumentasi <a href="https://github.com/pradityaaldi/nuix">
 						GitHub ↗
 					</a>
 				</div>

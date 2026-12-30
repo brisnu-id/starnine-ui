@@ -14,15 +14,15 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	const socialImage = $derived(page.url.origin + '/og.png?v=2');
+	const socialImage = $derived(page.url.origin + '/og.png?v=3');
 	const socialImageAlt =
-		'Star 9 UI — Fondasi Produk Digital. Desain layar ponsel dan kode React untuk tampilan yang sama.';
+		'Starnine UI — Fondasi Produk Digital. Desain layar ponsel dan kode React untuk tampilan yang sama.';
 	const home = $derived(page.route.id === '/');
 	const docs = $derived(page.route.id?.startsWith('/docs') ?? false);
 	const guide = $derived(docs || page.route.id === '/brand');
 	const description = $derived(
 		home || docs
-			? 'Star 9 UI menyediakan komponen siap pakai untuk membangun aplikasi web, iOS, dan Android.'
+			? 'Starnine UI menyediakan komponen siap pakai untuk membangun aplikasi web, iOS, dan Android.'
 			: 'Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa gradient. Salin kodenya, ubah, jadikan milikmu.'
 	);
 
@@ -79,8 +79,8 @@
 	<link rel="icon" href={favicon} />
 	<meta name="description" content={description} />
 	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content="Star 9 UI" />
-	<meta property="og:title" content="Star 9 UI" />
+	<meta property="og:site_name" content="Starnine UI" />
+	<meta property="og:title" content="Starnine UI" />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={page.url.origin + page.url.pathname} />
 	<meta property="og:image" content={socialImage} />

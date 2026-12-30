@@ -1,6 +1,6 @@
 // @ts-nocheck
 /*
- * Three figures adapted for Star 9 UI from @lucasmarkes/hairline 0.5.0, bundled with its engine,
+ * Three figures adapted for Starnine UI from @lucasmarkes/hairline 0.5.0, bundled with its engine,
  * which the package does not export. Plug, lockers and laptop come straight from the package.
  *
  * MIT License

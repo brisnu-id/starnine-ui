@@ -7,7 +7,7 @@ export const GET: RequestHandler = ({ url }) => {
 	const block = (lang: string, code: string) => ['```' + lang, code, '```'].join('\n');
 	return text(
 		[
-			'# Mulai dengan Star 9 UI',
+			'# Mulai dengan Starnine UI',
 			introduction,
 			'## Instalasi',
 			...platforms(url.origin).flatMap((p) => ['### ' + p.title, block('bash', p.command), p.note]),

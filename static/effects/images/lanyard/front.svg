@@ -9,7 +9,7 @@
   </defs>
   <rect width="1024" height="1440" fill="#ffffff"/>
   <use href="#mark" transform="translate(88 70) scale(0.672727)" fill="#e5e5e5"/>
-  <text x="940" y="118" text-anchor="end" font-family="'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="600" fill="#0a0a0a">Star 9 UI</text>
+  <text x="940" y="118" text-anchor="end" font-family="'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="600" fill="#0a0a0a">Starnine UI</text>
   <use href="#mark" transform="translate(282 490) scale(2.606818)" fill="#000000"/>
   <text x="88" y="1360" font-family="'Helvetica Neue', Arial, sans-serif" font-size="44" fill="#737373">Komponen antarmuka</text>
 </svg>

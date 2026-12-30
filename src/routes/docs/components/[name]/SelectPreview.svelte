@@ -45,7 +45,7 @@
 	const states = ['Default', 'Selected', 'Disabled', 'Error', 'Disabled option', 'Empty'] as const;
 	const prompt = $derived(
 		[
-			'## Star 9 UI — Select (Svelte 5)',
+			'## Starnine UI — Select (Svelte 5)',
 			'Gunakan Select untuk memilih satu nilai. Hubungkan label dengan id dan simpan nilai dengan bind:value.',
 			'Tinggi kontrol dan opsi di desktop masing-masing 36/32 px untuk sm, 46/32 px untuk md (default), dan 56/48 px untuk lg. Di layar hingga 40rem, tinggi opsi sm dan md menjadi 44 px. Gunakan disabled untuk seluruh kontrol atau disabled: true pada opsi tertentu. Opsi nonaktif dilewati saat navigasi keyboard.',
 			'Properti icon menerima snippet Svelte yang tampil di sebelah label opsi dan nilai terpilih. Tetap isi label teks untuk pembaca layar.',

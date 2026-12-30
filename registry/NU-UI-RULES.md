@@ -1,6 +1,6 @@
-# Aturan Star 9 UI
+# Aturan Starnine UI
 
-File ini ikut terpasang bersama Star 9 UI. Berlaku untuk developer dan AI agent: baca sebelum menulis UI.
+File ini ikut terpasang bersama Starnine UI. Berlaku untuk developer dan AI agent: baca sebelum menulis UI.
 
 ## Pasang
 

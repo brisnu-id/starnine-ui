@@ -41,7 +41,7 @@
 	);
 	const prompt = $derived(
 		[
-			'## Star 9 UI — ' + doc.title + ' (Svelte 5)',
+			'## Starnine UI — ' + doc.title + ' (Svelte 5)',
 			doc.description,
 			guide.access,
 			...(doc.name === 'avatar'

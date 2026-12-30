@@ -90,7 +90,7 @@ export const components: Record<string, [string, string]> = {
 		'Pilih dari 12 layout untuk halaman depan situsmu. Coba tiap contoh dan salin kodenya.'
 	],
 	illustration: ['Illustration', 'Enam ilustrasi garis isometrik yang bergerak mengikuti pointer.'],
-	logo: ['Logo', 'Logo Star 9 UI dalam empat varian warna.'],
+	logo: ['Logo', 'Logo Starnine UI dalam empat varian warna.'],
 	navbar: ['Navbar', 'Navigasi atas dengan logo, tautan aktif, dan menu ringkas di layar kecil.'],
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
@@ -256,7 +256,7 @@ for (const [name, entry] of platformItems)
 export const items: Record<string, RegistryItem> = Object.fromEntries([
 	...platformItems,
 	item('styles', 'Gaya dasar', 'Token, class komponen, dan aturan. Untuk React atau HTML.', styles),
-	item('rules', 'Aturan', 'Aturan pemakaian Star 9 UI.', rules),
+	item('rules', 'Aturan', 'Aturan pemakaian Starnine UI.', rules),
 	item('fonts', 'Font', 'Sora, Geist, dan Geist Mono yang di-host sendiri.', fonts.files, [
 		...fonts.dependencies
 	]),

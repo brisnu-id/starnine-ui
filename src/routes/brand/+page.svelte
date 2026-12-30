@@ -113,7 +113,7 @@
 </script>
 
 <svelte:head>
-	<title>Brand kit · Star 9 UI</title>
+	<title>Brand kit · Starnine UI</title>
 </svelte:head>
 
 <GuideFrame
@@ -135,7 +135,7 @@
 	<section id="logo" data-reveal class="grid grid-cols-1 gap-4">
 		<h2>Logo proyekmu</h2>
 		<p class="nu-page-description">
-			Pilih varian logo yang terlihat jelas di atas latar proyekmu. Contoh ini memakai logo Star 9
+			Pilih varian logo yang terlihat jelas di atas latar proyekmu. Contoh ini memakai logo Starnine
 			UI dengan bintang berujung sembilan.
 		</p>
 		<div data-reveal class="grid gap-4 sm:grid-cols-3">

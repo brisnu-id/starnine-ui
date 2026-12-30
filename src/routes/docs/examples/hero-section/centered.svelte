@@ -6,7 +6,7 @@
 <HeroSection
 	layout="centered"
 	heading="h2"
-	eyebrow="Star 9 UI"
+	eyebrow="Starnine UI"
 	title="Mulai dari satu komponen"
 	description="Pilih komponen, salin kode, lalu sesuaikan warna dan tipografi dengan identitas produkmu."
 >

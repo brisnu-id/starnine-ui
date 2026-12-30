@@ -15,7 +15,7 @@
 	const logos = { react, svelte, swift, kotlin };
 	const button = resolve('/docs/components/[name]', { name: 'button' });
 	const sections = $derived([
-		['mulai', 'Mulai dengan Star 9 UI'],
+		['mulai', 'Mulai dengan Starnine UI'],
 		['pasang', 'Instalasi'],
 		['pakai', 'Siapkan gaya di React'],
 		['sveltekit', data.svelteKit.title],
@@ -42,11 +42,11 @@
 </script>
 
 <svelte:head>
-	<title>Pengantar · Star 9 UI</title>
+	<title>Pengantar · Starnine UI</title>
 </svelte:head>
 
 <GuideFrame
-	title="Star 9 UI"
+	title="Starnine UI"
 	description="Komponen antarmuka untuk web, iOS, dan Android."
 	eyebrow={['Dokumentasi', 'Mulai']}
 	docs={data.navigationDocs}
@@ -57,7 +57,7 @@
 		<a href={button}>Button &nbsp; →</a>
 	{/snippet}
 	<section id="mulai">
-		<h2>Mulai dengan Star 9 UI</h2>
+		<h2>Mulai dengan Starnine UI</h2>
 		<p>{data.introduction}</p>
 		<div class="actions">
 			<a href={button}>Lihat Button →</a>
