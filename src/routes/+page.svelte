@@ -28,7 +28,7 @@
 	<div class="wrap">
 		<section class="hero">
 			<div class="hero-copy">
-				<h1><span>NU</span> <span>Design System</span></h1>
+				<h1><span>NU</span> <span>Design</span> <span>System</span></h1>
 				<p>
 					Bangun situs web dan aplikasi Nahdlatul Ulama dengan
 					komponen Starnine UI, dari desain hingga kode.
@@ -246,8 +246,8 @@
 	h1 span {
 		display: block;
 	}
-	h1 span:last-child {
-		color: var(--nu-accent);
+	h1 span:first-child {
+		color: var(--nu-primary);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.hero {
@@ -257,8 +257,11 @@
 			transform-origin: left bottom;
 			animation: title-rise 950ms var(--hero-ease) backwards;
 		}
-		h1 span:last-child {
+		h1 span:nth-child(2) {
 			animation-delay: 150ms;
+		}
+		h1 span:nth-child(3) {
+			animation-delay: 300ms;
 		}
 		.illustration {
 			animation: assemble 1100ms var(--hero-ease) 120ms backwards;
