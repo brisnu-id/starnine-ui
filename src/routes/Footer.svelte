@@ -1,6 +1,6 @@
 <footer class="py-12 text-center text-sm text-(--nu-muted)">
 	<p class="m-0">
-		Dibuat oleh Starnine UI. Kode sumbernya ada di
+		Kode sumber Starnine UI tersedia di
 		<a
 			class="underline underline-offset-4 hover:text-(--nu-ink)"
 			href="https://github.com/pradityaaldi/nuix"

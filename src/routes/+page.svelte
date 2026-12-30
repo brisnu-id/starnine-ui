@@ -65,27 +65,6 @@
 				<HeroDemo />
 			</div>
 		</section>
-		<section id="brisnu" data-reveal>
-			<div>
-				<h2>Motif bintang BRISNU</h2>
-				<p>
-					Starnine UI membawa motif bintang BRISNU ke layar lewat komponen Star Texture. Gunakan
-					pola ini sebagai latar untuk menyambut pengguna layanan NU.
-				</p>
-				<a href={resolve('/docs/components/[name]', { name: 'star-texture' })}>
-					Jelajahi Star Texture <span aria-hidden="true">→</span>
-				</a>
-			</div>
-			<div class="character">
-				<Texture background="transparent" lineColor="rgb(7 59 50 / 0.25)" paused />
-				<img
-					src="/landing/karakter-nu.svg"
-					width="400"
-					height="400"
-					alt="Karakter NU berpeci hitam dan berbaju koko hijau melambaikan tangan"
-				/>
-			</div>
-		</section>
 		<section data-reveal>
 			<h2>Satu desain,<br />beragam layar.</h2>
 			<div class="gallery" data-reveal>
@@ -356,61 +335,14 @@
 		letter-spacing: -0.051923em;
 		margin-bottom: min(4.58333vw, 66px);
 	}
-	section:nth-child(n + 3) {
+	section:nth-child(n + 2) {
 		margin-top: min(9.236vw, 133px);
 	}
-	section:nth-child(5) {
+	section:nth-child(4) {
 		margin-top: min(8.8889vw, 128px);
 	}
-	section:nth-child(6) {
+	section:nth-child(5) {
 		margin-top: min(8.4722vw, 122px);
-	}
-	#brisnu {
-		display: grid;
-		grid-template-columns: 55fr 45fr;
-		align-items: center;
-		background: #e4f7ed;
-		border-radius: var(--nu-radius-card);
-		overflow: hidden;
-	}
-	#brisnu > div:first-child {
-		padding: clamp(24px, 4.5vw, 64px);
-	}
-	#brisnu h2 {
-		margin-bottom: 16px;
-		color: #073b32;
-	}
-	#brisnu p {
-		font-size: clamp(16px, 1.389vw, 20px);
-		line-height: 1.5;
-		color: #344d43;
-	}
-	#brisnu a {
-		display: inline-flex;
-		align-items: center;
-		gap: 10px;
-		margin-top: 24px;
-		font-weight: 600;
-		color: #086643;
-	}
-	#brisnu a:hover {
-		text-decoration: underline;
-		text-underline-offset: 4px;
-	}
-	.character {
-		position: relative;
-		isolation: isolate;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-self: stretch;
-		place-items: end center;
-		padding-top: 20px;
-	}
-	.character :global(.nu-texture) {
-		mask-image: linear-gradient(to right, transparent, black 30%);
-	}
-	.character img {
-		width: min(90%, 400px);
 	}
 	.gallery {
 		display: grid;
@@ -554,7 +486,7 @@
 			font-size: clamp(26px, 6.6vw, 40px);
 			margin-bottom: 32px;
 		}
-		section:nth-child(n + 3) {
+		section:nth-child(n + 2) {
 			margin-top: 72px;
 		}
 		.gallery {
@@ -566,19 +498,9 @@
 			height: 100%;
 			object-fit: cover;
 		}
-		#brisnu,
 		.brand,
 		.resources {
 			grid-template-columns: 1fr;
-		}
-		.character {
-			padding-top: 0;
-		}
-		.character :global(.nu-texture) {
-			mask-image: linear-gradient(transparent, black 30%);
-		}
-		.character img {
-			width: min(78%, 300px);
 		}
 		.brand p {
 			font-size: 18px;
