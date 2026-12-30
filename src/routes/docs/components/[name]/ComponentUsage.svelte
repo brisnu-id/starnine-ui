@@ -4,7 +4,6 @@
 	import PreviewHeader from './PreviewHeader.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';
 	import Customize from '../../Customize.svelte';
-	import Playground from '../../Playground.svelte';
 	import TexturePreview from './TexturePreview.svelte';
 	import SelectPreview from './SelectPreview.svelte';
 	import HeroGallery from './HeroGallery.svelte';
@@ -15,20 +14,24 @@
 
 	let {
 		doc,
+		Preview,
 		category,
 		layout,
 		values = $bindable()
-	}: { doc: Doc; category: string; layout?: HeroLayout; values: Values } = $props();
-	const previews = import.meta.glob<Component>('../../examples/*.svelte', {
-		import: 'default',
-		eager: true
-	});
+	}: {
+		doc: Doc;
+		Preview?: Component;
+		category: string;
+		layout?: HeroLayout;
+		values: Values;
+	} = $props();
 	const effects = import.meta.glob<Component>('../../effects/*.svelte', { import: 'default' });
-	const Preview = $derived(previews[`../../examples/${doc.name}.svelte`]);
+
 	const playground = $derived(playgrounds[doc.name]);
 	const guide = $derived(guidance(doc.name, category));
 	let editing = $state(false);
 
+	const trendPreview = $derived(category === 'Chart' && doc.name !== 'contribution-chart');
 	const variants = ['badge', 'alert', 'logo', 'illustration', 'choice', 'dropdown'];
 	const title = $derived(
 		doc.name === 'tooltip'
@@ -68,14 +71,15 @@
 	<HeroGallery {layout} {prompt} />
 {:else if doc.name === 'select'}
 	<SelectPreview code={doc.code} />
-{:else if doc.textureSize}
+{:else if doc.textureSize && Preview}
 	<TexturePreview Example={Preview} size={doc.textureSize} {title} {prompt} />
 {:else}
 	<section
 		id="pratinjau"
 		aria-label="Pratinjau"
 		class="nu-card preview-panel"
-		class:breadcrumb-preview={doc.name === 'breadcrumbs'}
+		class:compact-preview={doc.name === 'breadcrumbs' || trendPreview}
+		class:trend-preview={trendPreview}
 	>
 		<PreviewHeader {title} {prompt}>
 			{#snippet controls()}
@@ -113,8 +117,10 @@
 					{/await}
 				{/if}
 			{:else if playground && editing}
-				<Playground name={doc.name} {values} />
-			{:else}
+				{#await import('../../Playground.svelte') then { default: Playground }}
+					<Playground name={doc.name} {values} />
+				{/await}
+			{:else if Preview}
 				<Preview />
 			{/if}
 		</div>
@@ -187,16 +193,28 @@
 		display: flex;
 		min-width: 0;
 	}
-	.breadcrumb-preview {
+	.compact-preview {
 		display: grid;
 	}
-	.breadcrumb-preview :global(.preview-header) {
+	.compact-preview :global(.preview-header) {
 		grid-area: 1 / 1;
 		place-self: start end;
 		z-index: 1;
 	}
-	.breadcrumb-preview .demo {
+	.compact-preview .demo {
 		grid-area: 1 / 1;
+		margin-top: 0;
+	}
+	@media (max-width: 360px) {
+		.trend-preview .demo {
+			grid-area: 2/1;
+			margin-top: 8px;
+		}
+	}
+	.trend-preview :global(.preview-header) {
+		margin-right: 0;
+	}
+	.trend-preview :global(.preview-header .actions) {
 		margin-top: 0;
 	}
 	.demo :global(> *) {

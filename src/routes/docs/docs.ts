@@ -1,7 +1,17 @@
+import { tailwindNote } from './tailwindNote';
 // The docs pages, the .md pages and llms.txt are all built from this list.
 import type { Language } from './highlight.server';
 import { heroLayouts } from './hero';
-import { FOLDER, components, items, ported, svelteComponents, textures } from '../r/registry';
+import {
+	FOLDER,
+	charts,
+	chartVariants,
+	components,
+	items,
+	ported,
+	svelteComponents,
+	textures
+} from '../r/registry';
 
 const examples = import.meta.glob<string>('./examples/*.svelte', {
 	query: '?raw',
@@ -147,16 +157,19 @@ export const componentDocs = Object.entries(components).map(([name, [title, desc
 	doc(name, name === 'hero-section' ? 'Hero Section' : title, description)
 );
 
-export const svelteDocs: Doc[] = Object.entries({ ...svelteComponents, ...textures }).map(
-	([name, [title, description]]) => ({
+export const svelteDocs: Doc[] = Object.entries({ ...svelteComponents, ...textures })
+	.filter(([name]) => name !== 'chart')
+	.map(([name, [title, description]]) => ({
 		...doc(name, title.replace(/([a-z])([A-Z])/g, '$1 $2'), description),
 		install: [name],
 		classes: '',
-		props: interfaces(items[name in textures ? 'texture' : name].files[0].content),
+		props:
+			name in chartVariants
+				? interfaces(items.chart.files[0].content).replace(/^\s*type\?:.*$/m, '')
+				: interfaces(items[name in textures ? 'texture' : name].files[0].content),
 		textureSize: textures[name as keyof typeof textures]?.[2],
 		svelteOnly: true
-	})
-);
+	}));
 
 /** Effects whose component and example are both in place. */
 export const effectDocs: Doc[] = ported
@@ -206,6 +219,7 @@ const groups: [string, string[]][] = [
 	['Status', ['avatar', 'alert', 'badge', 'tooltip', 'empty-state']],
 	['Tata letak', ['card', 'hero-section', 'page-header', 'table', 'navbar', 'breadcrumbs', 'nav']],
 	['Brand', ['logo', 'illustration']],
+	['Chart', Object.keys(charts)],
 	['Texture', Object.keys(textures)],
 	...['Teks bergerak', 'Animasi', 'Latar', 'Interaktif', 'Mikro'].map(
 		(category): [string, string[]] => [
@@ -228,10 +242,6 @@ if (docs.length !== all.length) throw new Error('docs: a page has no category');
 
 export const installCommand = (origin: string, ...names: string[]) =>
 	`npx shadcn@latest add ${names.map((name) => `${origin}/r/${name}.json`).join(' ')}`;
-
-/** The examples lay themselves out with utilities that the kit itself does not ship. */
-export const tailwindNote =
-	'Class tata letak di contoh (grid, gap, sm: dan sejenisnya) adalah Tailwind, bukan bagian Starnine UI. Tanpa Tailwind, ganti dengan CSS-mu sendiri.';
 
 const fence = (language: string, code: string) => `\`\`\`${language}\n${code}\n\`\`\``;
 

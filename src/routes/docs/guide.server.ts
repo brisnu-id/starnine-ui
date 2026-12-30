@@ -1,4 +1,5 @@
-import { installCommand, tailwindNote } from './docs';
+import { installCommand } from './docs';
+import { tailwindNote } from './tailwindNote';
 
 export const introduction =
 	'Gunakan komponen siap pakai untuk membangun antarmuka web, iOS, dan Android dengan warna, tipografi, dan pola interaksi yang konsisten.';

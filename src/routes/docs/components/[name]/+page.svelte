@@ -157,6 +157,7 @@
 				{#if isButton}<ButtonUsage />
 				{:else if !data.doc.effect || tab === 'preview'}<ComponentUsage
 						doc={data.doc}
+						Preview={data.Preview}
 						layout={data.layout}
 						{category}
 						bind:values={settings[data.doc.name]}

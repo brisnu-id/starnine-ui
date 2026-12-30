@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { heroLayouts } from '../../hero';
-	import { tailwindNote } from '../../docs';
+	import { tailwindNote } from '../../tailwindNote';
 	import GuideCode from '../../GuideCode.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';
 	import CopyButton from '../../CopyButton.svelte';

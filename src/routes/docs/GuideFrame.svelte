@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { Logo } from '#lib';
+	import Logo from '#lib/components/Logo.svelte';
 	import Texture from '#lib/components/Texture.svelte';
 	import GuideNav from './GuideNav.svelte';
 	import GuideIcon from './GuideIcon.svelte';

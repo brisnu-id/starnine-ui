@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from '#lib';
+	import Button from '#lib/components/Button.svelte';
 	import buttonSource from '#lib/components/Button.svelte?raw';
 	import PreviewHeader from './PreviewHeader.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';

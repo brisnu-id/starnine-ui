@@ -6,7 +6,7 @@
 	import { page } from '$app/state';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import favicon from '#lib/assets/brand/favicon.svg';
-	import { Logo } from '#lib';
+	import Logo from '#lib/components/Logo.svelte';
 	import CommandPalette from './CommandPalette.svelte';
 	import Footer from './Footer.svelte';
 	import BrisnuFooter from './BrisnuFooter.svelte';

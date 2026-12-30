@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Avatar, Logo } from '#lib';
+	import Avatar from '#lib/components/Avatar.svelte';
+	import Logo from '#lib/components/Logo.svelte';
 	import GuideIcon from '../../GuideIcon.svelte';
 	import { categoryIcons } from '../../icons/navigation';
 	let { name, category }: { name: string; category: string } = $props();

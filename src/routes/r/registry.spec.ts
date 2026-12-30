@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import index from '../../lib/index.ts?raw';
 import pkg from '../../../package.json';
 import { effects } from './effects';
-import { items, ported, svelteComponents, textures } from './registry';
+import { charts, chartVariants, items, ported, svelteComponents, textures } from './registry';
 
 const exported = [...index.matchAll(/default as (\w+)/g)].map((match) => match[1]);
 
@@ -24,7 +24,16 @@ describe('registry', () => {
 				);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(40);
+		expect(items.all.files).toHaveLength(48);
+		expect(items.all.files).toContainEqual(items.chart.files[0]);
+		for (const name of Object.keys(charts)) {
+			if (name in chartVariants) expect(items[name].files).toContainEqual(items.chart.files[0]);
+			expect(items.all.files).toContainEqual(items[name].files[0]);
+		}
+		for (const name of ['all', 'chart', ...Object.keys(charts)])
+			expect(items[name].dependencies).toEqual(
+				expect.arrayContaining(['d3-array', '@types/d3-array'])
+			);
 		for (const suffix of ['', '-react']) {
 			for (const group of ['breadcrumbs', 'all'])
 				expect(items[group + suffix].files.map((file) => file.path)).toContain(

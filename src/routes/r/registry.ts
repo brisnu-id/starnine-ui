@@ -94,7 +94,46 @@ export const components: Record<string, [string, string]> = {
 	navbar: ['Navbar', 'Navigasi atas dengan logo, tautan aktif, dan menu ringkas di layar kecil.'],
 	'page-header': ['PageHeader', 'Judul halaman dengan label kecil, keterangan, dan aksi.']
 };
+
+export const chartVariants = {
+	'area-chart': [
+		'AreaChart',
+		'Lihat tren kunjungan harian dan bandingkan total 7, 14, atau 30 hari dengan periode sebelumnya.'
+	],
+	'line-chart': [
+		'LineChart',
+		'Ikuti tren pendaftar harian dan bandingkan total 7, 14, atau 30 hari dengan periode sebelumnya.'
+	],
+	'bar-chart': [
+		'BarChart',
+		'Bandingkan pesanan harian selama 7, 14, atau 30 hari. Sorot batang untuk melihat jumlah pesanan pada tanggal tersebut.'
+	],
+	'dot-chart': [
+		'DotChart',
+		'Lihat waktu respons harian dan bandingkan rata-rata 7, 14, atau 30 hari dengan periode sebelumnya.'
+	]
+} as const;
+export const charts = {
+	...chartVariants,
+	'donut-chart': [
+		'DonutChart',
+		'Lihat porsi kunjungan dari tiap sumber selama 7, 14, atau 30 hari. Pilih segmen atau label untuk membaca nilainya.'
+	],
+	'pie-chart': [
+		'PieChart',
+		'Bandingkan penjualan per kategori selama 7, 14, atau 30 hari dalam bentuk lingkaran penuh, cincin, atau setengah lingkaran.'
+	],
+	'contribution-chart': [
+		'ContributionChart',
+		'Jelajahi aktivitas 365 hari lewat kalender 3D dan peta warna harian. Lihat hari tersibuk dan rentetan hari aktif.'
+	]
+} as const;
 export const svelteComponents = {
+	...charts,
+	chart: [
+		'Chart',
+		'Grafik D3 interaktif dengan animasi saat data berubah. Pilih area, garis, batang, titik, atau donat.'
+	],
 	'rich-text-editor': [
 		'RichTextEditor',
 		'Atur jenis huruf, warna, perataan, dan spasi paragraf. Tambahkan judul, daftar centang, tautan, dan kutipan.'
@@ -145,6 +184,11 @@ const packages = (content: string) => [
 	)
 ];
 
+function chartDependencies(name: string) {
+	const file =
+		name === 'chart' || name in chartVariants ? 'Chart' : charts[name as keyof typeof charts][0];
+	return packages(component(file).content).flatMap((pkg) => [pkg, '@types/' + pkg]);
+}
 const fontCatalog = lib('components/googleFonts.ts');
 const editorDependencies = packages(component('RichTextEditor').content);
 
@@ -268,6 +312,7 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			description,
 			[
 				component(svelte),
+				...(name in chartVariants ? [component('Chart')] : []),
 				...(name === 'navbar' ? [component('Dropdown'), ...extras.dropdown.files] : []),
 				...(name === 'breadcrumbs' ? [component('Tooltip'), ...extras.tooltip.files] : []),
 				...(name === 'rich-text-editor'
@@ -277,7 +322,11 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 				...(extras[name]?.files ?? []),
 				...styles
 			],
-			name === 'rich-text-editor' ? editorDependencies : extras[name]?.dependencies
+			name === 'rich-text-editor'
+				? editorDependencies
+				: name === 'chart' || name in charts
+					? chartDependencies(name)
+					: extras[name]?.dependencies
 		)
 	),
 	item('texture', 'Texture', 'Lima pola geometris untuk latar.', [
@@ -328,6 +377,7 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 		],
 		[
 			...editorDependencies,
+			...new Set(['chart', ...Object.keys(charts)].flatMap(chartDependencies)),
 			...fonts.dependencies,
 			...Object.values(extras).flatMap((extra) => extra.dependencies)
 		]

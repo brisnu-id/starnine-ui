@@ -32,9 +32,12 @@
 	const matches = (doc: PageProps['data']['navigationDocs'][number]) =>
 		(!categoryFilter || doc.category === categoryFilter) &&
 		doc.title.toLowerCase().includes(search.trim().toLowerCase());
+	const charts = $derived(docs.filter((doc) => doc.category === 'Chart'));
 	const textures = $derived(docs.filter((doc) => doc.category === 'Texture'));
 	const effects = $derived(
-		docs.filter((doc) => !components.includes(doc) && doc.category !== 'Texture')
+		docs.filter(
+			(doc) => !components.includes(doc) && !charts.includes(doc) && !textures.includes(doc)
+		)
 	);
 	const categories = $derived([...new Set(effects.map((doc) => doc.category))]);
 	let search = $state('');
@@ -87,11 +90,11 @@
 				{/each}
 			</select>
 		{/if}
-		{#each [components, textures] as group (group)}
+		{#each [components, charts, textures] as group (group)}
 			{@const list = catalog ? group.filter(matches) : group}
 			{@const index = list.findIndex((doc) => doc.slug === component)}
 			{#if list.length}
-				{#if group === textures}<h2>Texture</h2>{/if}
+				{#if group !== components}<h2>{list[0].category}</h2>{/if}
 				<div class:sections={index >= 0} style:--row={index}>
 					{#each list as doc (doc.slug)}
 						<a

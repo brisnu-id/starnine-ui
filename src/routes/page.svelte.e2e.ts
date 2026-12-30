@@ -30,6 +30,179 @@ test('component page shows a working preview next to its code', async ({ page })
 	);
 });
 
+test('Contribution Chart shares the selected date across both views', async ({ page }) => {
+	await page.goto('/docs/components/contribution-chart', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const canvas = preview.locator('canvas');
+	await expect(canvas).toBeVisible();
+	const bounds = await canvas.boundingBox();
+	// The tallest column is June 3, week 22, row 3. Its top is unobstructed.
+	await canvas.hover({
+		position: { x: (bounds!.width * 260) / 600, y: (bounds!.height * 129) / 366 }
+	});
+	await expect(preview.locator('output')).toContainText('3 Jun · 53');
+	await expect(preview.locator('.scroll rect')).toHaveAttribute('x', '250');
+	await preview.getByRole('button', { name: 'Kalender' }).click();
+	await expect(canvas).toHaveCount(0);
+	await preview.getByRole('slider').focus();
+	await page.keyboard.press('ArrowLeft');
+	await expect(preview.locator('output')).toContainText('30 Des');
+	await preview.getByRole('button', { name: '3D' }).click();
+	await expect(canvas).toBeVisible();
+	const previous = await canvas.elementHandle();
+	const refresh = preview.getByRole('button', { name: 'Refresh pratinjau' });
+	await refresh.click();
+	await previous.waitForElementState('hidden');
+	await expect(canvas).toBeVisible();
+	await expect(preview.getByRole('button', { name: '3D' })).toHaveAttribute('aria-pressed', 'true');
+	await expect(refresh).toBeFocused();
+});
+
+test('Chart overview redirects to the individual Area Chart', async ({ page }) => {
+	await page.goto('/docs/components/chart', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const chart = preview.getByRole('img', { name: 'Kunjungan harian' });
+	await expect(chart.locator('path[fill^="url"]')).toBeVisible();
+	await expect(chart.locator('circle').last()).toBeVisible();
+	await expect(chart.getByText('1 Jun', { exact: true })).toBeVisible();
+	await preview.getByRole('button', { name: '7 hari' }).click();
+	await expect(chart.getByText('24 Jun', { exact: true })).toBeVisible();
+	await preview.getByRole('slider').focus();
+	await page.keyboard.press('End');
+	await expect(preview.locator('output')).toContainText('30 Jun');
+	await expect(preview.locator('output')).toContainText('382');
+	await expect(preview.locator('output i')).toHaveCount(0);
+	for (const days of [14, 30, 7, 14]) {
+		await preview.getByRole('button', { name: days + ' hari' }).click();
+	}
+	await expect(preview.locator('.metric strong')).toHaveText('4.562');
+	await expect(chart.getByText('17 Jun', { exact: true })).toHaveAttribute('opacity', '1');
+	await expect(preview.getByRole('slider')).toHaveAttribute('min', '16');
+	await expect(page).toHaveURL(/components\/area-chart$/);
+	await expect(page.getByRole('link', { name: 'Semua Chart' })).toHaveCount(0);
+});
+
+test('Line Chart zooms without a fill and keeps the latest date anchored', async ({ page }) => {
+	await page.goto('/docs/components/line-chart', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const chart = preview.getByRole('img', { name: 'Pendaftar harian' });
+	await expect(chart.locator('path[fill="none"]')).toBeVisible();
+	await expect(chart.locator('linearGradient')).toHaveCount(0);
+	for (const period of [7, 14, 30, 7]) {
+		await preview.getByRole('button', { name: period + ' hari' }).click();
+	}
+	await expect(preview.locator('.metric strong')).toHaveText('590');
+	const slider = preview.getByRole('slider');
+	await slider.focus();
+	await expect(preview.locator('output')).toContainText('24 Jun');
+	await slider.press('End');
+	await expect(preview.locator('output')).toContainText('30 Jun');
+	await expect(preview.locator('output strong')).toHaveText('91');
+	await expect(preview.locator('output i')).toHaveCount(0);
+});
+
+test('Bar Chart keeps tooltip dates aligned after rapid switches', async ({ page }) => {
+	await page.goto('/docs/components/bar-chart', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const chart = preview.getByRole('img', { name: 'Pesanan harian' });
+	const bars = chart.locator('rect.bar');
+	await expect(bars).toHaveCount(30);
+	for (const days of [7, 14, 30, 7]) {
+		await preview.getByRole('button', { name: days + ' hari' }).click();
+	}
+	await expect(bars).toHaveCount(7);
+	await expect(preview.locator('.metric strong')).toHaveText('1.040');
+	await bars.nth(3).hover();
+	await expect(preview.locator('output')).toContainText('27 Jun');
+	await expect(preview.locator('output strong')).toHaveText('109');
+	const slider = preview.getByRole('slider');
+	await slider.focus();
+	await slider.press('End');
+	await expect(preview.locator('output strong')).toHaveText('162');
+	await expect(preview.locator('output i')).toHaveCount(0);
+});
+
+test('Dot Chart follows the active range and reports the mean response time', async ({ page }) => {
+	await page.goto('/docs/components/dot-chart', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const dots = preview.locator('circle.dot');
+	await expect(dots).toHaveCount(30);
+	for (const days of [7, 14, 30, 7])
+		await preview.getByRole('button', { name: days + ' hari' }).click();
+	await expect(dots).toHaveCount(7);
+	await expect(preview.locator('.metric strong')).toHaveText('99,9 ms');
+	await dots.nth(3).hover();
+	await expect(preview.locator('output')).toContainText('27 Jun');
+	await expect(preview.locator('output strong')).toHaveText('109 ms');
+	await expect(preview.locator('output i')).toHaveCount(0);
+	const slider = preview.getByRole('slider');
+	await slider.focus();
+	await slider.press('End');
+	await expect(preview.locator('output strong')).toHaveText('67 ms');
+	await slider.press('Escape');
+	await expect(preview.locator('output')).toHaveCount(0);
+});
+
+test('Donut Chart keeps the selected source through a period change', async ({ page }) => {
+	await page.goto('/docs/components/donut-chart', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	const source = preview.getByRole('button', { name: /Media sosial/ });
+	await source.click();
+	await expect(source).toHaveAttribute('aria-pressed', 'true');
+	await preview.getByRole('button', { name: '7 hari' }).click();
+	await expect(preview.locator('.metric strong')).toHaveText('1.058');
+	await expect(preview.locator('output strong')).toHaveText('294');
+	await expect(preview.locator('output')).toContainText('Media sosial');
+	await source.focus();
+	await source.press('ArrowRight');
+	await expect(preview.locator('output')).toContainText('Langsung');
+	await page.keyboard.press('Escape');
+	await expect(preview.locator('output strong')).toHaveText('1.058');
+});
+
+test('Pie Chart preserves its period when switching shapes', async ({ page }) => {
+	await page.goto('/docs/components/pie-chart', { waitUntil: 'networkidle' });
+	const preview = page.locator('#pratinjau');
+	for (const days of [14, 30, 7])
+		await preview.getByRole('button', { name: days + ' hari' }).click();
+	await expect(preview.locator('.metric strong')).toHaveText('960');
+	const category = preview.getByRole('button', { name: /Produk/ });
+	await category.click();
+	await expect(preview.locator('output')).toContainText('319');
+	await expect(preview.locator('output i')).toHaveCount(0);
+	for (const name of ['Cincin', 'Setengah', 'Penuh']) {
+		const button = preview.getByRole('button', { name, exact: true });
+		await button.click();
+		await expect(button).toHaveAttribute('aria-pressed', 'true');
+		await expect(preview.getByRole('button', { name: '7 hari' })).toHaveAttribute(
+			'aria-pressed',
+			'true'
+		);
+	}
+});
+
+test('Chart sidebar opens each preview, example and install command', async ({ page }) => {
+	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
+	const sidebar = page.locator('.guide-layout > aside');
+	await expect(sidebar.getByRole('heading', { name: 'Chart', exact: true })).toBeVisible();
+	for (const name of ['Area', 'Line', 'Bar', 'Dot', 'Donut', 'Pie']) {
+		const link = sidebar.getByRole('link', { name: name + ' Chart', exact: true });
+		await link.click();
+		await expect(link).toHaveAttribute('aria-current', 'page');
+		await page.getByRole('tab', { name: 'Penggunaan' }).click();
+		const preview = page.locator('#pratinjau');
+		await expect(preview.getByRole('img')).toBeVisible();
+		const period = preview.getByRole('button', { name: '14 hari' });
+		await period.click();
+		await expect(period).toHaveAttribute('aria-pressed', 'true');
+		await page.getByRole('tab', { name: 'Kode' }).click();
+		await expect(page.locator('#pasang pre')).toContainText(
+			'/r/' + name.toLowerCase() + '-chart.json'
+		);
+		await expect(page.locator('#contoh pre')).toContainText(name + 'Chart.svelte');
+	}
+});
+
 test('the Button preview groups variants, states and sizes', async ({ page }) => {
 	await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
 	const preview = page.locator('#pratinjau');
@@ -304,7 +477,9 @@ test('Button deep links open the right panel on a narrow screen', async ({ page 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test('Date Picker closes on outside clicks without changing the selected date', async ({ page }) => {
+test('Date Picker closes on outside clicks without changing the selected date', async ({
+	page
+}) => {
 	await page.goto('/docs/components/date-picker', { waitUntil: 'networkidle' });
 	const preview = page.locator('#pratinjau');
 	const field = preview.getByRole('button', { name: /Tenggat tugas/ });

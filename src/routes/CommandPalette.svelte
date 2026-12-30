@@ -4,7 +4,11 @@
 	import { onMount, tick } from 'svelte';
 	import { categoryIcons, gridIcon } from './docs/icons/navigation';
 
-	import { StarTexture, HoneycombTexture, DiamondTexture, GridTexture, DotsTexture } from '#lib';
+	import StarTexture from '#lib/components/StarTexture.svelte';
+	import HoneycombTexture from '#lib/components/HoneycombTexture.svelte';
+	import DiamondTexture from '#lib/components/DiamondTexture.svelte';
+	import GridTexture from '#lib/components/GridTexture.svelte';
+	import DotsTexture from '#lib/components/DotsTexture.svelte';
 
 	const textures = {
 		'star-texture': { Pattern: StarTexture, cellSize: 48 },

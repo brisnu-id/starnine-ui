@@ -10,6 +10,8 @@ import type { PageServerLoad } from './$types';
 const runners = ['npx', 'pnpm dlx', 'bunx --bun', 'yarn dlx'];
 
 export const load: PageServerLoad = async ({ params, url }) => {
+	if (params.name === 'chart')
+		redirect(307, url.pathname.replace('/chart', '/area-chart') + url.search);
 	if (params.name === 'texture')
 		redirect(307, url.pathname.replace('/texture', '/star-texture') + url.search);
 	const index = docs.findIndex((doc) => doc.name === params.name);

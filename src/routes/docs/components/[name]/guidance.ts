@@ -6,6 +6,86 @@ export interface Guidance {
 }
 
 const guides: Record<string, Guidance> = {
+	'contribution-chart': {
+		parts: [
+			[
+				'Data',
+				'Masukkan date dalam format YYYY-MM-DD dan value berupa jumlah aktivitas. Entri pada tanggal yang sama dijumlahkan.'
+			],
+			[
+				'Periode',
+				'Kalender mencakup 365 hari hingga endDate atau tanggal terakhir dalam data. Hari tanpa data dihitung nol.'
+			],
+			[
+				'Tampilan',
+				'Gunakan view dengan nilai both, 3d, atau calendar. Atur duration dalam milidetik untuk animasi awal.'
+			]
+		],
+		good: 'Tentukan endDate hari ini untuk menghitung rentetan hari aktif sampai hari ini.',
+		avoid: 'Menggabungkan waktu lokal dan UTC tanpa menyamakan tanggal lebih dahulu.',
+		access:
+			'Tekan Tab lalu gunakan tombol panah untuk membaca aktivitas tiap tanggal. Kalender datar membantu membaca batang yang tertutup.'
+	},
+	'donut-chart': {
+		parts: [
+			[
+				'Data',
+				'Isi label dan value untuk setiap sumber kunjungan. Warna tiap segmen bisa diatur lewat color pada data.'
+			],
+			[
+				'Periode',
+				'Kirim nilai baru dalam urutan kategori yang sama saat berganti periode agar gerakan segmen mudah diikuti.'
+			],
+			[
+				'Angka',
+				'Gunakan formatValue untuk mengatur format jumlah. Atur duration menjadi 0 untuk mematikan animasi.'
+			]
+		],
+		good: 'Pilih kategori yang saling terpisah dan membentuk satu total.',
+		avoid: 'Memakai angka negatif atau total nol.',
+		access:
+			'Gunakan Tab untuk berpindah antartombol legenda dan Enter untuk memilih sumber kunjungan.'
+	},
+	'pie-chart': {
+		parts: [
+			[
+				'Data',
+				'Isi label dan value untuk tiap kategori. Gunakan color untuk mengubah warna segmen.'
+			],
+			[
+				'Tampilan',
+				'Pilih variant pie, ring, atau semi. Gunakan showTotal={false} jika total sudah ditampilkan di atas grafik.'
+			],
+			[
+				'Angka',
+				'Gunakan formatValue untuk menampilkan jumlah sesuai satuan data. Persentase dihitung dari total semua kategori.'
+			]
+		],
+		good: 'Gunakan sedikit kategori dengan total yang jelas.',
+		avoid: 'Menggunakan nilai negatif atau menghitung satu transaksi dalam dua kategori.',
+		access:
+			'Pilih kategori melalui tombol legenda dengan Tab dan Enter. Setiap tombol memuat jumlah dan persentase.'
+	},
+	chart: {
+		parts: [
+			[
+				'Data',
+				'Isi data dengan pasangan label singkat dan value berupa angka. Urutan data menentukan posisi saat animasi.'
+			],
+			[
+				'Tampilan',
+				'Gunakan type untuk mengganti grafik. Atur color untuk seluruh seri atau beri warna pada tiap titik.'
+			],
+			[
+				'Animasi',
+				'Atur duration dalam milidetik (bawaan 850). Gunakan 0 untuk menonaktifkan gerakan.'
+			]
+		],
+		good: 'Gunakan garis untuk tren dan batang untuk membandingkan kategori.',
+		avoid: 'Diagram donat untuk nilai negatif atau data yang totalnya nol.',
+		access:
+			'Beri nama grafik melalui label. Tekan Tab lalu gunakan tombol panah untuk membaca nilai. Animasi mengikuti preferensi pengurangan gerak perangkat.'
+	},
 	dialog: {
 		parts: [
 			['Judul', 'Sebutkan tindakan yang perlu dikonfirmasi, misalnya “Tutup aduan?”'],
@@ -424,9 +504,44 @@ const guides: Record<string, Guidance> = {
 	}
 };
 
+const chartTips: Record<string, [string, string]> = {
+	'area-chart': [
+		'Mulai sumbu nilai dari nol agar luas area sebanding dengan jumlahnya.',
+		'Mengisi area untuk data yang tidak memiliki urutan waktu.'
+	],
+	'line-chart': [
+		'Urutkan data dari waktu paling awal ke paling akhir.',
+		'Menghubungkan kategori yang tidak memiliki urutan.'
+	],
+	'bar-chart': [
+		'Gunakan label pendek agar nama kategori mudah dibaca.',
+		'Menampilkan terlalu banyak batang dalam ruang sempit.'
+	],
+	'dot-chart': [
+		'Gunakan satu titik untuk setiap pengamatan dengan satuan yang sama.',
+		'Mencampur beberapa satuan dalam satu skala.'
+	]
+};
+
 export function guidance(name: string, category: string): Guidance {
 	if (category === 'Texture') return guides.texture;
 	if (guides[name]) return guides[name];
+	if (category === 'Chart') {
+		const [good, avoid] = chartTips[name];
+		return {
+			...guides.chart,
+			parts: [
+				guides.chart.parts[0],
+				[
+					'Tampilan',
+					'Kirim seluruh seri melalui data. Ubah windowSize untuk memperbesar rentang tanggal terakhir tanpa mengubah skala vertikal.'
+				],
+				guides.chart.parts[2]
+			],
+			good,
+			avoid
+		};
+	}
 	const notes: Record<string, [string, string]> = {
 		'Teks bergerak': [
 			'Gunakan frasa singkat yang terbaca saat animasi berhenti.',
