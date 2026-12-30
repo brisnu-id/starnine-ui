@@ -16,8 +16,9 @@ export default defineConfig({
 			adapter: adapter()
 		})
 	],
-	// bundle runtime deps into the server build: prod ships build/ without node_modules
-	ssr: { noExternal: ['@lucasmarkes/hairline'] },
+	// adapter-node only checks array rules before externalizing production dependencies.
+	// Bundle them all because the release ships without node_modules.
+	ssr: { noExternal: [/.*/] },
 	test: {
 		expect: { requireAssertions: true },
 		projects: [
