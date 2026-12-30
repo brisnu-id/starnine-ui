@@ -1,13 +1,13 @@
 <script lang="ts">
 	import Avatar from '#lib/components/Avatar.svelte';
 
-	const photo = '/avatars/raka.svg';
+	const photo = '/avatars/raka.webp';
 	const sizes = { xs: 24, sm: 32, md: 40, lg: 48, xl: 64 } as const;
 	const team = [
 		['online', 'Online', 'Raka Putra', 'neutral', photo],
-		['away', 'Pergi', 'Ayu Lestari', 'purple', '/avatars/ayu.svg'],
-		['busy', 'Sibuk', 'Dimas Ali', 'blue', '/avatars/dimas.svg'],
-		['offline', 'Offline', 'Nisa Rahma', 'neutral', '/avatars/nisa.svg']
+		['away', 'Pergi', 'Ayu Lestari', 'purple', '/avatars/ayu.webp'],
+		['busy', 'Sibuk', 'Dimas Ali', 'blue', '/avatars/dimas.webp'],
+		['offline', 'Offline', 'Nisa Rahma', 'neutral', '/avatars/nisa.webp']
 	] as const;
 	let showPhoto = $state(true);
 </script>

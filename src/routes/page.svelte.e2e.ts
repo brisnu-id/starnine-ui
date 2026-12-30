@@ -587,7 +587,7 @@ test('Avatar previews switch photos and retain initials when images fail', async
 	await expect(user.locator('img')).toHaveCount(0);
 	await preview.getByRole('button', { name: 'Pakai foto' }).click();
 	await expect(user.locator('img')).toBeVisible();
-	await page.route('**/avatars/raka.svg', (route) => route.abort());
+	await page.route('**/avatars/raka.webp', (route) => route.abort());
 	await page.reload({ waitUntil: 'networkidle' });
 	await expect(photo.locator('img')).toBeHidden();
 	await expect(photo).toHaveText('RP');

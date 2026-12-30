@@ -45,7 +45,7 @@
 			doc.description,
 			guide.access,
 			...(doc.name === 'avatar'
-				? ['Ganti ilustrasi di /avatars/ dengan URL foto masing-masing pengguna.']
+				? ['Ganti contoh foto di /avatars/ dengan URL foto masing-masing pengguna.']
 				: []),
 			...(doc.name === 'dropdown'
 				? ['Gunakan href untuk tautan, onSelect untuk aksi, dan disabled untuk opsi nonaktif.']
