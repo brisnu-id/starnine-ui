@@ -61,7 +61,7 @@ ${buttonSource.trim()}
 4. Use \`type="submit"\` for form submissions and provide an accessible label for icon-only buttons.
 
 \`\`\`bash
-npx shadcn@latest add https://starnine.nuwaira.id/r/button.json
+npx shadcn@latest add https://brisnu-id.github.io/starnine-ui/r/button.json
 \`\`\`
 `);
 </script>

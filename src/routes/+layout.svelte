@@ -15,7 +15,7 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	const socialImage = $derived(page.url.origin + '/og.png?v=3');
+	const socialImage = $derived(page.url.origin + resolve('/').replace(/\/$/, '') + '/og.png?v=3');
 	const socialImageAlt =
 		'Starnine UI — Fondasi Produk Digital. Desain layar ponsel dan kode React untuk tampilan yang sama.';
 	const home = $derived(page.route.id === '/');
@@ -55,7 +55,7 @@
 				active: docs && !inComponents && !inAI
 			},
 			{ href: '/docs/components', label: 'Komponen', active: inComponents },
-			{ href: '/brand', label: 'Brand kit', active: path === resolve('/brand') },
+			{ href: '/brand', label: 'Brand kit', active: page.route.id === '/brand' },
 			{ href: '/docs#ai', label: 'Panduan AI', active: inAI }
 		] as const;
 	});
@@ -119,7 +119,7 @@
 				<CommandPalette docs={data.navigationDocs} placeholder="Cari dokumentasi" />
 				<a
 					class="hidden md:inline"
-					href="https://github.com/pradityaaldi/nuix"
+					href="https://github.com/brisnu-id/starnine-ui"
 					target="_blank"
 					rel="noopener"
 				>

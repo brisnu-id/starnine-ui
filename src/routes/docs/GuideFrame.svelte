@@ -43,7 +43,7 @@
 		{
 			href:
 				component && layout
-					? resolve(`/docs/components/[name].md?layout=${layout}`, { name: component })
+					? resolve('/docs/components/[name].md', { name: `${component}-${layout}` })
 					: component
 						? resolve('/docs/components/[name].md', { name: component })
 						: route === '/docs/spacing'
@@ -181,7 +181,7 @@
 					{@render navigation()}
 				</nav>
 				<div>
-					Starnine UI &nbsp; / &nbsp; Dokumentasi <a href="https://github.com/pradityaaldi/nuix">
+					Starnine UI &nbsp; / &nbsp; Dokumentasi <a href="https://github.com/brisnu-id/starnine-ui">
 						GitHub ↗
 					</a>
 				</div>

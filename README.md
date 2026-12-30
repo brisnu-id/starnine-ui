@@ -57,9 +57,11 @@ membacanya, rujuk file itu dari `AGENTS.md` atau `CLAUDE.md` proyekmu.
 bun install
 bun run dev --open     # / contoh, /docs dokumentasi, /brand, /llms.txt, /r/<item>.json registry
 bun run lint && bun run check && bun run test
-bun run build
-ORIGIN=https://alamat-kamu node build   # tanpa ORIGIN, perintah pasang di halaman bisa salah
+BASE_PATH=/starnine-ui SITE_ORIGIN=https://brisnu-id.github.io bun run build
 ```
+
+Setiap push ke `main` memublikasikan folder statis `build/` melalui GitHub Actions ke
+[GitHub Pages](https://brisnu-id.github.io/starnine-ui/). Gunakan URL tersebut tanpa garis miring terakhir untuk mengganti `<URL>`.
 
 | Folder            | Isi                                                             |
 | ----------------- | --------------------------------------------------------------- |

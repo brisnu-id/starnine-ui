@@ -60,7 +60,7 @@ describe('docs', () => {
 				}).diagnostics,
 				layout
 			).toEqual([]);
-			expect(markdown(hero, examples, origin)).toContain('hero-section.md?layout=' + layout);
+			expect(markdown(hero, examples, origin)).toContain('hero-section-' + layout + '.md');
 		}
 	});
 

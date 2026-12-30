@@ -51,7 +51,7 @@
 			'Properti icon menerima snippet Svelte yang tampil di sebelah label opsi dan nilai terpilih. Tetap isi label teks untuk pembaca layar.',
 			'Untuk validasi, pasang aria-invalid="true" dan hubungkan pesan melalui aria-describedby. Untuk daftar kosong, gunakan options={[]} dan properti empty.',
 			'```svelte\n' + code + '\n```',
-			'```bash\nnpx shadcn@latest add https://starnine.nuwaira.id/r/select.json\n```'
+			'```bash\nnpx shadcn@latest add https://brisnu-id.github.io/starnine-ui/r/select.json\n```'
 		].join('\n\n')
 	);
 </script>

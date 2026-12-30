@@ -1,59 +1,61 @@
-name: Deploy starnine.nuwaira.id
+name: Deploy Starnine UI to GitHub Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: deploy-prod
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.2
-
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile
-      - run: bun run build
-
-      - name: Package release
-        run: |
-          echo '{"type":"module"}' > build/package.json
-          echo "$GITHUB_SHA" > build/RELEASE
-          tar -czf release.tgz -C build .
-
-      - name: Smoke test release without node_modules
-        run: |
-          mkdir -p /tmp/smoke && tar -xzf release.tgz -C /tmp/smoke
-          (cd /tmp/smoke && HOST=127.0.0.1 PORT=4173 node index.js &)
-          for _ in $(seq 1 20); do curl -fs -o /dev/null http://127.0.0.1:4173/ && break; sleep 1; done
-          for p in / /docs /llms.txt /docs/rules.md /docs/components/button /docs/components/button.md; do
-            curl -fsS -o /dev/null http://127.0.0.1:4173$p || { echo "smoke failed: $p"; exit 1; }
-          done
-
-      - name: Deploy over SSH
+      - uses: actions/configure-pages@v6
+        id: pages
+      - name: Build and check static site
         env:
-          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NODE_OPTIONS: --max-old-space-size=6144
         run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          # forced command di server: hanya "deploy <sha>" | "rollback" | "status"
-          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            deploy@103.235.72.71 "deploy $GITHUB_SHA" < release.tgz
+          export SITE_ORIGIN="${SITE_URL%$BASE_PATH}"
+          bun run build
+          for file in index.html docs/index.html llms.txt docs/rules.md docs/components/button/index.html docs/components/button.md r/all-react.json; do
+            test -s "build/$file"
+          done
+          grep -Fq "$SITE_URL/r/all-react.json" build/docs/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build
+          include-hidden-files: true
 
-      - name: Verify public registry URL
-        run: |
-          curl -fsS --retry 3 --max-time 20 https://starnine.nuwaira.id/docs -o /tmp/starnine-docs.html
-          grep -Fq 'https://starnine.nuwaira.id/r/all-react.json' /tmp/starnine-docs.html
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

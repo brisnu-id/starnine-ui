@@ -61,7 +61,7 @@
 			...(editing ? ['Pengaturan contoh: ' + JSON.stringify(values)] : []),
 			'```svelte\n' + doc.code + '\n```',
 			'```bash\nnpx shadcn@latest add ' +
-				doc.install.map((name) => 'https://starnine.nuwaira.id/r/' + name + '.json').join(' ') +
+				doc.install.map((name) => 'https://brisnu-id.github.io/starnine-ui/r/' + name + '.json').join(' ') +
 				'\n```'
 		].join('\n\n')
 	);

@@ -6,3 +6,6 @@ export const load: LayoutServerLoad = () => ({
 		docs.map((doc) => ({ slug: doc.name, title: doc.title, category: name }))
 	)
 });
+
+export const prerender = true;
+export const trailingSlash = 'always';

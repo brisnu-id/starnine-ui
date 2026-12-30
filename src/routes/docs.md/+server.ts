@@ -10,7 +10,11 @@ export const GET: RequestHandler = ({ url }) => {
 			'# Mulai dengan Starnine UI',
 			introduction,
 			'## Instalasi',
-			...platforms(url.origin).flatMap((p) => ['### ' + p.title, block('bash', p.command), p.note]),
+			...platforms(url.origin + resolve('/').replace(/\/$/, '')).flatMap((p) => [
+				'### ' + p.title,
+				block('bash', p.command),
+				p.note
+			]),
 			'## Siapkan gaya di React',
 			'Impor kedua berkas CSS di main.tsx, lalu bungkus aplikasi dengan kelas nu-root.',
 			block('tsx', imports),
@@ -28,3 +32,5 @@ export const GET: RequestHandler = ({ url }) => {
 		{ headers: { 'content-type': 'text/markdown; charset=utf-8' } }
 	);
 };
+
+export const prerender = true;

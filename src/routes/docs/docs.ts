@@ -253,10 +253,7 @@ export function markdown(doc: Doc, examples: Example[], origin: string) {
 			? [
 					'## Layout web',
 					Object.entries(heroLayouts)
-						.map(
-							([id, label]) =>
-								`- [${label}](${origin}/docs/components/hero-section.md?layout=${id})`
-						)
+						.map(([id, label]) => `- [${label}](${origin}/docs/components/hero-section-${id}.md)`)
 						.join('\n'),
 					'Gunakan gambar dan tautan milikmu sendiri. Contoh SwiftUI dan Compose memakai layout split.'
 				]

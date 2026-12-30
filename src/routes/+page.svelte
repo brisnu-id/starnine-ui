@@ -156,7 +156,7 @@
 			<a href={resolve("/")}><Logo color="white" size={44} /></a>
 			<a href={resolve("/docs")}>Dokumentasi</a>
 			<a href={resolve("/brand")}>Brand kit</a>
-			<a href="https://github.com/pradityaaldi/nuix">GitHub ↗</a>
+			<a href="https://github.com/brisnu-id/starnine-ui">GitHub ↗</a>
 		</div>
 		<p>Sistem desain untuk layanan digital Nahdlatul Ulama.</p>
 		<div class="bottom">
