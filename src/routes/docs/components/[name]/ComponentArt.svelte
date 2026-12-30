@@ -68,12 +68,13 @@
 		</svg>
 	{:else if name === 'avatar'}
 		<div class="nu-avatar-group">
-			<Avatar name="Raka Putra" src="/effects/demo/person.webp" size="lg" decorative /><Avatar
+			<Avatar name="Raka Putra" src="/avatars/raka.svg" size="lg" decorative /><Avatar
 				name="Ayu Lestari"
+				src="/avatars/ayu.svg"
 				tone="purple"
 				size="lg"
 				decorative
-			/><Avatar name="Dimas Ali" size="lg" status="online" decorative />
+			/><Avatar name="Dimas Ali" src="/avatars/dimas.svg" size="lg" status="online" decorative />
 		</div>
 	{:else if name === 'badge'}
 		<b>Aktif</b><b class="wait">Menunggu</b><b class="info">Baru</b>

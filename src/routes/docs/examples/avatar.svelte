@@ -1,13 +1,13 @@
 <script lang="ts">
 	import Avatar from '#lib/components/Avatar.svelte';
 
-	const photo = '/effects/demo/person.webp';
+	const photo = '/avatars/raka.svg';
 	const sizes = { xs: 24, sm: 32, md: 40, lg: 48, xl: 64 } as const;
 	const team = [
-		['online', 'Online', 'Raka Putra', 'neutral'],
-		['away', 'Pergi', 'Ayu Lestari', 'purple'],
-		['busy', 'Sibuk', 'Dimas Ali', 'blue'],
-		['offline', 'Offline', 'Nisa Rahma', 'neutral']
+		['online', 'Online', 'Raka Putra', 'neutral', photo],
+		['away', 'Pergi', 'Ayu Lestari', 'purple', '/avatars/ayu.svg'],
+		['busy', 'Sibuk', 'Dimas Ali', 'blue', '/avatars/dimas.svg'],
+		['offline', 'Offline', 'Nisa Rahma', 'neutral', '/avatars/nisa.svg']
 	] as const;
 	let showPhoto = $state(true);
 </script>
@@ -64,9 +64,9 @@
 			<div>
 				<h2>Status</h2>
 				<div role="group" aria-label="Status" class="samples">
-					{#each team as [status, label, name, tone] (status)}
+					{#each team as [status, label, name, tone, src] (status)}
 						<div class="sample">
-							<Avatar {name} {tone} {status} />
+							<Avatar {name} {tone} {status} src={showPhoto ? src : undefined} />
 							<span class="caption">{label}</span>
 						</div>
 					{/each}
@@ -82,8 +82,8 @@
 								role="group"
 								aria-label={limit === team.length ? 'Anggota tim' : 'Ringkasan tim'}
 							>
-								{#each team.slice(0, limit) as [status, , name, tone] (name)}
-									<Avatar {name} {tone} src={status === 'online' ? photo : undefined} />
+								{#each team.slice(0, limit) as [, , name, tone, src] (name)}
+									<Avatar {name} {tone} src={showPhoto ? src : undefined} />
 								{/each}
 								{#if limit < team.length}
 									<span
