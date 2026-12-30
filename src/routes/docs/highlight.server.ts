@@ -26,3 +26,11 @@ export const highlight = (code: string, lang: Language): Block => ({
 	code,
 	html: highlighter.codeToHtml(code, { lang, theme: 'css-variables' })
 });
+
+export function guideBlock(code: string, lang: Language) {
+	const { tokens } = highlighter.codeToTokens(code, { lang, theme: 'css-variables' });
+	return {
+		code,
+		lines: tokens.map((line) => line.map(({ content, color }) => ({ content, color })))
+	};
+}

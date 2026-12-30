@@ -90,7 +90,7 @@
 	<section id="pakai">
 		<h2>Siapkan gaya di React</h2>
 		<p>Impor kedua berkas CSS, lalu bungkus aplikasi dengan kelas nu-root.</p>
-		<GuideCode filename="main.tsx" code={data.imports} label="Salin kode React" />
+		<GuideCode filename="main.tsx" {...data.imports} label="Salin kode React" />
 	</section>
 
 	<section id="sveltekit">
@@ -99,6 +99,7 @@
 		<GuideCode
 			filename={data.svelteKit.filename}
 			code={data.svelteKit.code}
+			lines={data.svelteKit.lines}
 			label="Salin kode SvelteKit"
 		/>
 	</section>
@@ -106,7 +107,7 @@
 	<section id="tema">
 		<h2>Tema</h2>
 		<p>Untuk mengubah warna tombol, timpa token di stylesheet yang dimuat setelah tokens.css.</p>
-		<GuideCode filename="styles.css" code={data.theme} label="Salin tema" />
+		<GuideCode filename="styles.css" {...data.theme} label="Salin tema" />
 	</section>
 	<section id="ai">
 		<h2>Referensi untuk AI</h2>

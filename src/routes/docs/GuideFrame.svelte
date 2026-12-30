@@ -26,7 +26,7 @@
 		sections: string[][];
 		title: string;
 		description: string;
-		eyebrow: [string, string];
+		eyebrow?: [string, string];
 		component?: string;
 		layout?: string;
 		tabs?: Snippet;
@@ -100,7 +100,9 @@
 			class:long={title.length > 14}
 		>
 			<div class="hero-text">
-				<p class="eyebrow">{eyebrow[0]} <span>/</span> {eyebrow[1]}</p>
+				{#if eyebrow}
+					<p class="eyebrow">{eyebrow[0]} <span>/</span> {eyebrow[1]}</p>
+				{/if}
 				<h1>{title}</h1>
 				<p>{description}</p>
 			</div>

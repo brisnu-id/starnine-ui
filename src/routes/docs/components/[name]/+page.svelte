@@ -96,7 +96,6 @@
 	description={data.doc.description}
 	component={data.doc.name}
 	layout={data.layout}
-	eyebrow={[data.doc.effect ? 'Efek' : 'Komponen', category]}
 	sections={sections[tab]}
 >
 	{#snippet artwork()}
