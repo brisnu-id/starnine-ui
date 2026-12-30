@@ -2,7 +2,7 @@
 	import '#lib/styles/fonts.css';
 	import './layout.css';
 	import { afterNavigate, onNavigate } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import favicon from '#lib/assets/brand/favicon.svg';
@@ -15,9 +15,9 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	const socialImage = $derived(page.url.origin + resolve('/').replace(/\/$/, '') + '/og.png?v=3');
+	const socialImage = $derived(page.url.origin + asset('og-starnine.png'));
 	const socialImageAlt =
-		'Starnine UI — Fondasi Produk Digital. Desain layar ponsel dan kode React untuk tampilan yang sama.';
+		'Starnine UI — NU Design System. Logo, tipografi, palet warna, dan komponen antarmuka.';
 	const home = $derived(page.route.id === '/');
 	const docs = $derived(page.route.id?.startsWith('/docs') ?? false);
 	const guide = $derived(docs || page.route.id === '/brand');
@@ -85,6 +85,7 @@
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={page.url.origin + page.url.pathname} />
 	<meta property="og:image" content={socialImage} />
+	<meta property="og:image:type" content="image/png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content={socialImageAlt} />
