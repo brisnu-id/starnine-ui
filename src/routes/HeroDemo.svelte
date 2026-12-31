@@ -198,7 +198,7 @@
 				<rect x="24" y="124" width={342 * progress(4)} height={404 * progress(4)} fill="#d9f6e8" />
 				<g opacity={progress(5)} transform="translate(83 132) scale({progress(5)})">
 					<foreignObject width="224" height="180">
-						<div inert><Illustration name="identity" /></div>
+						<div class="demo-illustration" inert><Illustration name="identity" /></div>
 					</foreignObject>
 				</g>
 				<text x="48" y="352" font-size="42" font-weight="700" letter-spacing="-1.5" fill="#0a392d">
@@ -395,6 +395,11 @@
 		to {
 			visibility: hidden;
 		}
+	}
+	/* WebKit paints positioned descendants outside the foreignObject's SVG transforms. */
+	.demo-illustration :global(.nu-illustration),
+	.demo-illustration :global(.nu-illustration > svg) {
+		position: static;
 	}
 	.demo-logo {
 		display: flex;
