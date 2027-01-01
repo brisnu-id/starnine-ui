@@ -10,10 +10,12 @@ const sources = import.meta.glob<string>(
 		'/src/lib/components/dropdownMenu.ts',
 		'/src/lib/components/tooltipBehavior.ts',
 		'/src/lib/components/breadcrumbMotion.ts',
+		'/src/lib/components/loginMotion.ts',
 		'/src/lib/components/googleFonts.ts',
 		'/src/lib/swift/*.swift',
 		'/src/lib/kotlin/*.kt',
 		'/src/lib/effects/*.svelte',
+		'/src/lib/effects/starTile.ts',
 		'/src/lib/styles/*.css',
 		'/src/lib/assets/brand/*.svg',
 		'/registry/NU-UI-RULES.md'
@@ -77,6 +79,10 @@ export const components: Record<string, [string, string]> = {
 	breadcrumbs: [
 		'Breadcrumbs',
 		'Jalur dari halaman induk ke halaman aktif dengan tautan untuk kembali ke tiap tingkat.'
+	],
+	'login-button': [
+		'LoginButton',
+		'Tombol login NU.ID dengan tiga belas gaya dan contoh status loading di web.'
 	],
 	button: ['Button', 'Tombol untuk menjalankan tindakan.'],
 	combobox: ['Combobox', 'Select dengan kotak cari, untuk daftar pilihan yang panjang.'],
@@ -167,6 +173,7 @@ const component = (name: string) => lib(`components/${name}.svelte`);
 /** What a component needs besides its own file and the styles. */
 const extras: Record<string, { files: RegistryFile[]; dependencies: string[] }> = {
 	breadcrumbs: { files: [lib('components/breadcrumbMotion.ts')], dependencies: [] },
+	'login-button': { files: [lib('components/loginMotion.ts')], dependencies: [] },
 	tooltip: { files: [lib('components/tooltipBehavior.ts')], dependencies: [] },
 	dropdown: { files: [lib('components/dropdownMenu.ts')], dependencies: [] },
 	illustration: {
@@ -198,7 +205,9 @@ export const ported = Object.entries(effects)
 	.map(([name, [svelte, category, description]]) => ({ name, svelte, category, description }));
 const effectFile = (svelte: string) => lib(`effects/${svelte}.svelte`);
 
+const starTile = lib('effects/starTile.ts');
 const textureFiles = [
+	starTile,
 	...Object.values(textures).map(([name]) => component(name)),
 	effectFile('ShapeGrid')
 ];
@@ -247,6 +256,7 @@ const platformItems = [
 			description,
 			[
 				lib(`components/${svelte}.tsx`),
+				...(name === 'login-button' ? [lib('components/Button.tsx'), starTile] : []),
 				...(name === 'navbar' ? [lib('components/Dropdown.tsx'), ...extras.dropdown.files] : []),
 				...(name === 'breadcrumbs' ? [lib('components/Tooltip.tsx'), ...extras.tooltip.files] : []),
 				...(extras[name]?.files ?? []),
@@ -261,6 +271,7 @@ const platformItems = [
 		'Semua komponen React, gaya, font, logo, dan aturan.',
 		[
 			...Object.values(components).map(([svelte]) => lib(`components/${svelte}.tsx`)),
+			starTile,
 			...Object.values(extras).flatMap((extra) => extra.files),
 			...styles,
 			...fonts.files,
@@ -277,6 +288,7 @@ const platformItems = [
 			...nativeComponents.map((name) =>
 				item(`${name}-${platform}`, `${components[name][0]} (${title})`, components[name][1], [
 					source(name),
+					...(name === 'login-button' ? [source('button')] : []),
 					...base
 				])
 			),
@@ -312,6 +324,15 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			description,
 			[
 				component(svelte),
+				...(name === 'login-button'
+					? [
+							component('Button'),
+							component('StarTexture'),
+							component('Texture'),
+							effectFile('ShapeGrid'),
+							starTile
+						]
+					: []),
 				...(name in chartVariants ? [component('Chart')] : []),
 				...(name === 'navbar' ? [component('Dropdown'), ...extras.dropdown.files] : []),
 				...(name === 'breadcrumbs' ? [component('Tooltip'), ...extras.tooltip.files] : []),
@@ -339,6 +360,7 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			component(name),
 			component('Texture'),
 			effectFile('ShapeGrid'),
+			starTile,
 			...styles
 		])
 	),
@@ -349,7 +371,7 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 			name,
 			svelte,
 			description,
-			[own, ...styles],
+			[own, ...(name === 'shape-grid' ? [starTile] : []), ...styles],
 			dependencies.length ? dependencies : undefined
 		);
 	}),
@@ -358,7 +380,7 @@ export const items: Record<string, RegistryItem> = Object.fromEntries([
 		'effects',
 		'Semua efek',
 		'Seluruh efek dan animasi Svelte. Butuh three, gsap, ogl, motion, matter-js, dan vgpu.',
-		[...ported.map(({ svelte }) => effectFile(svelte)), ...styles],
+		[...ported.map(({ svelte }) => effectFile(svelte)), starTile, ...styles],
 		[...new Set(ported.flatMap(({ svelte }) => packages(effectFile(svelte).content)))]
 	),
 	item(

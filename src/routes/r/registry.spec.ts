@@ -24,7 +24,22 @@ describe('registry', () => {
 				);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(48);
+		expect(items.all.files).toHaveLength(51);
+		for (const name of [
+			'login-button',
+			'login-button-react',
+			'all',
+			'all-react',
+			'shape-grid',
+			'star-texture',
+			'texture',
+			'effects'
+		]) {
+			expect(
+				items[name].files.map((file) => file.path),
+				name
+			).toContain('src/lib/effects/starTile.ts');
+		}
 		expect(items.all.files).toContainEqual(items.chart.files[0]);
 		for (const name of Object.keys(charts)) {
 			if (name in chartVariants) expect(items[name].files).toContainEqual(items.chart.files[0]);
@@ -35,6 +50,10 @@ describe('registry', () => {
 				expect.arrayContaining(['d3-array', '@types/d3-array'])
 			);
 		for (const suffix of ['', '-react']) {
+			for (const group of ['login-button', 'all'])
+				expect(items[group + suffix].files.map((file) => file.path)).toContain(
+					'src/lib/components/loginMotion.ts'
+				);
 			for (const group of ['breadcrumbs', 'all'])
 				expect(items[group + suffix].files.map((file) => file.path)).toContain(
 					'src/lib/components/breadcrumbMotion.ts'
@@ -79,6 +98,12 @@ describe('registry', () => {
 		expect(items.all.files).toContainEqual(items.texture.files[0]);
 		expect(items.all.files).toContainEqual(items['shape-grid'].files[0]);
 		for (const platform of ['', '-react', '-swift', '-kotlin']) {
+			expect(items['login-button' + platform].files).toContainEqual(
+				items['button' + platform].files[0]
+			);
+			expect(items['all' + platform].files).toContainEqual(
+				items['login-button' + platform].files[0]
+			);
 			expect(items['all' + platform].files).toContainEqual(items['dropdown' + platform].files[0]);
 			expect(items['all' + platform].files).toContainEqual(items['navbar' + platform].files[0]);
 			expect(items['all' + platform].files).toContainEqual(

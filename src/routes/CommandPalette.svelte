@@ -93,7 +93,7 @@
 			route: ['/docs/components/[name]', { name: slug }],
 			icon: categoryIcons[category] ?? gridIcon,
 			texture: category === 'Texture' ? textures[slug as keyof typeof textures] : undefined,
-			keywords: slug
+			keywords: slug === 'login-button' ? 'login-button continue with nu.id nuid nu-id' : slug
 		}))
 	]);
 
@@ -319,18 +319,31 @@
 									: 'rgb(7 80 57 / 0.36)'}
 							/>
 						{/if}
-						<svg
-							viewBox="0 0 24 24"
-							class="result-icon size-4 shrink-0"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.6"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<path d={entry.icon} />
-						</svg>
+						{#if entry.route[1]?.name === 'login-button'}
+							<svg
+								class="nu-id-mark size-4 shrink-0"
+								viewBox="0 0 52 52"
+								fill="none"
+								stroke-width="10"
+								aria-hidden="true"
+							>
+								<path stroke="#B211DE" d="M5 21V13A8 8 0 0 1 13 5H39A8 8 0 0 1 47 13V21" />
+								<path stroke="#19B378" d="M47 26A21 21 0 0 1 5 26" />
+							</svg>
+						{:else}
+							<svg
+								viewBox="0 0 24 24"
+								class="result-icon size-4 shrink-0"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.6"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d={entry.icon} />
+							</svg>
+						{/if}
 						<span class="min-w-0 flex-1 font-medium wrap-anywhere">{entry.title}</span>
 						<span class="category shrink-0 text-xs">{entry.category}</span>
 						{#if index === activeIndex}
@@ -439,6 +452,11 @@
 	}
 	.textured[aria-selected='false'] :is(.category, .result-icon) {
 		color: var(--nu-brand-800);
+	}
+	.result[aria-selected='true'] .nu-id-mark {
+		background: white;
+		outline: 3px solid white;
+		border-radius: 1px;
 	}
 	.result-icon,
 	.category {

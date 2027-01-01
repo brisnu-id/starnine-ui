@@ -118,8 +118,8 @@
 .nu-btn[aria-busy='true']::before {
 	flex-shrink: 0;
 }
-.nu-btn[aria-busy='true']:not([data-trailing-icon]) > svg:first-child,
-.nu-btn[aria-busy='true'][data-leading-icon] > svg:first-child {
+.nu-btn[aria-busy='true']:not(.nu-login):not([data-trailing-icon]) > svg:first-child,
+.nu-btn[aria-busy='true']:not(.nu-login)[data-leading-icon] > svg:first-child {
 	display: none;
 }
 .nu-btn:active:not(:disabled) {
@@ -177,7 +177,7 @@ a.nu-btn-accent:hover {
 a.nu-btn-danger:hover {
 	background: var(--nu-danger-text);
 }
-.nu-btn[aria-busy='true']::before {
+.nu-btn[aria-busy='true']:not(.nu-login)::before {
 	content: '';
 	width: 14px;
 	height: 14px;
@@ -185,6 +185,462 @@ a.nu-btn-danger:hover {
 	border-right-color: transparent;
 	border-radius: 50%;
 	animation: nu-spin 0.6s linear infinite;
+}
+/* NU.ID */
+.nu-btn.nu-login {
+	--nu-btn-icon-padding: 14px;
+	--nu-login-icon: 16px;
+	position: relative;
+	isolation: isolate;
+	min-height: 44px;
+	gap: 8px;
+	padding: 8px var(--nu-btn-icon-padding);
+	font-size: 15px;
+}
+.nu-login.nu-btn-sm {
+	--nu-btn-icon-padding: 12px;
+	--nu-login-icon: 15px;
+	min-height: 36px;
+	padding-block: 6px;
+	font-size: 14px;
+}
+.nu-login.nu-btn-lg {
+	--nu-btn-icon-padding: 24px;
+	min-height: 52px;
+	font-size: 16px;
+}
+.nu-login > svg {
+	overflow: visible;
+	width: var(--nu-login-icon);
+	height: var(--nu-login-icon);
+	z-index: 1;
+}
+.nu-login[data-login-variant='outline-green'] {
+	border-color: var(--nu-brand-500);
+	color: var(--nu-brand-800);
+}
+.nu-login[data-login-variant='outline-green']:hover:enabled {
+	background: var(--nu-brand-50);
+	border-color: var(--nu-brand-700);
+}
+.nu-login[data-login-variant='outline-purple'] {
+	border-color: var(--nu-accent-600);
+	color: var(--nu-accent-800);
+}
+.nu-login[data-login-variant='outline-purple']:hover:enabled {
+	background: var(--nu-accent-50);
+	border-color: var(--nu-accent-800);
+}
+.nu-login.nu-btn-primary {
+	background: var(--nu-brand-500);
+	color: white;
+}
+.nu-login.nu-btn-primary:hover:enabled {
+	background: var(--nu-brand-600);
+}
+.nu-login.nu-btn-accent {
+	background: var(--nu-accent-600);
+	color: white;
+}
+.nu-login.nu-btn-accent:hover:enabled {
+	background: var(--nu-accent-700);
+}
+.nu-login[data-login-variant='gradient'] {
+	background: linear-gradient(110deg, var(--nu-accent-600) 5%, var(--nu-brand-800) 95%) border-box
+		no-repeat;
+	border-color: transparent;
+	color: white;
+}
+.nu-login[data-login-variant='gradient']:hover:enabled {
+	border-color: transparent;
+	filter: brightness(0.92);
+}
+.nu-login[data-login-variant='gradient'][aria-busy='true']::after {
+	opacity: 0;
+}
+.nu-login[data-login-variant='dark'] {
+	background: var(--nu-ink);
+	color: var(--nu-canvas);
+}
+.nu-login[data-login-variant='dark']:hover:enabled {
+	background: var(--nu-ink-soft);
+}
+.nu-login[data-login-variant='soft'] {
+	background: var(--nu-accent-50);
+	border-color: var(--nu-accent-100);
+	color: var(--nu-accent-800);
+}
+.nu-login[data-login-variant='soft']:hover:enabled {
+	background: var(--nu-accent-100);
+	border-color: var(--nu-accent-200);
+}
+/* Keep the white tile still while the mark rotates. */
+.nu-login[data-login-variant='boxed'] {
+	--nu-btn-icon-padding: 6px;
+	--nu-login-icon: 18px;
+	display: inline-grid;
+	grid-template-columns: auto minmax(0, auto);
+	justify-content: start;
+	gap: 10px;
+	padding: 4px var(--nu-btn-icon-padding);
+	background: var(--nu-login-panel);
+	border-color: var(--nu-login-panel-line);
+	color: var(--nu-login-panel-text);
+}
+.nu-login[data-login-variant='boxed']:hover:enabled {
+	background: var(--nu-login-panel-line);
+	border-color: var(--nu-muted);
+}
+.nu-login[data-login-variant='boxed']::before,
+.nu-login[data-login-variant='boxed'] > svg {
+	grid-area: 1 / 1;
+	place-self: center;
+}
+.nu-login[data-login-variant='boxed']::before {
+	content: '';
+	width: 32px;
+	aspect-ratio: 1;
+	background: white;
+	border-radius: 3px;
+}
+.nu-login[data-login-variant='boxed'].nu-btn-sm::before {
+	width: 26px;
+}
+.nu-login[data-login-variant='boxed'].nu-btn-lg::before {
+	width: 40px;
+}
+/* Dim the button behind the mark so both brand colours stay at full opacity. */
+.nu-login[aria-busy='true'] {
+	opacity: 1;
+}
+.nu-login:not(.nu-btn-ghost)::after {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	border-radius: inherit;
+	background: var(--nu-canvas);
+	opacity: 0;
+	pointer-events: none;
+}
+.nu-login[aria-busy='true']::after {
+	opacity: 0.4;
+}
+.nu-login.nu-btn-ghost[aria-busy='true'] > span {
+	opacity: 0.6;
+}
+.nu-login[data-login-variant='gradient-motion'] {
+	overflow: hidden;
+	color: white;
+	border-color: transparent;
+	background: linear-gradient(110deg, var(--nu-accent-700), var(--nu-brand-800)) border-box;
+}
+.nu-login[data-login-variant='gradient-motion']:hover:enabled {
+	border-color: transparent;
+}
+.nu-login[data-login-variant='gradient-motion']::before {
+	content: '';
+	position: absolute;
+	inset: -50% -30%;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(
+			ellipse 40% 80% at 32% 115%,
+			transparent 76%,
+			rgb(190 176 255 / 35%) 77%,
+			transparent 79%,
+			rgb(176 157 255 / 20%) 87%,
+			transparent 88%
+		),
+		radial-gradient(
+			ellipse 41% 86% at 69% -13%,
+			transparent 74%,
+			rgb(118 255 214 / 38%) 75%,
+			transparent 77%,
+			rgb(118 255 214 / 15%) 88%,
+			transparent 89%
+		),
+		radial-gradient(ellipse 36% 90% at 27% 95%, var(--nu-accent-500), transparent),
+		radial-gradient(ellipse 38% 95% at 76% 5%, var(--nu-brand-600), transparent),
+		linear-gradient(
+			115deg,
+			var(--nu-accent-700) 29%,
+			var(--nu-accent-900) 48%,
+			var(--nu-brand-800) 71%
+		);
+}
+.nu-login[data-login-variant='gradient-motion']::after {
+	inset: -1px;
+	z-index: -1;
+	background: linear-gradient(
+		110deg,
+		transparent 34%,
+		rgb(255 255 255 / 13%) 46%,
+		transparent 50%,
+		rgb(255 255 255 / 20%) 51%,
+		transparent 59%
+	);
+	opacity: 0;
+}
+.nu-login[data-login-variant='gradient-motion'] > span::before,
+.nu-login[data-login-variant='gradient-motion'] > span::after {
+	content: '';
+	position: absolute;
+	width: 9px;
+	height: 9px;
+	background: white;
+	clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 63%, 50% 100%, 38% 63%, 0 50%, 38% 35%);
+	opacity: 0;
+}
+.nu-login[data-login-variant='gradient-motion'] > span::before {
+	left: 4%;
+	bottom: 16%;
+}
+.nu-login[data-login-variant='gradient-motion'] > span::after {
+	right: 4%;
+	top: 16%;
+}
+@keyframes nu-login-flow {
+	0%,
+	100% {
+		transform: translate(-9%, 2%) rotate(-3deg);
+	}
+	36% {
+		transform: translate(8%, 4%) rotate(4deg);
+	}
+	68% {
+		transform: translate(4%, -5%) rotate(-2deg);
+	}
+}
+@keyframes nu-login-shine {
+	0%,
+	25% {
+		transform: translateX(-75%);
+		opacity: 0;
+	}
+	38%,
+	54% {
+		opacity: 1;
+	}
+	68%,
+	100% {
+		transform: translateX(78%);
+		opacity: 0;
+	}
+}
+@keyframes nu-login-twinkle {
+	0%,
+	45%,
+	85%,
+	100% {
+		transform: scale(0) rotate(-35deg);
+		opacity: 0;
+	}
+	62% {
+		transform: scale(1) rotate(0);
+		opacity: 0.95;
+	}
+	74% {
+		transform: scale(0.4) rotate(35deg);
+		opacity: 0.55;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.nu-login[data-login-variant='gradient-motion']::before {
+		animation: nu-login-flow 4.8s ease-in-out infinite;
+		transition: scale 380ms ease;
+	}
+	.nu-login[data-login-variant='gradient-motion']:is(:hover, :focus-visible):enabled::before {
+		scale: 1.18;
+	}
+	.nu-login[data-login-variant='gradient-motion']:enabled::after {
+		animation: nu-login-shine 4.8s ease-in-out infinite;
+	}
+	.nu-login[data-login-variant='gradient-motion']:enabled > span::before,
+	.nu-login[data-login-variant='gradient-motion']:enabled > span::after {
+		animation: nu-login-twinkle 4.8s ease-in-out infinite;
+	}
+	.nu-login[data-login-variant='gradient-motion']:enabled > span::before {
+		animation-delay: -1.35s;
+	}
+}
+.nu-login[data-login-variant='star-motion'] {
+	overflow: hidden;
+	background: var(--nu-brand-900);
+	border-color: transparent;
+	color: white;
+}
+.nu-login[data-login-variant='star-motion']:hover:enabled {
+	background: var(--nu-brand-800);
+	border-color: transparent;
+}
+.nu-login[data-login-variant='star-motion'] > .nu-texture {
+	position: absolute;
+	inset: -12px -96px;
+	width: calc(100% + 192px);
+	height: calc(100% + 24px);
+	pointer-events: none;
+	opacity: 0.54;
+	z-index: -1;
+}
+.nu-login[data-login-variant='star-motion'][aria-busy='true']::after {
+	opacity: 0;
+}
+/* One horizontal repeat of the lattice is 2 × 42px × cos(36deg). */
+@keyframes nu-login-stars {
+	from {
+		transform: translateX(0);
+		opacity: 0.36;
+	}
+	50% {
+		transform: translateX(-33.9787px);
+		opacity: 0.74;
+	}
+	to {
+		transform: translateX(-67.9574px);
+		opacity: 0.36;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.nu-login[data-login-variant='star-motion'] > .nu-texture {
+		animation: nu-login-stars 6s linear infinite;
+	}
+}
+/* A lighter arc keeps rotation visible on a closed, single-colour ring. */
+.nu-login:is(
+	.nu-btn-primary,
+	.nu-btn-accent,
+	[data-login-variant='gradient'],
+	[data-login-variant='gradient-motion'],
+	[data-login-variant='star-motion'],
+	[data-login-variant='dark'],
+	[data-login-variant='soft']
+) {
+	--nu-login-trail: 0.45;
+}
+.nu-login:is(
+		.nu-btn-primary,
+		.nu-btn-accent,
+		[data-login-variant='gradient'],
+		[data-login-variant='gradient-motion'],
+		[data-login-variant='star-motion'],
+		[data-login-variant='dark'],
+		[data-login-variant='soft']
+	)
+	path {
+	stroke: currentColor;
+}
+.nu-login[aria-busy='true'] path:first-of-type {
+	stroke-opacity: var(--nu-login-trail, 1);
+}
+/* Normalize the perimeter so all button sizes complete a turn with the icon. */
+.nu-login-border {
+	position: absolute;
+	inset: -1px;
+	width: calc(100% + 2px);
+	height: calc(100% + 2px);
+	z-index: 1;
+	pointer-events: none;
+	opacity: 0;
+}
+/* Draw from opposite sides. The two short leading strokes merge into the ring. */
+@property --nu-login-draw {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0;
+}
+@property --nu-login-lap {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --nu-login-balance {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+.nu-login-border rect {
+	width: calc(100% - 2px);
+	height: calc(100% - 2px);
+	stroke-linecap: round;
+	--center: 20;
+	--share: calc(51 + var(--nu-login-balance));
+	--length: calc(var(--share) * var(--nu-login-draw));
+	--spark: calc(4 * var(--nu-login-draw) * (1 - var(--nu-login-draw)));
+	stroke-width: calc(2px + 0.8px * var(--spark));
+	stroke-dashoffset: calc((var(--length) / 2 - var(--center) - var(--nu-login-lap)) * 1px);
+	stroke-dasharray: calc(var(--length) * 1px) calc(1.4px * var(--spark)) calc(3px * var(--spark))
+		calc(1.2px * var(--spark)) calc(0.6px * var(--spark))
+		calc((100 - var(--length) - 6.2 * var(--spark)) * 1px);
+}
+.nu-login-border rect:last-child {
+	--center: 70;
+	--share: calc(50 - var(--nu-login-balance));
+}
+.nu-login[aria-busy='true'] .nu-login-border {
+	--nu-login-draw: 1;
+	opacity: 1;
+}
+@keyframes nu-login-lap {
+	to {
+		--nu-login-lap: 100;
+	}
+}
+@keyframes nu-login-sweep {
+	from {
+		--nu-login-balance: 18;
+	}
+	to {
+		--nu-login-balance: -18;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.nu-login-border {
+		transition:
+			--nu-login-draw 380ms ease-in-out,
+			opacity 240ms 120ms ease;
+	}
+	.nu-login[aria-busy='true'] .nu-login-border {
+		transition:
+			--nu-login-draw 680ms cubic-bezier(0.42, 0.08, 0.25, 1),
+			opacity 100ms ease;
+	}
+	.nu-login-border rect {
+		animation:
+			nu-login-lap 900ms linear infinite,
+			nu-login-sweep 620ms 500ms ease-in-out infinite alternate backwards;
+		animation-play-state: paused;
+	}
+	.nu-login[aria-busy='true'] .nu-login-border rect {
+		animation-play-state: running;
+	}
+}
+/* Each stroke extends 45° past both ends of its half. Overlap the joins to avoid seams. */
+.nu-login[aria-busy='true'] path {
+	stroke-width: 9;
+	stroke-dasharray: 71.54 108;
+	stroke-dashoffset: -14.89;
+}
+.nu-login[aria-busy='true'] path:first-of-type {
+	d: path(
+		'M10.797 41.203C6.765 37.171 4.5 31.702 4.5 26V26C4.5 14.126 14.126 4.5 26 4.5H26C37.874 4.5 47.5 14.126 47.5 26C47.5 26 47.5 26 47.5 26C47.5 31.702 45.235 37.171 41.203 41.203'
+	);
+}
+.nu-login[aria-busy='true'] path:last-child {
+	d: path(
+		'M41.203 10.797C45.235 14.829 47.5 20.298 47.5 26A21.5 21.5 0 0 1 4.5 26C4.5 20.298 6.765 14.829 10.797 10.797'
+	);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.nu-login::after,
+	.nu-login > span {
+		transition: opacity 220ms ease;
+	}
+	.nu-login path {
+		transition-property: d, stroke-opacity, stroke-width;
+		transition-duration: 500ms, 220ms, 500ms;
+		transition-timing-function: cubic-bezier(0.36, 0.22, 0.42, 1);
+	}
 }
 @keyframes nu-spin {
 	to {

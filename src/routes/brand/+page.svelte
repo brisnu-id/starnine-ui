@@ -104,7 +104,7 @@
 		'tokens.css lalu components.css sudah diimpor, dan nu-root terpasang di pembungkus halaman.',
 		'Tidak ada hex di komponen: semua warna lewat var(--nu-…).',
 		'Satu aksi utama hijau per tampilan, paling banyak satu aksen ungu.',
-		'Tidak ada gradient, glow, atau bayangan tebal.',
+		'Gradasi hanya pada varian tombol NU.ID yang mendukungnya. Hindari glow dan bayangan tebal.',
 		'Setiap isian punya label, setiap status punya teks.',
 		'Aksi menghapus atau menutup memakai tombol danger dan dialog konfirmasi.',
 		'Header, isi dan footer memakai nu-container sehingga tepinya sejajar.',
@@ -348,7 +348,7 @@
 			</div>
 		</div>
 		<ul class="list-disc pl-5 text-sm leading-relaxed">
-			<li>Tanpa gradient, tanpa glow, tanpa bayangan tebal.</li>
+			<li>Hindari glow dan bayangan tebal. Gradasi pada komponen hanya untuk tombol NU.ID varian gradient dan gradient-motion.</li>
 			<li>
 				Wadah selalu lebih bulat dari isinya. Elemen yang menempel di dalam elemen lain memakai
 				radius dalam = radius luar − jarak, dengan border ikut dihitung.

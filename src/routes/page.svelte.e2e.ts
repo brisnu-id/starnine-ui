@@ -848,5 +848,5 @@ test('quick navigation previews only the matching texture backgrounds', async ({
 		palette.getByRole('option', { selected: true }).locator('.nu-texture')
 	).toHaveAttribute('data-shape', 'diamond');
 	await search.press('Enter');
-	await expect(page).toHaveURL(/\/docs\/components\/diamond-texture$/);
+	await expect(page).toHaveURL(/\/docs\/components\/diamond-texture\/$/);
 });

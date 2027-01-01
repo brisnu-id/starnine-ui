@@ -98,7 +98,14 @@ describe('docs', () => {
 			).toEqual(
 				doc.name === 'illustration'
 					? ['React']
-					: ['hero-section', 'dropdown', 'avatar', 'breadcrumbs', 'tooltip'].includes(doc.name)
+					: [
+								'hero-section',
+								'dropdown',
+								'avatar',
+								'breadcrumbs',
+								'tooltip',
+								'login-button'
+						  ].includes(doc.name)
 						? ['React', 'Svelte', 'Swift', 'Kotlin']
 						: ['React', 'Swift', 'Kotlin']
 			);

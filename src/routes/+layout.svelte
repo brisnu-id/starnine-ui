@@ -23,7 +23,7 @@
 	const description = $derived(
 		home || docs
 			? 'Starnine UI menyediakan komponen siap pakai untuk membangun aplikasi web, iOS, dan Android.'
-			: 'Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu, tanpa gradient. Salin kodenya, ubah, jadikan milikmu.'
+			: 'Komponen untuk nu.id, helpdesk, dan form.nu.id. Hijau dan putih dengan aksen ungu. Salin kodenya, ubah, jadikan milikmu.'
 	);
 
 	let menuOpen = $state(false);

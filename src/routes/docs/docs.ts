@@ -52,6 +52,8 @@ const classes: Record<string, string> = {
 		'nu-badge + nu-badge-success | -info | -cyan | -warning | -danger | -accent, data-size="sm|md|lg"',
 	breadcrumbs:
 		'nu-breadcrumbs > ol > li, data-separator="chevron|slash|dot", data-highlight="true", halaman aktif: aria-current="page"',
+	'login-button':
+		'nu-login + nu-btn, data-login-variant: outline | outline-green | outline-purple | outline-motion | primary | accent | gradient | gradient-motion | star-motion | ghost | soft | dark | boxed',
 	button:
 		'nu-btn + nu-btn-primary | -accent | -outline | -ghost | -danger, ukuran: nu-btn-sm | nu-btn-lg',
 	combobox:
@@ -95,6 +97,7 @@ const symbols: Record<string, RegExp> = {
 	avatar: /\bNuAvatar(Status)?\b/,
 	badge: /\bNuBadge\b/,
 	breadcrumbs: /\bNuBreadcrumbs\b/,
+	'login-button': /\bNuLoginButton\b/,
 	button: /\bNuButton(Style|Variant)?\b/,
 	combobox: /\bNu(Combobox|Option)\b/,
 	card: /\bNuCard\b/,
@@ -154,7 +157,15 @@ function doc(name: string, title: string, description: string): Doc {
 }
 
 export const componentDocs = Object.entries(components).map(([name, [title, description]]) =>
-	doc(name, name === 'hero-section' ? 'Hero Section' : title, description)
+	doc(
+		name,
+		name === 'login-button'
+			? 'Continue with NU.ID'
+			: name === 'hero-section'
+				? 'Hero Section'
+				: title,
+		description
+	)
 );
 
 export const svelteDocs: Doc[] = Object.entries({ ...svelteComponents, ...textures })
@@ -199,7 +210,7 @@ export const patternDocs = [
 ];
 
 const groups: [string, string[]][] = [
-	['Aksi', ['button', 'dropdown', 'dialog']],
+	['Aksi', ['button', 'login-button', 'dropdown', 'dialog']],
 	[
 		'Isian',
 		[
@@ -283,7 +294,7 @@ export function llms(origin: string) {
 	return [
 		'# Starnine UI',
 		'',
-		'> Starnine UI, UI library dan brand kit NU: hijau dan putih dengan aksen ungu, tanpa gradient. Komponen React, SwiftUI, dan Jetpack Compose, plus efek Svelte. File sumber disalin ke proyekmu lewat CLI shadcn.',
+		'> Starnine UI, UI library dan brand kit NU: hijau dan putih dengan aksen ungu. Komponen React, SwiftUI, dan Jetpack Compose, plus efek Svelte. File sumber disalin ke proyekmu lewat CLI shadcn.',
 		'',
 		'Baca Aturan sebelum menulis UI.',
 		'',

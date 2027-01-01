@@ -6,6 +6,26 @@ export interface Guidance {
 }
 
 const guides: Record<string, Guidance> = {
+	'login-button': {
+		parts: [
+			[
+				'Tampilan',
+				'Tampilan bawaan outline memakai logo NU.ID dua warna di atas latar putih. Gunakan outline-green atau outline-purple untuk garis tepi berwarna. Pada outline-motion, garis tepi abu-abu berubah menjadi garis hijau dan ungu yang bergerak mengelilingi tombol saat loading. Varian gradient memakai latar ungu ke hijau dengan logo dan teks putih. Varian gradient-motion menambahkan aliran warna dan kilau berulang. Varian star-motion menggerakkan pola Star Texture di atas latar hijau tua. Pilih boxed untuk menempatkan logo di dalam kotak putih pada tombol gelap.'
+			],
+			[
+				'Label',
+				'Teks bawaan “Continue with NU.ID” dapat diubah melalui properti label. Ukuran web tersedia dalam sm, md, dan lg.'
+			],
+			[
+				'Integrasi',
+				'Hubungkan onclick di Svelte atau onClick di React ke fungsi login aplikasi. Aktifkan loading selama proses berlangsung. Lingkaran loading mengikuti warna logo tiap varian tanpa menggeser teks.'
+			]
+		],
+		good: 'Tampilkan satu gaya tombol NU.ID di halaman masuk.',
+		avoid: 'Meminta kata sandi NU.ID di formulir aplikasi.',
+		access:
+			'Pertahankan nama NU.ID dalam teks tombol. Sampaikan hasil proses melalui pesan status yang dapat dibaca pembaca layar.'
+	},
 	'contribution-chart': {
 		parts: [
 			[

@@ -61,7 +61,9 @@
 			...(editing ? ['Pengaturan contoh: ' + JSON.stringify(values)] : []),
 			'```svelte\n' + doc.code + '\n```',
 			'```bash\nnpx shadcn@latest add ' +
-				doc.install.map((name) => 'https://brisnu-id.github.io/starnine-ui/r/' + name + '.json').join(' ') +
+				doc.install
+					.map((name) => 'https://brisnu-id.github.io/starnine-ui/r/' + name + '.json')
+					.join(' ') +
 				'\n```'
 		].join('\n\n')
 	);
@@ -78,7 +80,9 @@
 		id="pratinjau"
 		aria-label="Pratinjau"
 		class="nu-card preview-panel"
-		class:compact-preview={doc.name === 'breadcrumbs' || trendPreview}
+		class:compact-preview={doc.name === 'breadcrumbs' ||
+			doc.name === 'login-button' ||
+			trendPreview}
 		class:trend-preview={trendPreview}
 	>
 		<PreviewHeader {title} {prompt}>

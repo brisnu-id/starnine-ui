@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Logo } from '#lib';
+	import { LoginButton, Logo } from '#lib';
 	import DatePicker from '#lib/components/DatePicker.svelte';
 	let selected = $state(new Date(2026, 11, 18));
 	let open = $state(true);
@@ -8,6 +8,13 @@
 	let account = $state('Profil');
 
 	let submitted = $state(false);
+	let connecting = $state(false);
+
+	async function previewLogin() {
+		connecting = true;
+		await new Promise((resolve) => setTimeout(resolve, 1500));
+		connecting = false;
+	}
 	let composing = $state(false);
 	let complaint = $state('');
 	let hasDraft = $state(false);
@@ -25,6 +32,13 @@
 			<Logo wordmark={false} size={52} />
 			<h3>Masuk dengan akun</h3>
 			<p>Satu akun untuk seluruh layanan digital.</p>
+			<LoginButton
+				variant="outline"
+				size="lg"
+				class="mt-4 w-full"
+				loading={connecting}
+				onclick={previewLogin}
+			/>
 			<input
 				type="email"
 				oninput={() => (submitted = false)}

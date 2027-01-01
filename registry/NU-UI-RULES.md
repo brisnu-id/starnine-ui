@@ -20,9 +20,11 @@ Sesuaikan path dengan letak file kamu. Pasang `class="nu-root"` pada pembungkus 
 2. **Ungu hanya aksen**, seperti di nu.id: `var(--nu-accent)`, tombol `accent`, badge `accent`.
    Satu aksen ungu per tampilan; aksi utama tetap hijau. Logo tidak diubah warnanya di luar
    varian `brand`, `white`, `green`, `ink`.
-3. **Tanpa gradient**, tanpa glow, tanpa bayangan tebal.
+3. Hindari glow dan bayangan tebal. Gradasi pada komponen hanya untuk latar tombol NU.ID varian `gradient` dan `gradient-motion`.
 4. **Radius** maksimal 4px untuk kartu, dialog, dan pemberitahuan (`--nu-radius-card`) serta
-   kontrol (`--nu-radius-control`). Bentuk lingkaran dan pil dikecualikan. Untuk elemen di dalam
+   kontrol (`--nu-radius-control`). Semua varian tombol NU.ID, termasuk saat loading, wajib
+   memakai radius 4px dari `--nu-radius-control` melalui `.nu-btn`. Jangan menimpa radius di `.nu-login`.
+   Bentuk lingkaran dan pil dikecualikan dari batas umum ini. Untuk elemen di dalam
    wadah, kurangi radius luar dengan jarak termasuk border, dengan batas bawah 0px.
 5. **Isian selalu berlabel.** Pakai `Field`, atau `<label class="nu-label" for="…">`.
 6. **Status selalu dengan teks**, tidak hanya warna.

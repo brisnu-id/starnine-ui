@@ -1,4 +1,4 @@
-// The brand rules for the kit: no gradient, and purple only as the nu.id accent palette. The logo files are exempt.
+// The brand rules for the kit: purple only as the nu.id accent palette. The logo files are exempt.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
@@ -20,9 +20,21 @@ it('tells purples from greens, blues and greys', () => {
 describe.each(['tokens.css', 'components.css'])('%s', (file) => {
 	const css = readFileSync(new URL(file, import.meta.url), 'utf8');
 
-	it('has no gradient', () => {
+	it('limits gradients to the NU.ID gradient variants', () => {
 		expect(css.length).toBeGreaterThan(500);
-		expect(css).not.toMatch(/gradient\s*\(/i);
+		const selectors = [...css.matchAll(/([^{}]+)\{[^{}]*?gradient\s*\(/gi)].map((match) =>
+			match[1].trim()
+		);
+		expect(selectors).toEqual(
+			file === 'components.css'
+				? [
+						".nu-login[data-login-variant='gradient']",
+						".nu-login[data-login-variant='gradient-motion']",
+						".nu-login[data-login-variant='gradient-motion']::before",
+						".nu-login[data-login-variant='gradient-motion']::after"
+					]
+				: []
+		);
 	});
 
 	it('has purple only as --nu-accent-* steps', () => {

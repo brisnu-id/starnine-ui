@@ -35,6 +35,10 @@
 	--nu-accent-hover: var(--nu-accent-600);
 	--nu-on-accent: #ffffff;
 
+	--nu-login-panel: #1c2428;
+	--nu-login-panel-line: #2b3a3f;
+	--nu-login-panel-text: #e3ecec;
+
 	--nu-ink: #0a0a0a;
 	--nu-ink-soft: #404040;
 	--nu-muted: #737373;
