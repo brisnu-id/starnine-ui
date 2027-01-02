@@ -1,9 +1,15 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
+	import { prefersReducedMotion } from "svelte/motion";
 	import { Logo } from "#lib";
 	import HeroDemo from "./HeroDemo.svelte";
 	import Texture from "#lib/components/Texture.svelte";
 	import ComponentShowcase from "./ComponentShowcase.svelte";
+
+	function backToTop() {
+		document.getElementById("page-title")?.focus({ preventScroll: true });
+		window.scrollTo({ top: 0, behavior: prefersReducedMotion.current ? "instant" : "smooth" });
+	}
 
 	const resources = [
 		{ label: "Dokumentasi", image: "docs", href: resolve("/docs") },
@@ -28,7 +34,7 @@
 	<div class="wrap">
 		<section class="hero">
 			<div class="hero-copy">
-				<h1><span>NU</span> <span>Design</span> <span>System</span></h1>
+				<h1 id="page-title" tabindex="-1"><span>NU</span> <span>Design</span> <span>System</span></h1>
 				<p>
 					Bangun situs web dan aplikasi Nahdlatul Ulama dengan
 					komponen Starnine UI, dari desain hingga kode.
@@ -167,7 +173,7 @@
 					Badan Riset &amp; Inovasi Strategis NU (BRISNU)
 				</a>
 			</p>
-			<a class="back-to-top" href="#top">Kembali ke atas ↑</a>
+			<button type="button" class="back-to-top" onclick={backToTop}>Kembali ke atas ↑</button>
 		</div>
 	</div>
 </footer>
@@ -289,6 +295,15 @@
 			--reveal-stagger: 110ms;
 			animation-duration: 850ms;
 			animation-timing-function: cubic-bezier(0.25, 0.55, 0.25, 1);
+		}
+		/* Keep the click target still when focus cancels the entrance animation. */
+		footer [data-reveal] > .bottom {
+			animation-name: footer-fade;
+		}
+		@keyframes footer-fade {
+			from {
+				opacity: 0;
+			}
 		}
 		.actions:focus-within a,
 		main :global([data-reveal] > :focus-within),
@@ -468,7 +483,8 @@
 		letter-spacing: -0.055em;
 		gap: 13px;
 	}
-	footer a:hover {
+	footer a:hover,
+	.back-to-top:hover {
 		color: #b4f0cb;
 	}
 	.footer-description {
@@ -499,6 +515,8 @@
 	}
 	.back-to-top {
 		justify-self: end;
+		cursor: pointer;
+		transition: color 180ms ease;
 	}
 	@media (max-width: 1100px) {
 		.links a:first-child {

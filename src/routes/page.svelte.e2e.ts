@@ -5,6 +5,26 @@ test('has expected h1', async ({ page }) => {
 	await expect(page.locator('h1')).toBeVisible();
 });
 
+test('footer scrolls smoothly to the landing page title and respects reduced motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.goto('/', { waitUntil: 'networkidle' });
+	const back = page.getByRole('button', { name: 'Kembali ke atas' });
+	const position = () => page.evaluate(() => window.scrollY);
+	await back.scrollIntoViewIfNeeded();
+	const bottom = await position();
+	await back.click();
+	await expect.poll(position).toBeLessThan(bottom);
+	expect(await position()).toBeGreaterThan(0);
+	await expect.poll(position).toBe(0);
+	await expect(page.locator('h1')).toBeFocused();
+
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await back.focus();
+	await back.press('Enter');
+	expect(await position()).toBe(0);
+	await expect(page.locator('h1')).toBeFocused();
+});
+
 test('brand kit explains logo, color, type and shape without shipping a logo', async ({ page }) => {
 	await page.goto('/brand');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pedoman brand');
