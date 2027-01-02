@@ -210,7 +210,7 @@ export const patternDocs = [
 ];
 
 const groups: [string, string[]][] = [
-	['Aksi', ['button', 'login-button', 'dropdown', 'dialog']],
+	['Aksi', ['button', 'animated-button', 'login-button', 'dropdown', 'dialog']],
 	[
 		'Isian',
 		[

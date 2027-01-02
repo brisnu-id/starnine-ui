@@ -24,7 +24,8 @@ describe('registry', () => {
 				);
 			}
 		expect(items.button.files.map((file) => file.target)).toContain('~/NU-UI-RULES.md');
-		expect(items.all.files).toHaveLength(51);
+		expect(items.all.files).toHaveLength(52);
+		expect(items.all.files).toContainEqual(items['animated-button'].files[0]);
 		for (const name of [
 			'login-button',
 			'login-button-react',

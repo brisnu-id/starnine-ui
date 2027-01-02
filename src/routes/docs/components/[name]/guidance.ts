@@ -6,6 +6,26 @@ export interface Guidance {
 }
 
 const guides: Record<string, Guidance> = {
+	'animated-button': {
+		parts: [
+			[
+				'Label dan ikon',
+				'Gunakan label untuk menggulir huruf satu per satu. Teks di antara tag bergulir sekaligus. Isi icon dengan simbol seperti ↗ atau ✓, atau kosongkan untuk menyembunyikannya.'
+			],
+			[
+				'Tautan dan aksi',
+				'Gunakan href untuk membuka tautan. Tanpa href, komponen menampilkan tombol dengan tipe button. Gunakan onclick untuk aksi atau type="submit" untuk mengirim formulir.'
+			],
+			[
+				'Tampilan dan kecepatan',
+				'Pilih variant dark, primary, atau accent dan size sm, md, atau lg. Nilai bawaan adalah dark, md, dan speed 1. Gunakan speed 2 untuk gerakan dua kali lebih cepat atau 0.5 untuk memperlambatnya.'
+			]
+		],
+		good: 'Pilih label singkat yang menjelaskan tujuan tombol, misalnya “Buka GitHub”.',
+		avoid: 'Mengandalkan gerakan ikon sebagai satu-satunya petunjuk aksi.',
+		access:
+			'Tekan Tab untuk melihat animasi fokus. Jika pengguna mengaktifkan pengurangan gerakan, huruf dan ikon tetap diam dan kilau dinonaktifkan.'
+	},
 	'login-button': {
 		parts: [
 			[

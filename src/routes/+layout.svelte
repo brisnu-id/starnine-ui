@@ -6,6 +6,7 @@
 	import { page } from '$app/state';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import favicon from '#lib/assets/brand/favicon.svg';
+	import AnimatedButton from '#lib/components/AnimatedButton.svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import CommandPalette from './CommandPalette.svelte';
 	import Footer from './Footer.svelte';
@@ -115,16 +116,16 @@
 					</a>
 				{/each}
 			</nav>
-			<div class="flex items-center gap-1">
+			<div class="flex items-center gap-1 md:gap-2">
 				<CommandPalette docs={data.navigationDocs} placeholder="Cari dokumentasi" />
-				<a
-					class="hidden md:inline"
+				<AnimatedButton
+					class="hidden md:inline-flex"
+					label="GitHub"
+					icon="↗"
 					href="https://github.com/brisnu-id/starnine-ui"
 					target="_blank"
 					rel="noopener"
-				>
-					GitHub ↗
-				</a>
+				/>
 				<button
 					type="button"
 					class="nu-btn nu-btn-ghost -mr-3 px-3 md:hidden"
@@ -286,20 +287,14 @@
 		color: #0c6e49;
 		font-weight: 600;
 	}
-	.siteNav a:hover,
+	.siteNav a:not(.nu-btn):hover,
 	.siteNav nav a:hover {
 		color: #0c6e49;
-	}
-	.siteNav > div > div > a {
-		margin-left: min(4.55vw, 66px);
 	}
 	@media (max-width: 1099px) {
 		.siteNav nav {
 			margin-inline: auto;
 			gap: 2vw;
-		}
-		.siteNav > div > div > a {
-			margin-left: 1vw;
 		}
 	}
 	@media (max-width: 950px) {

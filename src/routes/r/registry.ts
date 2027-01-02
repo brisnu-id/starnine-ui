@@ -135,6 +135,10 @@ export const charts = {
 	]
 } as const;
 export const svelteComponents = {
+	'animated-button': [
+		'AnimatedButton',
+		'Tombol dengan kilau, huruf bergulir, dan ikon yang bergerak saat kursor diarahkan atau tombol mendapat fokus keyboard.'
+	],
 	...charts,
 	chart: [
 		'Chart',
